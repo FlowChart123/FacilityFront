@@ -1,0 +1,17 @@
+<ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">Pesquisar endereço</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+        </button>
+    </div>
+
+    <div class="modal-body">
+        <input id="pac-input" class="controls" type="text" placeholder="Digite o endereço à ser localizado" />
+        <div id="map" style="margin-top: 20px;"></div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+        <button type="button" class="btn btn-primary" (click)="Confirm()" role="submitter">Confirmar</button>
+    </div>
+</ng-template>

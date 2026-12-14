@@ -1,0 +1,111 @@
+<div style="margin-left: 5px;">
+    <span>Preencha ou mais identificador</span><br>
+    <span>Use virgula se preisar inserir mais de uma informação</span>
+</div>
+<span class="ms-3" *ngIf="loading==true"
+    style="position: absolute; right: 100px; margin-top: -30px;">Carregando...</span>
+<hr>
+
+<div style="padding: 15px; padding-top: 0px; margin-top: 8px;">
+    <div class="row">
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        <label for="numeroNfeInput">Número(s) da NF-e:</label>
+                    </th>
+                    <th>
+                        <label for="numeroNfeInput">Chave(s) da NF-e:</label>
+                    </th>
+                    <th>
+                        <label for="numeroNfeInput">Número(s) do(s) cliente(s)</label>
+                    </th>
+                    <th>
+                        <label for="numeroNfeInput">Id(s) interno(s)</label>
+                    </th>
+                </tr>
+
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="input-group mb-3">
+                            <div style="float: left;">
+                                <mat-form-field>
+                                    <input matInput placeholder="ex: 0000,0000..." [(ngModel)]="numeroNfe"
+                                        (change)="Load()">
+                                </mat-form-field>
+                            </div>
+                            <div class="input-group-append" [hidden]="!numeroNfe || numeroNfe.length==0">
+                                <span class="input-group-text btn btn-primary" id="basic-addon2" (click)="clear(0)"
+                                    style="cursor: pointer;">
+                                    <i aria-hidden="true" title="close" class="fa fa-fw fa-close"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group mb-3">
+
+                            <div style="float: left;">
+                                <mat-form-field>
+                                    <input matInput placeholder="ex: 0000000....,00000000..." [(ngModel)]="chaveNfe"
+                                        (change)="Load()">
+                                </mat-form-field>
+                            </div>
+                            <div class="input-group-append" [hidden]="!chaveNfe || chaveNfe.length==0">
+                                <span class="input-group-text btn btn-primary" id="basic-addon2" (click)="clear(1)"
+                                    style="cursor: pointer; ">
+                                    <i aria-hidden="true" title="close" class="fa fa-fw fa-close"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group mb-3">
+                            <div style="float: left;">
+                                <mat-form-field>
+                                    <input matInput placeholder="ex: 0000000....,00000000..."
+                                        [(ngModel)]="numeroCliente" (change)="Load()">
+                                </mat-form-field>
+                            </div>
+                            <div class="input-group-append" [hidden]="!numeroCliente || numeroCliente.length==0">
+                                <span class="input-group-text btn btn-primary" id="basic-addon2" (click)="clear(2)"
+                                    style="cursor: pointer; ">
+                                    <i aria-hidden="true" title="close" class="fa fa-fw fa-close"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-group mb-3">
+                            <div style="float: left;">
+                                <mat-form-field>
+                                    <input matInput placeholder="ex: GUID,GUID"
+                                        [(ngModel)]="idInterno" (change)="Load()">
+                                </mat-form-field>
+                            </div>
+                            <div class="input-group-append" [hidden]="!idInterno || idInterno.length==0">
+                                <span class="input-group-text btn btn-primary" id="basic-addon2" (click)="clear(3)"
+                                style="cursor: pointer; ">
+                                    <i aria-hidden="true" title="close" class="fa fa-fw fa-close"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+
+                </tr>
+
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div style="text-align: right;">
+    <div style="width: 100%">
+        <button class="btn btn-primary" style="width: 120px; margin-right: 4px;" (click)="LimparDados()">LIMPAR</button>
+        <button class="btn btn-primary" style="width: 120px; margin-left: auto;" (click)="Load2()">PESQUISAR</button>
+    </div>
+</div>
+<app-consulta-nota-grid [data]="data"></app-consulta-nota-grid>

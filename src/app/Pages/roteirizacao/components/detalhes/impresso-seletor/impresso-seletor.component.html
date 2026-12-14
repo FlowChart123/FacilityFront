@@ -1,0 +1,24 @@
+<!-- <p>impresso-seletor works!</p>
+ -->
+
+
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Impressão de Romaneio</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+    </button>
+  </div>
+
+  <div class="modal-body" style="text-align: center;">
+    <h5>Escolha uma opção:</h5>
+    <!-- <ng-content>        
+    </ng-content> -->
+    <button type="button" (click)="Select(0)" class="btn btn-primary" style="width: 220px; margin-left: auto; margin-right: auto;"  role="submitter">Ordenado por entrega</button> <br><br>
+    <button type="button" (click)="Select(1);" class="btn btn-primary" style="width: 220px;  margin-left: auto; margin-right: auto;"  role="submitter">Ordenado por parada</button><br><br>
+    <button type="button" (click)="Select(2);" class="btn btn-primary" style="width: 220px;  margin-left: auto; margin-right: auto;"  role="submitter">Ordenado por Nfe/Documento</button>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>    
+  </div>
+</ng-template>

@@ -1,0 +1,23 @@
+<div class="row form-array address-row" *ngFor="let xxx of Enderecos; let i = index">
+    <app-endereco-selector (OnRemove)="DeleteEndereco(i)" [dados]="xxx" [indice]="i" >
+    </app-endereco-selector>
+</div>
+
+<button type="button" mat-mini-fab (click)="AddEndereco()" title="Cadastrar endereço">
+    <mat-icon class="add-course-btn">add</mat-icon>
+    <!-- </button>
+
+<button type="button"  mat-mini-fab (click)="ConfirmarEndereco()" title="Confirmar endereço" *ngIf="AddingEndereco==true">
+    <mat-icon class="add-course-btn">check_circle</mat-icon>
+</button>
+
+
+<button type="button"  mat-mini-fab (click)="CancelarEndereco()" title="Cancelar endereço" *ngIf="AddingEndereco==true">
+    <mat-icon class="add-course-btn">cancel</mat-icon>
+</button> -->
+
+
+    <!-- <br>
+<br>
+<input type="button" class="btn-shadow-primary btn btn-primary btn-lg" value="Salvar" (click)="test()">    -->
+

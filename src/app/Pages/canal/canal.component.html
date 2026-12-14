@@ -1,0 +1,10 @@
+
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode==false"></app-left-toolbox-form>
+
+<app-canal-list [hidden]="editMode==true" (OnEdit)="Edit($event)" #dataList></app-canal-list>
+
+<app-canal-form  #dataForm (OnCallBack)="FormCallBack($event)" [model]="model" *ngIf="editMode==true"></app-canal-form>    
+
+
+
+

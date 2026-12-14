@@ -1,0 +1,463 @@
+<ngx-tabset customNavClass="nav-test-class" (onSelect)="SelectTab($event)">
+    <ngx-tab tabTitle="GERAR CARGAS" tabSubTitle="Roteirizar cargas" [active]="tabindex==0">
+        <app-roteirizar-select-panel #painelSeletor></app-roteirizar-select-panel>
+    </ngx-tab>
+    <ngx-tab tabTitle="CARGAS PRONTAS" tabSubTitle="Roteirizar cargas prontas" [active]="tabindex==1">
+
+    </ngx-tab>
+    <ngx-tab tabTitle="KANBAN" tabSubTitle="Painel de kanban" [active]="tabindex==2">
+        <div style="position: relative; min-height: 800px;">
+
+
+            <div class="row">
+
+
+                <div style="width: 222px;
+            border: 1px solid gray;
+            border-radius: 4px;
+            padding: 4px;
+            margin-top: 10px;margin-left: 12px; float: left;
+            margin-bottom: 10px; text-align: center;">
+                    <span style="font-size: 1.5em;">Pesquisar</span>
+                    <br>
+                    <input
+                        style="border:1px solid gray; height: 34px; width: 100%;  padding-left: 4px; margin-bottom: 10px; margin-top: 10px; border-radius: 4px; text-align: right; padding-right: 5px;"
+                        [(ngModel)]="SearchKanban" (change)="SearchInKanban($event.target)"
+                        placeholder="Digite o nº do romaneio">
+                </div>
+
+                <div style="width: 222px;
+            border: 1px solid gray;
+            border-radius: 4px;
+            padding: 4px;
+            margin-top: 10px;margin-left: 12px; float: left;
+            margin-bottom: 10px; text-align: center;">
+                    <span style="font-size: 1.5em;">Selecionar</span>
+                    <br>
+                    <button *ngIf="GetSelectionMode()==false" class="btn btn-primary" (click)="SetSelectionMode(true)"
+                        style="width: 100%;
+    margin-top: 10px;">Ativar Seleção</button>
+                    <button *ngIf="GetSelectionMode()==true" class="btn btn-primary" (click)="SetSelectionMode(false)"
+                        style="width: 100%;
+    margin-top: 10px;">Desativar Seleção</button>
+                </div>
+
+                <div style="width: 222px;
+                border: 1px solid gray;
+                border-radius: 4px;
+                padding: 4px;
+                margin-top: 10px;margin-left: 12px; float: left;
+                margin-bottom: 10px; text-align: center;" *ngIf="GetSelectionMode()==true">
+                    <span style="font-size: 1.5em;">Ações</span>
+                    <br>
+
+                    <div class="d-inline-block" ngbDropdown style="width: 100%;
+    margin-top: 10px;">
+                        <button style="width: 100%;" type="button" ngbDropdownToggle
+                            class="mb-2 me-2 btn btn-primary">Menu de Ações ({{GetSelectionCount()}})</button>
+                        <div ngbDropdownMenu>
+                            <ul class="nav flex-column">
+                                <li class="nav-item-header nav-item">Imprimir</li>
+                                <li class="nav-item" (click)="OnSelectReport(0)">
+                                    <a [routerLink]="" class="nav-link">
+                                        <i class="nav-link-icon pe-7s-print"></i>
+                                        <span>Ordem de Carregamento</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item" (click)="OnSelectReport(1)">
+                                    <a [routerLink]="" class="nav-link">
+                                        <i class="nav-link-icon pe-7s-print"></i>
+                                        <span>Ordem de Entrega</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item" (click)="OnSelectReport(2)">
+                                    <a [routerLink]="" class="nav-link">
+                                        <i class="nav-link-icon pe-7s-print"></i>
+                                        <span>Ordem de Nfe/Documento</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item-header nav-item">Enviar para...</li>
+                                <li class="nav-item" *ngFor="let c of GetColunas()">
+                                    <a [routerLink]="" class="nav-link" (click)="MoveSelectedCards(c.idState)">
+                                        <i class="nav-link-icon pe-7s-angle-right"></i>
+                                        <span>{{c.state}}</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item-header nav-item">Interfaces</li>
+                                <li class="nav-item">
+                                    <a [routerLink]="" class="nav-link" (click)="DownloadFile('json')">
+                                        <i class="nav-link-icon pe-7s-angle-right"></i>
+                                        <span>Gerar arquivo Json</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a [routerLink]="" class="nav-link" (click)="DownloadFile('xml')">
+                                        <i class="nav-link-icon pe-7s-angle-right"></i>
+                                        <span>Gerar arquivo Xml</span>
+                                    </a>
+                                </li>
+                                <!-- <li class="nav-item-divider nav-item"></li>
+                            <li class="nav-item-btn text-end nav-item">
+                              <button class="btn-pill btn btn-success btn-sm">Save</button>
+                            </li> -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <app-roteirizacao-kanban #painelKanban></app-roteirizacao-kanban>
+
+        </div>
+    </ngx-tab>
+</ngx-tabset>
+
+
+<div>
+    <div class="customizer-links" [hidden]="!showButtonResume">
+        <div class="nav flex-column nac-pills">
+            <a class="nav-link" (click)="ToggleRight()"><span>
+                    Resumo</span></a>
+        </div>
+    </div>
+    <div class="right-container" [hidden]="!showButtonResume" id="rightcontainer" (click)="CloseDrops($event)">
+
+
+        <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+            <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados principals do romaneio" [active]="tabid==0">
+
+                <div class="block-selection col-2" style="float: left;">
+                    <label>Tipo de Romaneio:</label>
+                    <select class="form-control ng-pristine ng-valid ng-touched" title="Tipo de Romaneio"
+                        [(ngModel)]="tipoRomaneio" [ngModelOptions]="{standalone:true}">
+                        <option value="{{op.id}}" *ngFor="let op of tiposRomaneio">{{op.descricao}}</option>
+                    </select>
+
+                    <br>
+                    <span><b> Aproveitamento Peso:</b></span>
+
+                    <div style="width: 150px;
+            border-radius: 4px;
+            height: 22px;
+            border:1px solid whitesmoke;            
+            position: absolute; margin-top: 10px; text-align: center;">
+
+                        <div style="position: absolute; background-color: blue; opacity: 0.7; height: 20px;transition: width 1s ease-in-out;"
+                            [style.width]="volatile_weight">
+                        </div>
+                        <span style="filter: brightness(0.5);">{{volatile_weight}}</span>
+
+                    </div>
+                </div>
+                <div class="block-selection col-2" style="float: left;">
+                    <label>Romaneio para:</label>
+                    <input type="date" class="form-control" [(ngModel)]="dataRomaneio"
+                        [ngModelOptions]="{standalone:true}" style="margin-top: 2px; border-radius: 4px;">
+
+                    <br>
+                    <span><b>Aproveitamento Frete:</b></span>
+
+                    <div style="width: 150px;
+                border-radius: 4px;
+                height: 22px;
+                border:1px solid whitesmoke;            
+                position: absolute; margin-top: 10px; text-align: center;">
+
+                        <div style="position: absolute;  background-color: blue; opacity: 0.7; height: 20px; transition: width 1s ease-in-out;"
+                            [style.width]="volatile_ship">
+                        </div>
+                        <span style="filter: brightness(0.5);">{{volatile_ship}}</span>
+                    </div>
+                </div>
+
+
+                <div class="block-selection col-4" style="float: left;">
+                    <div class="block-selection">
+                        <div class="table-dropdown">
+                            <label>Tipo de Veículo:</label>
+
+                            <button class="dropdown-btn" aria-haspopup="menu" (click)="ShowTiposVeiculo()"
+                                style="margin-top: 4px; border-radius: 4px;">
+                                <span>{{tipoVeiculoNome}}</span>
+                                <i class="arrow ion ion-md-arrow-dropdown"></i>
+                            </button>
+
+                            <div class="dropdown-content drop-tv" role="menu" style="margin-top: 16px; z-index: 2;">
+                                <table class="table table-selector table-responsive table-vcenter no-padding-right">
+                                    <colgroup>
+                                        <col style="width:180px">
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th>Descrição</th>
+                                            <th style="text-align: right">Kg</th>
+                                            <th style="text-align: right">M3</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let f of tiposVeiculo">
+                                            <td style="cursor: pointer;" (click)="selectTipoVeiculo(f)">
+                                                {{f.nome}}
+                                            </td>
+                                            <td style="cursor: pointer; text-align: right;"
+                                                (click)="selectTipoVeiculo(f)">
+                                                {{f.capacidadeKg}}
+                                            </td>
+                                            <td style="cursor: pointer; text-align: right"
+                                                (click)="selectTipoVeiculo(f)">
+                                                {{f.capacidadeM3}}
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="block-selection">
+                        <div class="table-dropdown">
+                            <label style="margin-top: 10px;">Veículo:</label>
+
+
+
+                            <button [hidden]="!veiculos || veiculos.length==0" class="dropdown-btn" aria-haspopup="menu"
+                                (click)="ShowVeiculos()" style="margin-top: 4px; border-radius: 4px;">
+                                <span>{{veiculoNome}}</span>
+                                <i class="arrow ion ion-md-arrow-dropdown"></i>
+                            </button>
+
+                            <div [hidden]="!veiculos || veiculos.length==0" class="dropdown-content drop-veiculo"
+                                role="menu" style="margin-top: 16px; z-index: 2; width: 150%;">
+                                <table class="table table-selector table-responsive table-vcenter no-padding-right">
+                                    <colgroup>
+                                        <col style="width:80px">
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th>Placa</th>
+                                            <th>Motorista</th>
+                                            <th>Capacidade</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let f of veiculos">
+                                            <td style="cursor: pointer;" (click)="SelectVeiculo(f)">
+                                                {{f.placa}}
+                                            </td>
+                                            <td style="cursor: pointer; " (click)="SelectVeiculo(f)">
+                                                {{f.motorista}}
+                                            </td>
+                                            <td style="cursor: pointer; text-align: right; " (click)="SelectVeiculo(f)">
+                                                {{f.capacidadeKG}} Kgs
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div *ngIf="!veiculos || veiculos.length==0"
+                                style="margin-top: 9px; margin-left: 4px; z-index: 2;">
+                                Nenhum veículo encontrado!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- <div class="block-selection col-4" style="float: left;">
+           
+        </div> -->
+
+
+                <div class="block-selection col-2" style="float: left;">
+                    <label>Jornada Início:</label>
+                    <input type="date" class="form-control" [(ngModel)]="inicioJornadaData"
+                        [ngModelOptions]="{standalone:true}" style="margin-top: 2px; border-radius: 4px;">
+                    <input type="time" class="form-control" [(ngModel)]="inicioJornadaHorario"
+                        [ngModelOptions]="{standalone:true}" style="margin-top: 2px; border-radius: 4px;">
+                    <label>Partida:</label>
+                    <select class="form-control ng-pristine ng-valid ng-touched" title="Tipo de Partida"
+                        [(ngModel)]="tipoPartida" [ngModelOptions]="{standalone:true}">
+                        <option value="{{op.id}}" *ngFor="let op of GetTiposPartida()">{{op.descricao}}</option>
+                    </select>
+                </div>
+                <div class="block-selection col-2" style="float: left;">
+                    <label>Jornada Término:</label>
+                    <input type="date" class="form-control" [(ngModel)]="terminoJornadaData"
+                        [ngModelOptions]="{standalone:true}" style="margin-top: 2px; border-radius: 4px;">
+                    <input type="time" class="form-control" [(ngModel)]="terminoJornadaHorario"
+                        [ngModelOptions]="{standalone:true}" style="margin-top: 2px; border-radius: 4px;">
+                    <label>Chegada:</label>
+                    <select class="form-control ng-pristine ng-valid ng-touched" title="Tipo de Chegada"
+                        [(ngModel)]="tipoChegada" [ngModelOptions]="{standalone:true}">
+                        <option value="{{op.id}}" *ngFor="let op of GetTiposChegada()">{{op.descricao}}</option>
+                    </select>
+                </div>
+
+
+
+
+
+
+                <!-- RESUMO E TOTAIS -->
+                <br>
+                <div class="row" style="max-height: 314px; overflow-y: scroll; width: 99.999%;
+        padding: 10px; margin-left: auto; margin-right: auto; border-style: inset; margin-bottom: 10px;">
+                    <table class="table table-responsive table-striped table-vcenter no-padding-right">
+                        <!-- <colgroup>                
+                <col style="width:180px">
+                <col style="width:180px">                
+                <col style="width:80px; text-align: right;">
+                <col style="width:80px; text-align: right;">
+                <col style="width:80px; text-align: right;">
+                <col style="width:80px; text-align: right;">
+            </colgroup> -->
+
+                        <thead>
+                            <tr>
+                                <!-- <th>Remetente</th> -->
+                                <th>Destinatário</th>
+                                <th style="text-align: right;">Notas</th>
+                                <th style="text-align: right;">Entregas</th>
+                                <th style="text-align: right;">Volumes</th>
+                                <th style="text-align: right;">Pesso Bruto</th>
+                                <th style="text-align: right;">Cubagem</th>
+                                <th style="text-align: right;">Valor</th>
+                                <!-- <th style="text-align: right;">frete</th> -->
+
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="saldoRomaneio!=null">
+                            <ng-container *ngFor="let f of saldoRomaneio.saldoRomaneio.items">
+                                <tr>
+                                    <!-- <td>
+                        {{f.remetente}}
+                    </td> -->
+                                    <td>
+                                        {{f.destinatario}}
+                                    </td>
+
+
+                                    <td style="text-align: right;">
+                                        <a [title]="GetTitleDocs(f)" (click)="OpenDetalhesNota(f)"
+                                            ngbTooltip="You see, I show up after 300ms and disappear after 500ms!"
+                                            style="cursor:pointer; color:steelblue; font-weight: bold;">
+                                            {{f.notas}}
+                                        </a>
+                                    </td>
+                                    <td style="text-align: right;">
+                                        {{f.entregas}}
+                                    </td>
+
+                                    <td style="text-align: right;">
+                                        {{f.volumeTotal}}
+                                    </td>
+                                    <td style="text-align: right;">
+                                        {{NumberFmt(f.pesoTotal)}}
+                                    </td>
+                                    <td style="text-align: right;">
+                                        {{NumberFmt(f.cubagemTotal)}}
+                                    </td>
+                                    <td style="text-align: right;">
+                                        {{NumberFmt(f.valorTotal)}}
+                                    </td>
+                                    <!-- <td style="text-align: right;">
+                                {{NumberFmt(f.freteTotal)}}
+                            </td> -->
+                                </tr>
+                                <!-- <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>                            
+                            <td style="color:tomato">Distância:</td>
+                            <td style="color:tomato">{{f.distanciaTotal}} Kms</td>
+                            <td style="color:steelblue">Tempo Total:</td>
+                            <td style="color:steelblue">{{f.tempoTotal}} h/min</td>
+                        </tr> -->
+                            </ng-container>
+                            <tr style="border-top: 1px solid;">
+                                <td style="text-align: right;">
+                                    Totais:
+                                </td>
+                                <td style="text-align: right;">
+                                    {{saldoRomaneio.saldoRomaneio.totais.notas}}
+                                </td>
+                                <td style="text-align: right;">
+                                    {{saldoRomaneio.saldoRomaneio.totais.entregas}}
+                                </td>
+                                <td style="text-align: right;">
+                                    {{saldoRomaneio.saldoRomaneio.totais.volumeTotal}}
+                                </td>
+                                <td style="text-align: right;">
+                                    {{NumberFmt(saldoRomaneio.saldoRomaneio.totais.pesoTotal)}}
+                                </td>
+                                <td style="text-align: right;">
+                                    {{NumberFmt(saldoRomaneio.saldoRomaneio.totais.cubagemTotal)}}
+                                </td>
+                                <td style="text-align: right;">
+                                    {{NumberFmt(saldoRomaneio.saldoRomaneio.totais.valorTotal)}}
+                                </td>
+                            </tr>
+                            <tr *ngIf="saldoRomaneio.saldoRomaneio.totais.freteTotal!=null">
+                                <td colspan="8" style="text-align: left;">
+                                    Cálculos do Frete:
+                                    <br><br>
+
+                                    Diária: <b> {{saldoRomaneio.saldoRomaneio.totais.freteTotal.diaria}}</b><br>
+                                    Ajudante: <b> {{saldoRomaneio.saldoRomaneio.totais.freteTotal.ajudante}}</b><br>
+                                    Vr. por entrega: <b>
+                                        {{saldoRomaneio.saldoRomaneio.totais.freteTotal.valorPorEntrega}}</b><br>
+                                    Valor Km.: <b> {{saldoRomaneio.saldoRomaneio.totais.freteTotal.valorKm}}</b>
+                                </td>
+                            </tr>
+                            <tr *ngIf="saldoRomaneio.saldoRomaneio.totais.freteTotal==null">
+                                <td colspan="8" style="text-align: left;">
+                                    Cálculos do Frete: (clique em calcular frete)
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+
+                <div *ngIf="romaneioEdicao!=null">
+                    <h6>EDIÇÃO DE ROMANEIO</h6>
+                    <span>
+                        Romaneio selecionado: <b>{{romaneioEdicao.numero}}</b>
+                    </span>
+                </div>
+
+                <div *ngIf="romaneioEdicao==null" style="margin-top: -20px;">
+                    <div *ngIf="saldoRomaneio!=null" style="text-align: right; z-index: 0;">
+                        <small *ngIf="NegarRomaneio()">Peso do romaneio supera a capacidade do veículo!</small><br>
+
+                        <button *ngIf="qtdErros>0" (click)="CorrigirEnerecos()" class="mb-2 me-2 btn btn-primary"
+                            style="margin-right: 4px;">CORRIGIR ENDEREÇOS</button>
+
+
+                        <button [hidden]="!ExibirCalculoFrete()" (click)="Calcular()" class="mb-2 me-2 btn btn-primary"
+                            style="margin-right: 4px;">RE-CALCULAR
+                            FRETE</button>
+                        <button class="mb-2 me-2 btn btn-primary" [disabled]="NegarRomaneio()"
+                            (click)="GerarRomaneio()">GERAR ROMANEIO</button>
+                    </div>
+                </div>
+            </ngx-tab>
+
+            <ngx-tab tabTitle="MAPA PREVIEW" tabSubTitle="Pré-visualização da rota" [active]="tabid==1">
+                <app-mapa-dinamico-preview (OnDeleteMarker)="OnDeleteMarker($event)" (OnEnderecosCorrigidos)="OnEnderecosCorrigidos()"
+                    (OnCheckEnderecos)="OnCheckEnderecos($event)" #mapaDinamicoComponent></app-mapa-dinamico-preview>
+            </ngx-tab>
+        </ngx-tabset>
+
+        <!-- fim -->
+    </div>
+</div>
+
+
+<app-rota-detalhes-modal [data]="NotaSelecionada" #detalhesRota
+    (OnNotaRemovida)="OnNotaRemovida($event)"></app-rota-detalhes-modal>

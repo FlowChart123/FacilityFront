@@ -1,0 +1,52 @@
+
+<div *ngIf="data && data.length>0">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>
+                    NFe
+                </th>
+                <th>
+                    No. Cliente
+                </th>
+                <th>
+                    Emitente
+                </th>
+                <th>
+                    Cliente
+                </th>
+                <th>
+                    Destinatário
+                </th>
+                <th>
+                    Destinatario CNPJ
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of data">
+                <td (click)="SelecionouNota(item)" style=" cursor: pointer;">
+                    <b> {{item.nfe}}</b>
+                </td>
+                <td>
+                    {{item.numeroCliente}}
+                </td>
+                <td>
+                    {{item.emitenteNome}}
+                </td>
+                <td>
+                    {{item.codigoCliente}}
+                </td>
+                <td>
+                    {{item.destinatarioNome}}
+                </td>
+                <td>
+                    {{item.destinatarioCnpj}}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<app-matrix-notafiscal-modal #notaFiscalModal></app-matrix-notafiscal-modal>

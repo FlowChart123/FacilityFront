@@ -1,0 +1,111 @@
+/* Estilo para tornar o menu mais largo, simulando um "mega menu" */
+/* NOTA: Em um cenário real, você provavelmente usaria um menu customizado ou
+         um painel flutuante mais complexo. */
+.mat-menu-panel {
+    max-width: none !important; /* Remove a limitação de largura padrão */
+    width: 300px; /* Largura customizada para o mega menu */
+}
+
+/* Garante que o container de drop não tenha espaçamento extra */
+.mega-menu-list {
+  padding: 0;
+  list-style: none;
+  display: flex; /* Opcional: para mega menus com colunas */
+  flex-direction: column; /* Deixa os itens em coluna */
+}
+
+/* Estilo para os itens arrastáveis */
+.drag-item {
+  display: flex;
+  align-items: center;
+  cursor: grab; /* Indica que o item pode ser arrastado */
+  padding-left: 8px; /* Espaço para o handle de arrasto */
+}
+
+/* Estilo para o ícone de 'handle' de arrasto */
+.drag-item mat-icon[cdkDragHandle] {
+  margin-right: 8px;
+  color: #9e9e9e;
+  cursor: grab;
+}
+
+/* Estilo da pré-visualização (a "sombra" que você arrasta) */
+.drag-preview {
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+              0 8px 10px 1px rgba(0, 0, 0, 0.14),
+              0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  background: white;
+  min-height: 48px;
+  color: #3f51b5; /* Cor primária */
+}
+
+/* Estilo do placeholder (o espaço que fica vazio) */
+.drag-placeholder {
+  background: #ccc;
+  border: dotted 3px #999;
+  min-height: 48px;
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* AREA DO CONTEXT MENU */
+
+
+
+.clickable-span {
+  display: inline-block;
+  padding: 10px;
+  border: 1px solid #ccc;
+  cursor: context-menu; /* Indica que algo especial acontece */
+}
+
+.context-menu {
+  position: absolute; /* Fixa o menu em relação à janela do navegador */
+  z-index: 99999999999 !important;
+  background: white;
+  margin-left: 50px;
+  border: 1px solid #aaa;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+  min-width: 150px;
+}
+
+.menu-item {
+  padding: 8px 15px;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background-color: #f0f0f0;
+}
+
+/* Opcional: Um "fundo" invisível que cobre a tela para fechar o menu ao clicar fora */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999; /* Um nível abaixo do menu */
+}

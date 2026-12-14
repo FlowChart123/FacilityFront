@@ -1,0 +1,18 @@
+
+th{
+    /* border-bottom: 1px solid gray; */
+    font-weight: bold;
+    color: black;
+    width: 120px;
+}
+
+td{
+    width: 120px;
+}
+
+.highLarge{
+    width: 130%;  position: absolute;
+}
+.selButtonX{
+    background-color: darkblue;
+}

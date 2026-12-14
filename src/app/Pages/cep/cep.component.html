@@ -1,0 +1,10 @@
+
+<!-- <app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode==false"></app-left-toolbox-form> -->
+
+<app-cep-list [hidden]="editMode==true" (OnEdit)="Edit($event)" #dataList></app-cep-list>
+
+<app-cep-form  #dataForm (OnCallBack)="FormCallBack($event)" [model]="model" *ngIf="editMode==true"></app-cep-form>    
+
+
+
+

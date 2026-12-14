@@ -1,0 +1,16 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Conta Corrente</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+    </button>
+  </div>
+  <div class="modal-body">
+
+      <app-tcc-content-modal (OnInitialize)="OnInitializeForm($event)"></app-tcc-content-modal>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">Cancelar</button>
+    <button type="button" class="btn btn-primary" (click)="Confirm()">Confirmar</button>    
+  </div>
+</ng-template>

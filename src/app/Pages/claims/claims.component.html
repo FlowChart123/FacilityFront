@@ -1,0 +1,10 @@
+
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode==false"></app-left-toolbox-form>
+
+<app-claims-list [hidden]="editMode==true" (OnEdit)="Edit($event)" #dataList></app-claims-list>
+
+<app-claims-form  #dataForm (OnCallBack)="FormCallBack($event)" [model]="model" *ngIf="editMode==true"></app-claims-form>    
+
+
+
+

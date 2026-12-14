@@ -1,0 +1,137 @@
+::ng-deep .modal-dialog {
+  width: 90%;
+}
+
+/* Grid ARQUIVOS / XML - alinhado ao padrão do sistema (canais, regiao-base) */
+.arquivos-grid-wrap .table {
+  font-size: 0.9rem;
+}
+.arquivos-grid-wrap .table thead.table-primary th {
+  font-weight: 600;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.arquivos-grid-wrap .table tbody tr.hoverlist:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+.arquivos-grid-wrap .table td,
+.arquivos-grid-wrap .table th {
+  vertical-align: middle;
+  padding: 0.5rem 0.75rem;
+}
+ */
+
+
+
+
+ .timesheet-v2 {
+  max-width: 600px;
+  /* margin: 50px auto; */
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.lista-minimalista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-minimalista li {
+  display: flex;
+  align-items: flex-start; /* Alinha a hora no topo do texto */
+}
+
+/* Coluna da Esquerda: A Hora */
+.col-hora {
+  width: 80px;
+  padding: 20px 15px 20px 0;
+  text-align: right;
+  font-size: 0.85rem;
+  color: #888;
+  font-weight: 500;
+  flex-shrink: 0; /* Impede a hora de espremer */
+}
+
+/* Coluna da Direita: Conteúdo + A LINHA DIVISÓRIA */
+.col-conteudo {
+  flex: 1;
+  padding: 20px 0 20px 30px;
+  border-left: 1px solid #e0e0e0; /* A LINHA QUE VOCÊ QUERIA */
+  position: relative;
+}
+
+/* Título da tarefa */
+.col-conteudo strong {
+  display: block;
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+/* Descrição */
+.col-conteudo p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Efeito sutil: a linha muda de cor ao passar o mouse no item */
+.lista-minimalista li:hover .col-conteudo {
+  border-left: 1px solid #6200ee; /* Evolução visual discreta */
+}
+
+
+
+
+
+
+/* Estilo geral dos botões de ícone */
+/* .col-acoes {
+  display: flex;
+  gap: 12px;
+  padding: 20px 0;
+  align-items: flex-start;
+  margin-left: 20px; /
+} */
+
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  opacity: 0.4;
+  transition: all 0.2s ease;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.btn-icon:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Ícone EXCEL (Verde) */
+.icon-excel {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231D6F42'%3E%3Cpath d='M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16h-8v-2h8v2zm0-4h-8v-2h8v2zm-3-5V3.5L18.5 9H13z'/%3E%3C/svg%3E");
+}
+
+/* Ícone WORD (Azul) */
+.icon-word {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232B579A'%3E%3Cpath d='M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16h-8v-2h8v2zm0-4h-8v-2h8v2zm-3-5V3.5L18.5 9H13z'/%3E%3C/svg%3E");
+}
+
+/* Ícone CAMERA (Preto/Cinza) */
+.icon-camera {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23333'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z'/%3E%3C/svg%3E");
+}
+
+/* Ícone IMAGEM (Preto/Cinza) */
+.icon-image {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23333'%3E%3Cpath d='M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z'/%3E%3C/svg%3E");
+}
+
+.icon-pdf {    
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjRTJFMUU1IiBkPSJNMTI4IDBoMjU2djEyOEgxMjh6Ii8+PHBhdGggZmlsbD0iI0I5M0EyNyIgZD0iTTQ2NCAxMjhIMzQ0VjBoMTIweiIvPjxwYXRoIGZpbGw9IiNFMjE1MUQiIGQ9Ik00NDggMTI4SDMzNlYwSDE2QzcuMiAwIDAgNy4yIDAgMTZ2NDgwYzAgOC44IDcuMiAxNiAxNiAxNmg0ODBjOC44IDAgMTYtNy4yIDE2LTE2VjE2MGMwLTguOC03LjItMTYtMTYtMTZ6TTM0NCA2NEw0MTYgMTI4SDM0NFY2NHoiLz48cGF0aCBmaWxsPSIjRkZGIiBkPSJNMTIxLjYgMzA4LjVjLTUuNiAwLTEwLjEtNC41LTEwLjEtMTAuMXYtODguMWMwLTUuNiA0LjUtMTAuMSAxMC4xLTEwLjFoNDkuMmM1LjYgMCAxMC4xIDQuNSAxMC4xIDEwLjF2MTcuOGMwIDUuNi00LjUgMTAuMS0xMC4xIDEwLjFoLTI5MXYyMC40aDI5LjFjNS42IDAgMTAuMSA0LjUgMTAuMSAxMC4xdjE3LjhjMCA1LjYtNC41IDEwLjEtMTAuMSAxMC4xaC00OS4yem0xMDYuOSAwdjEyLjRoLTQ4LjR2LTEyNS40aDQ4LjR2MTIuNGgtMzV2MzkuNGgzNS40djEwaC0zNS40djUxLjJoMzV6bTE0MS43IDBjMCA1LjYtNC41IDEwLjEtMTAuMSAxMC4xaC03NC44Yy01LjYgMC0xMC4xLTQuNS0xMC4xLTEwLjF2LTEyNS40YzAtNS42IDQuNS0xMC4xIDEwLjEtMTAuMWg3NC44YzUuNiAwIDEwLjEgNC41IDEwLjEgMTAuMXYxMjUuNHptLTYyLjUtMTEzaDUyLjF2MTAyLjloLTUyLjF2LTEwMi45eiIvPjwvc3ZnPg==");
+}

@@ -1,0 +1,280 @@
+<div class="row ">
+
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">
+      {{title}}
+
+    </div>
+    <div class="card-body">
+
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados básicos de cadastro">
+          <div class="row">
+
+
+            <!-- mask="(999) 000-0000"  -->
+            <form [formGroup]="form" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm">
+
+
+              <h6 class="subheading">INFORMAÇÕES PRINCIPAIS</h6>
+
+              <div class="row">
+                <div class="col-md-3" style="float: left;">
+                  <app-seletor-dropdown 
+                    [Title]="'Tipo de Título'" 
+                    #dropdownTituloTipo 
+                    (OnChange)="ChangeDropdown('TituloTipo',$event)">
+                  </app-seletor-dropdown>
+                  <mat-hint *ngIf="form.get('tituloTipoId')?.errors?.['required'] && submitted==true" style="color: red;">Campo obrigatório</mat-hint>
+                </div>
+                
+                <div class="col-md-3" style="float: left;">
+                  <app-seletor-dropdown 
+                    [Title]="'Tipo de Documento'" 
+                    #dropdownTipoDocumento 
+                    (OnChange)="ChangeDropdown('TipoDocumento',$event)">
+                  </app-seletor-dropdown>
+                  <mat-hint *ngIf="form.get('tipoDocumentoId')?.errors?.['required'] && submitted==true" style="color: red;">Campo obrigatório</mat-hint>
+                </div>
+
+                <div class="col-md-3" style="float: left;">
+                  <app-seletor-dropdown 
+                    [Title]="'Banco'" 
+                    #dropdownBanco 
+                    (OnChange)="ChangeDropdown('Banco',$event)">
+                  </app-seletor-dropdown>
+                </div>
+
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">                                          
+                    <input matInput placeholder="Número Original" formControlName="numeroOriginal">                      
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">                                          
+                    <input matInput placeholder="Série" formControlName="serie">                      
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">                                          
+                    <input matInput type="number" placeholder="Número" formControlName="numero">                      
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <mat-label>Data de Emissão</mat-label>
+                    <input matInput [matDatepicker]="picker" formControlName="emissao" required>
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                    <mat-hint *ngIf="form.get('emissao')?.errors?.['required'] && submitted==true" style="color: red;">Campo obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <mat-label>Competência</mat-label>
+                    <input matInput [matDatepicker]="pickerCompetencia" formControlName="competencia" required>
+                    <mat-datepicker-toggle matSuffix [for]="pickerCompetencia"></mat-datepicker-toggle>
+                    <mat-datepicker #pickerCompetencia></mat-datepicker>
+                    <mat-hint *ngIf="form.get('competencia')?.errors?.['required'] && submitted==true" style="color: red;">Campo obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">                                          
+                    <input matInput type="number" step="0.01" placeholder="Valor" formControlName="valor" required>                      
+                    <mat-hint *ngIf="form.get('valor')?.errors?.['required'] && submitted==true" style="color: red;">Campo obrigatório</mat-hint>
+                    <mat-hint *ngIf="form.get('valor')?.errors?.['min'] && submitted==true" style="color: red;">Valor deve ser maior que zero</mat-hint>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <mat-label>Fornecedor</mat-label>
+                    <input matInput [value]="fornecedorNome || ''" readonly placeholder="Clique para buscar fornecedor">
+                    <button mat-icon-button matSuffix type="button" (click)="OpenFornecedorSearch()" title="Buscar Fornecedor">
+                      <mat-icon>search</mat-icon>
+                    </button>
+                    <mat-hint *ngIf="form.get('fornecedorId')?.errors?.['required'] && submitted==true" style="color: red;">Campo obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">                                          
+                    <input matInput type="number" step="0.01" placeholder="Taxa de Juros Mensal (%)" formControlName="taxaJurosMensal">                      
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-3" style="float: left;">
+                  <mat-checkbox formControlName="ativo">Ativo</mat-checkbox>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <mat-label>Quantidade de Repetições</mat-label>
+                    <input matInput type="number" placeholder="Ex: 36 (para contratos)" formControlName="quantidadeRepeticoes" min="0" max="36">
+                    <mat-hint>Deixe vazio ou 0 para não repetir. Máximo: 36</mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <mat-label>Intervalo entre Repetições (meses)</mat-label>
+                    <input matInput type="number" placeholder="Padrão: 1 mês" formControlName="intervaloRepeticaoMeses" min="1">
+                    <mat-hint>Intervalo em meses entre cada repetição</mat-hint>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <!-- Seção de Parcelas e Lançamentos Rateados em duas colunas -->
+              <div class="row mt-4">
+                <!-- Coluna 1: Parcelas -->
+                <div class="col-md-6">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="subheading mb-0">PARCELAS DO TÍTULO</h6>
+                    <button type="button" class="btn btn-success btn-sm" (click)="OpenTituloParcelaGerarModal()">
+                      <i class="fa fa-calendar"></i> Gerar Parcelas
+                    </button>
+                  </div>
+                  <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-striped table-bordered table-hover">
+                      <thead class="table-light" style="position: sticky; top: 0; z-index: 10;">
+                        <tr>
+                          <th style="width: 60px;">Ordem</th>
+                          <th style="width: 120px;">Vencimento</th>
+                          <th class="text-end" style="width: 120px;">Valor</th>
+                          <th class="text-end" style="width: 120px;">Saldo</th>
+                          <th style="width: 120px;">Liquidado</th>
+                          <th style="width: 100px;">Status</th>
+                          <th style="width: 150px;">Ações</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let parcela of tituloParcelas; trackBy: trackByParcela">
+                          <td>{{parcela.ordem}}</td>
+                          <td>
+                            {{parcela.vencimento | date:'dd/MM/yyyy'}}
+                          </td>
+                          <td class="text-end">
+                            {{parcela.valorParcela | number:'1.2-2'}}
+                          </td>
+                          <td class="text-end">
+                            {{(parcela.saldo !== null && parcela.saldo !== undefined) ? parcela.saldo : parcela.valorParcela | number:'1.2-2'}}
+                          </td>
+                          <td>
+                            {{parcela.liquidado ? (parcela.liquidado | date:'dd/MM/yyyy') : '-'}}
+                          </td>
+                          <td>
+                            <span class="badge" [class.bg-success]="parcela.tituloStatusId === 2" 
+                                  [class.bg-warning]="parcela.tituloStatusId === 1">
+                              {{parcela.tituloStatusId === 2 ? 'Liquidado' : 'Pendente'}}
+                            </span>
+                          </td>
+                          <td class="text-center">
+                            <small class="text-muted">Editar no modal</small>
+                          </td>
+                        </tr>
+                        <tr *ngIf="!tituloParcelas || tituloParcelas.length === 0">
+                          <td colspan="7" class="text-center">
+                            Nenhuma parcela cadastrada. Use o botão "Gerar Parcelas" para criar.
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Coluna 2: Lançamentos Rateados -->
+                <div class="col-md-6">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="subheading mb-0">LANÇAMENTOS RATEADOS</h6>
+                    <button type="button" class="btn btn-success btn-sm" (click)="OpenTituloRateioModal()">
+                      <i class="fa fa-list"></i> Rateio
+                    </button>
+                  </div>
+                  <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-striped table-bordered table-hover">
+                      <thead class="table-light" style="position: sticky; top: 0; z-index: 10;">
+                        <tr>
+                          <th>Filial</th>
+                          <th>Conta Contábil</th>
+                          <th>Centro de Custo</th>
+                          <th class="text-end">Valor</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let item of tituloRateios; trackBy: trackByTituloRateio">
+                          <td>{{item.filialNome || ''}}</td>
+                          <td>{{item.contaContabilNome || ''}}</td>
+                          <td>{{item.centroCustoNome || ''}}</td>
+                          <td class="text-end">{{item.valor | number:'1.2-2'}}</td>
+                        </tr>
+                        <tr *ngIf="!tituloRateios || tituloRateios.length === 0">
+                          <td colspan="4" class="text-center">Nenhum lançamento rateado cadastrado.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              
+               <!-- *ngIf="mode=='zero'" -->
+               <div class="d-block text-end mt-3">
+                <button class="btn-shadow-primary btn btn-primary btn-lg" (click)="Back()">Voltar à Lista</button>
+
+                <input type="submit" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;"
+                  value="Salvar" >
+              </div>
+
+            </form>
+          </div>
+        </ngx-tab>
+
+        <!-- <ngx-tab tabTitle="COMPLEMENTOS" tabSubTitle="Informações complementares" >
+          
+        </ngx-tab> -->
+      </ngx-tabset>
+
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal de busca de fornecedor -->
+<app-pessoa-search-modal-plus 
+  #pessoaSearchModal
+  [Title]="'Buscar Fornecedor'"
+  [tipoBusca]="'fornecedores'"
+  (OnSelecionChange)="OnFornecedorSelected($event)">
+</app-pessoa-search-modal-plus>
+
+<!-- Modal de Rateio -->
+<app-titulo-rateio-modal 
+  #tituloRateioModal
+  [tituloId]="model?.id"
+  [valorTotal]="form?.get('valor')?.value || 0"
+  [tituloParcelas]="tituloParcelas"
+  (OnItemsChange)="OnTituloRateioItemsChange($event)">
+</app-titulo-rateio-modal>
+
+<app-titulo-parcela-gerar-modal 
+  #tituloParcelaGerarModal
+  [tituloId]="model?.id"
+  [valorTotal]="form?.get('valor')?.value || 0"
+  (OnParcelasGeradas)="OnParcelasGeradas($event)">
+</app-titulo-parcela-gerar-modal>
+
+
+
+
+

@@ -1,0 +1,71 @@
+<div class="row">
+    <div class="parcelamento-form" *ngIf="form!=null">
+
+
+        <!-- <div class="col-md-4" style="float: left; padding-right: 4px;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Descrição</mat-label>
+                <input matInput [formControl]="form.controls.descricao" type="text" placeholder="Descrição">
+            </mat-form-field>
+        </div> -->
+
+        <div class="col-md-1" style="float: left; margin-right: 4px;">
+            <app-seletor-dropdown  [Title]="'Satus'" #dropdownStatus
+                (OnChange)="ChangeDrodown('status',$event)"></app-seletor-dropdown>
+        </div>
+        <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Vencimento</mat-label>
+                <input matInput [formControl]="form.controls.vencimento" type="date" placeholder="Vencimento">
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left; padding-right: 4px;">
+            <mat-form-field class="col-md-11" style="text-align: right;">
+                <mat-label>Vr. Parcela</mat-label>
+                <input matInput style="text-align: right;" [formControl]="form.controls.valorPArcela" type="number" placeholder="Vr. Parcela">
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left; padding-right: 4px;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Atraso Multa</mat-label>
+                <input matInput [formControl]="form.controls.atrasoMulta" type="number" placeholder="Atraso Multa">
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left; padding-right: 4px;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Atraso Diário</mat-label>
+                <input matInput [formControl]="form.controls.atrasoDiario" type="number" placeholder="Atraso Diário">
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left; padding-right: 4px;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Desconto</mat-label>
+                <input matInput [formControl]="form.controls.desconto" type="number" placeholder="Desconto">
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left; padding-right: 4px;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Acréscimo</mat-label>
+                <input matInput [formControl]="form.controls.acrescimo" type="number" placeholder="Acréscimo">
+            </mat-form-field>
+
+            <div style="width: 80px; float: right; position: absolute; margin-top: -56px;
+                 margin-left: 121px; cursor: pointer;" *ngIf="isLast==true">
+                <a (click)="AddParcela()" class="btn btn-primary" mat-mini-fab 
+                    title="Inserir parcelamento">
+                    <mat-icon class="add-course-btn">add</mat-icon></a>
+            </div>
+
+             <div style="width: 80px; float: right; position: absolute; margin-top: -56px;
+                 margin-left: 168px; cursor: pointer;" *ngIf="qtd>1">
+                <a (click)="RemoveParcela()" class="btn " style="background-color: red;" mat-mini-fab 
+                    title="Inserir parcelamento">
+                    <mat-icon class="remove-course-btn">remove</mat-icon></a>
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>

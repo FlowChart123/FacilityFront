@@ -1,0 +1,10 @@
+
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode==false"></app-left-toolbox-form>
+
+<app-turno-tnt-list [hidden]="editMode==true" (OnEdit)="Edit($event)" #dataList></app-turno-tnt-list>
+
+<app-turno-tnt-form  #dataForm (OnCallBack)="FormCallBack($event)" [model]="model" *ngIf="editMode==true"></app-turno-tnt-form>    
+
+
+
+

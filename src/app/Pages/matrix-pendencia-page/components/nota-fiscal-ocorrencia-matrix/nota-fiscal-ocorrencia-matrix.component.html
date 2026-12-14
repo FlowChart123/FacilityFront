@@ -1,0 +1,35 @@
+<div class="ocorrencias-timeline">
+  <div class="timeline-item" *ngFor="let item of (data || [])">
+    <div class="timeline-marker"></div>
+    <div class="timeline-content">
+      <div class="timeline-header">
+        <span class="timeline-datetime">
+          <i class="fa fa-fw fa-calendar"></i> {{ (item.data | date:'dd/MM/yyyy') || '—' }}
+          <span class="timeline-hora" *ngIf="item.hora">{{ item.hora }}</span>
+        </span>
+        <span class="timeline-ordem badge bg-secondary" *ngIf="item.ordem != null && item.ordem !== ''">Ordem {{ item.ordem }}</span>
+      </div>
+      <div class="timeline-title-row">
+        <h4 class="timeline-title">{{ item.descricao ?? '—' }}</h4>
+        <div class="timeline-actions">
+          <button *ngIf="getArquivosVisiveis(item)" type="button" class="btn btn-shadow btn-sm btn-primary" (click)="AbrirImagens(item)" title="Ver imagens">
+            <i class="fa fa-fw fa-image"></i> Ver imagens ({{ item.arquivos?.length || 0 }})
+          </button>
+        </div>
+      </div>
+      <div class="timeline-meta">
+        <span class="meta-item" *ngIf="item.codigo"><i class="fa fa-fw fa-barcode"></i> Código: {{ item.codigo }}</span>
+        <span class="meta-item" *ngIf="item.tracking"><i class="fa fa-fw fa-truck"></i> {{ item.tracking }}</span>
+      </div>
+      <p class="timeline-historico" *ngIf="item.ocorrenciaHistorico || item['OcorrenciaHistorico']">
+        {{ item.ocorrenciaHistorico ?? item['OcorrenciaHistorico'] }}
+      </p>
+    </div>
+  </div>
+  <div class="timeline-empty" *ngIf="!data || data.length === 0">
+    <i class="fa fa-inbox fa-2x text-muted"></i>
+    <p class="text-muted mb-0 mt-2">Nenhuma ocorrência registrada.</p>
+  </div>
+</div>
+
+<app-nota-fiscal-ocorrencia-imagens #imagens></app-nota-fiscal-ocorrencia-imagens>

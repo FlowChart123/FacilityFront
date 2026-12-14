@@ -1,0 +1,121 @@
+<div class="row ">
+
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">
+      {{title}}
+
+    </div>
+    <div class="card-body">
+
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados básicos de cadastro">
+          <div class="row">
+
+
+            <!-- mask="(999) 000-0000"  -->
+            <form [formGroup]="form" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm">
+              <h6 class="subheading">INFORMAÇÕES PRINCIPAIS</h6>
+              <div class="row">
+
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Documento" formControlName="doc" (change)="OnDocChange()">
+                    <mat-hint *ngIf="form.get('doc')?.errors?.['required'] &&  submitted==true">Informe o documento -
+                      apenas
+                      números</mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Empresa" formControlName="empresa">
+                    <mat-hint *ngIf="form.get('empresa')?.errors?.['required'] &&  submitted==true">Informe a empresa
+                    </mat-hint>
+                  </mat-form-field>
+                </div>
+                <!-- <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Nome" formControlName="nome">
+                    <mat-hint *ngIf="form.get('nome')?.errors?.['required'] &&  submitted==true">Informe o nome do proprietário
+                      </mat-hint>
+                  </mat-form-field>
+                </div> -->
+
+                <!-- <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Endereço" formControlName="endereco">
+                    <mat-hint *ngIf="form.get('endereco')?.errors?.['required'] &&  submitted==true">Informe o endereço
+                      </mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Número" formControlName="numero">
+                    <mat-hint *ngIf="form.get('numero')?.errors?.['required'] &&  submitted==true">Informe o endereço
+                      </mat-hint>
+                  </mat-form-field>
+                </div>
+
+                 <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Município" formControlName="municipio">
+                    <mat-hint *ngIf="form.get('municipio')?.errors?.['required'] &&  submitted==true">Informe o município
+                      </mat-hint>
+                  </mat-form-field>
+                </div> -->
+
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Email" formControlName="email">
+                    <mat-hint *ngIf="form.get('email')?.errors?.['required'] &&  submitted==true">Informe o email
+                    </mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-3" style="float: left;">
+                  <app-seletor-dropdown [Title]="'Tipo RNTC'" #dropdownRntc
+                    (OnChange)="ChangeDropdown('tipoRntc',$event)"></app-seletor-dropdown>
+                </div>
+
+                <div class="col-md-1" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="RNTC" formControlName="rntc">
+                    <mat-hint *ngIf="form.get('rntc')?.errors?.['required'] &&  submitted==true">Informe o
+                      rntc</mat-hint>
+                  </mat-form-field>
+                </div>
+
+
+                <div style="margin-top: 40px;" *ngIf="model">
+                  <h6 class="subheading">ENDEREÇO</h6>
+                  <app-endereco-selector-tenant-ciente #endereco></app-endereco-selector-tenant-ciente>
+                </div>
+
+
+              </div>
+
+              <div class="d-block text-end ">
+                <button class="btn-shadow-primary btn btn-primary btn-lg" (click)="Back()">Voltar à Lista</button>
+
+                <input type="submit" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;"
+                  value="Salvar">
+              </div>
+
+            </form>
+          </div>
+        </ngx-tab>
+
+        <!-- <ngx-tab tabTitle="COMPLEMENTOS" tabSubTitle="Informações complementares" >
+          
+        </ngx-tab> -->
+      </ngx-tabset>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+<app-pessoa-search-modal (OnSelecionChange)="ModalSelected($event)" #pessoaSearch></app-pessoa-search-modal>

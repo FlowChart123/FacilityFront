@@ -1,0 +1,95 @@
+<div class="card mb-3">
+  <div class="card-header-tab card-header">
+    <div class="card-header-title font-size-lg  fw-normal">
+      <i class="header-icon lnr-laptop-phone me-3 text-muted opacity-6"> </i>
+      Cadastro de produtos (tnt)
+    </div>
+    <div class="btn-actions-pane-right">
+      <div role="group" class="btn-group-sm btn-group form-toolbox">
+        <button class="btn btn-shadow btn-sm btn-primary" (click)="_toggleSelection()" *ngIf="_stateEdit==true">
+          Selecionar
+        </button>
+        <button class="btn-shadow btn btn-dark" (click)="_toggleSelection()"
+          *ngIf="_stateEdit==false">Selecionar</button>
+        <button class="btn-shadow btn btn-dark" (click)="refresh()">Atualizar</button>
+        <button type="button" class="btn-shadow btn btn-dark" [disabled]="!_stateEdit || selecteds().length==0"
+          (click)="_remove(null)">Remover</button>
+      </div>
+    </div>
+  </div>
+  <form>
+    <div class="p-2">
+      <div class="row">
+        <label for="staticEmail" style="margin-left: 0px;" class="col-auto col-form-label">Pesquisa:</label>
+        <div class="col-auto" style="padding-left: 0px; width: 350px;">
+
+          <div class="input-group mb-3">
+            <input type="text" style="margin-left: 0px !important;" id="sleSearch" class="form-control ms-2"
+              name="searchTerm" [(ngModel)]="searchTerm" placeholder="Digite para pesquisar...">
+            <div class="input-group-append" [hidden]="!searchTerm || searchTerm.length==0">
+              <span class="input-group-text btn btn-primary" id="basic-addon2" (click)="searchTerm=''"
+                style="cursor: pointer; height: 100%;">
+                <i aria-hidden="true" title="close" class="fa fa-fw fa-close"></i>
+              </span>
+            </div>
+          </div>
+
+          <span class="ms-3" *ngIf="loading$ | async"
+            style="position: absolute; right: 100px; margin-top: -30px;">Carregando...</span>
+        </div>
+      </div>
+    </div>
+    <table class="table table-striped">
+    
+      <thead>
+        <tr>
+          <th [hidden]="!_stateEdit" style="width:75px !important"></th>
+          <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'codigo'">Código</th>
+          <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'descricao'">Descrição</th>
+          <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'pessoa.nome'">Pessoa</th>
+
+          <th scope="col " class="text-center">Opções</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- records$ | async -->
+        <tr *ngFor="let item of data   " class="hoverlist">
+          <!-- CONTROLS -->
+          <th [hidden]="!_stateEdit" style="width:75px !important; text-align: center;">
+            <input type="checkbox" [(ngModel)]="item._selected" [ngModelOptions]="{standalone:true}">
+          </th>
+
+          <td>
+            <ngb-highlight [result]="item.produto.codigo" [term]="searchTerm"></ngb-highlight>
+          </td>
+
+          <td>
+            <ngb-highlight [result]="item.produto.descricao" [term]="searchTerm"></ngb-highlight>
+          </td>
+
+          <td>
+            <ngb-highlight [result]="item.produto.pessoa.nome" [term]="searchTerm"></ngb-highlight>
+          </td>
+
+          <td class="text-center">
+            <a class="btn" (click)="_edit(item)"> <i class="fa fa-fw fa-pencil" aria-hidden="true"
+                style="float: left; cursor: pointer;"></i></a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="card-footer pb-0">
+      <div class="d-flex w-100 justify-content-between">
+        <ngb-pagination [maxSize]="5" [collectionSize]="total$ | async " [(page)]="page"
+          [pageSize]="pageSize"></ngb-pagination>
+        <select class="custom-select form-select" style="width: auto" name="pageSize" [(ngModel)]="pageSize">
+          <option [ngValue]="5">5 itens por página</option>
+          <option [ngValue]="10">10 itens por página</option>
+          <option [ngValue]="15">15 itens por página</option>
+        </select>
+      </div>
+    </div>
+  </form>
+</div>
+
+<app-confirm-delete-modal #deleteModal (OnConfirmDelete)="ConfirmDelete()"></app-confirm-delete-modal>

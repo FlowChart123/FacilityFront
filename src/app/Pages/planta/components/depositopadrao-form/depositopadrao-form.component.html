@@ -1,0 +1,115 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <form [formGroup]="form" id="formPadrao" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm">
+
+    <div class="modal-header">
+      <h4 class="modal-title">DEPÓSITO PADRÃO</h4>
+      <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>{{Title}}</p>
+
+
+      <div class="row ">
+        <div class="card-hover-shadow-2x mb-3 card">
+          <div class="card-body">
+            <div class="row">
+
+              <h6 class="subheading">INFORMAÇÕES DO PADRÃO  - <b style="color:darkblue">{{subTitle}} </b></h6>
+              <div class="row">
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Início Rua" formControlName="inicioRua" required minlength="3" maxlength="3">
+                    <mat-hint *ngIf="form.get('inicioRua')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <!-- <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Lado" formControlName="lado" required>
+                    <mat-hint *ngIf="form.get('lado')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório</mat-hint>
+                  </mat-form-field>
+                </div> -->
+
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Início Prédio" formControlName="inicioPredio" required minlength="3" maxlength="3">
+                    <mat-hint *ngIf="form.get('inicioPredio')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Início Andar" formControlName="inicioAndar" required minlength="3" maxlength="3">
+                    <mat-hint *ngIf="form.get('inicioAndar')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Início Apto." formControlName="inicioApartamento" required minlength="3" maxlength="3">
+                    <mat-hint *ngIf="form.get('inicioApartamento')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+              </div>
+              <!-- -------------- -->
+
+              <div class="row">
+
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Final Rua" formControlName="finalRua" required minlength="3" maxlength="3">
+                    <mat-hint *ngIf="form.get('finalRua')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+
+
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Final Prédio" formControlName="finalPredio" required minlength="3" maxlength="3"> 
+                    <mat-hint *ngIf="form.get('finalPredio')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Final Andar" formControlName="finalAndar" required minlength="3" maxlength="3">
+                    <mat-hint *ngIf="form.get('finalAndar')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Final Apto." formControlName="finalApartamento" required minlength="3" maxlength="3">
+                    <mat-hint *ngIf="form.get('finalApartamento')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="c('Close click')">Cancelar</button>
+      <input type="submit" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;" value="Salvar">
+
+
+    </div>
+
+  </form>
+</ng-template>

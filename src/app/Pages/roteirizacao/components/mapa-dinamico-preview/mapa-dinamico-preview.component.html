@@ -1,0 +1,12 @@
+<div id="mapAux" style="                    
+    height:544px;
+    width: 1010px;
+    "></div>
+
+<br>
+<span>Qtd. destinatários: {{qtdEnviado}}</span> <br>
+<span>Endereços encontrados: {{encontrados}}</span>
+
+<app-detalhes-parada-modal #detalhesRota [data]="PontoSelecionado"></app-detalhes-parada-modal>
+
+<app-endereco-normalizador-roteirizacao-modal #normalizador (OnConfirm)="OnConfirm()"></app-endereco-normalizador-roteirizacao-modal>

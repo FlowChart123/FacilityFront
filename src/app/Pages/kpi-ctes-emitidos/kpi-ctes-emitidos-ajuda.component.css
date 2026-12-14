@@ -1,0 +1,12 @@
+.kpi-ajuda-page .card-body section + section {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding-top: 1rem;
+}
+
+.kpi-ajuda-page ul {
+  padding-left: 1.25rem;
+}
+
+.kpi-ajuda-page li {
+  margin-bottom: 0.25rem;
+}

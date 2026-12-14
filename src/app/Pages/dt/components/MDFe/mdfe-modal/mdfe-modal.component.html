@@ -1,0 +1,203 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">MDfe</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <div class="modal-body">
+
+
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2" [destroyOnHide]="false"
+        [orientation]="currentOrientation">
+        <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados do MDEF" [active]="tabid==0">
+
+          <div class="row">
+            <form [formGroup]="form" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm"
+              id="primaryForm">
+              <h6 class="subheading">INFORMAÇÕES PRINCIPAIS</h6>
+
+              <div class="row">
+                <div class="col-md-2" style="float: left;">
+                  <label>Modal</label>
+                  <select id="custom-inp-top" type="select" class="form-select" formControlName="modalId">
+                    <option *ngFor="let i of modals" value="{{ i.id }}">
+                      {{ i.descricao }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Município Início" style="cursor: pointer;" readonly required
+                      formControlName="municipioInicioTransporteId" value="{{municipioInicioNome}}"
+                      (click)="OpenMunicipio('inicio')">
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Município Final" style="cursor: pointer;" readonly required
+                      formControlName="municipioFinalTransporteId" value="{{municipioFinalNome}}"
+                      (click)="OpenMunicipio('final')">
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+                  <label>Tipo Emitente</label>
+                  <select id="custom-inp-top" type="select" class="form-select" formControlName="mdfeTipoEmitenteId"
+                    required>
+                    <option *ngFor="let i of tipoEmitentes" value="{{ i.id }}">
+                      {{ i.descricao }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row" style="margin-top: 6px;">
+                <div class="col-md-2" style="float: left;">
+                  <label>Tipo Emissão</label>
+                  <select id="custom-inp-top" type="select" class="form-select" formControlName="mdfeTipoEmissaoId"
+                    required>
+                    <option *ngFor="let i of tiposEmissao" value="{{ i.id }}">
+                      {{ i.descricao }}
+                    </option>
+                  </select>
+                </div>
+
+
+                <div class="col-md-2" style="float: left;">
+                  <label>Tipo Carga</label>
+                  <select id="custom-inp-top" type="select" class="form-select" formControlName="mdfeTipoCargaId">
+                    <option *ngFor="let i of tiposCarga" value="{{ i.id }}">
+                      {{ i.nome }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="CEP Início" formControlName="cepInicioTransporte" mask="00000-000"
+                      required>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="CEP Final" formControlName="cepFinalTransporte" mask="00000-000"
+                      required>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Distância" type="number" formControlName="distancia" required>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Número" type="number" formControlName="numero" required>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row" style="margin-top: 6px;">
+                <div class="col-md-2" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Modelo" formControlName="modelo" required>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+                  
+                    <label>Ind. Canal Verde</label>
+                    <input  placeholder="Ind. Canal Verde" formControlName="indicadorCanalVerde" type="checkbox" style="margin-left: 4px; margin-top: 4px; position: absolute;">
+                  
+                </div>
+                <div class="col-md-2" style="float: left;">
+                  
+                    <label>Ind. Carr. Posterior</label>
+                    <input  placeholder="Ind. Canal Verde" formControlName="indicadorCarregamentoPosterior" type="checkbox" style="margin-left: 4px; margin-top: 4px;  position: absolute">
+                  
+                </div>
+
+              </div>
+            </form>
+          </div>
+          <!-- fim do form -->
+
+          <div *ngIf="romaneiosAssociados && romaneiosAssociados.length>0">
+
+            <h6 class="subheading">ROMANEIOS DISPONÍVEIS</h6>
+            <table class="table table-striped">
+              <colgroup>
+                <col style="width:100px; text-align: right; padding-right: 10px;" />
+                <col style="width:175px; text-align: left;" />
+                <col style="width:600px; text-align: left;" />
+                <col />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col" style="text-align: right; padding-right: 10px;">Número</th>
+                  <th scope="col">Tipo de Romaneio</th>
+                  <th scope="col">Observação
+                  </th>
+                  <th scope="col">Filial Destino
+                  </th>
+                  <th scope="col">Lacres
+                  </th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- records$ | async -->
+                <tr *ngFor="let romaneio of romaneiosAssociados " class="hoverlist">
+                  <td style="text-align: right; padding-right: 10px;">
+                    {{romaneio.numero}}
+                  </td>
+
+                  <td>
+                    {{romaneio.romaneioTipo}}
+                  </td>
+
+                  <td>
+                    {{romaneio.observacao}}
+                  </td>
+                  <td>
+                    {{romaneio.filialDestino}}
+                  </td>
+
+                  <td>
+                    {{romaneio.lacres}}
+                  </td>
+                  <td>
+                    <input type="checkbox" [(ngModel)]="romaneio.selected" (change)="AssignRomaneios()"
+                      [disabled]="!romaneio.available">
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+
+          </div>
+
+          <div *ngIf="!romaneiosAssociados || romaneiosAssociados.length==0">
+            Não há romaneios disponíveis para associar
+          </div>
+
+        </ngx-tab>
+        <ngx-tab tabTitle="PERCURSO" tabSubTitle="Informações do percurso" [active]="tabid==1">
+          <app-mdfe-percursp-list [parentId]="model.id" #percurso
+            (OnInit)="InitPercurso($event)"></app-mdfe-percursp-list>
+        </ngx-tab>
+      </ngx-tabset>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+    <button type="submit" form="primaryForm" class="btn btn-primary" role="submitter">Salvar</button>
+  </div>
+</ng-template>
+
+<app-seletor-municipios-modal #seletorMunicipios (OnSelect)="MunicipioSelected($event)"></app-seletor-municipios-modal>

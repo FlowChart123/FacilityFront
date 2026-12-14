@@ -1,0 +1,38 @@
+
+
+  <button (click)="NewItem()" class="btn btn-primary" style="margin-top: 10px; width: 150px;">Inserir
+                    Registro</button>
+                    <br><br>
+
+<table class="table table-striped firstrow">
+    <thead>
+        <tr>
+            <th scope="col" dtHeader  [grid]="'primary'" [field]="'data'">Código de Barras</th>
+            <th scope="col" dtHeader  [grid]="'primary'" [field]="'tipo'">Fator</th>
+            <th scope="col" dtHeader  [grid]="'primary'" [field]="'descricao'">Unidade de Medida</th>
+            <th scope="col ">Opções</th>
+        </tr>
+    </thead>
+    <tbody>        
+        <tr *ngFor="let item of data  " class="hoverlist ">
+            <td>
+                {{item.codigoDeBarra }}
+            </td>
+            <td>
+                {{item.fator}}
+            </td>
+            <td>
+                {{item.unidadeMedida}}
+            </td>
+            <td>
+                <a class="btn" (click)="Edit(item)"> <i class="fa fa-fw fa-pencil" aria-hidden="true"
+                        style="float: left; cursor: pointer;"></i></a>
+
+                           <a class="btn" (click)="Delete(item)"> <i class="fa fa-fw fa-trash" aria-hidden="true"
+                        style="float: left; cursor: pointer;"></i></a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<app-produto-embalagens-modal #formModal (OnUpdated)="Reload($event)"></app-produto-embalagens-modal>

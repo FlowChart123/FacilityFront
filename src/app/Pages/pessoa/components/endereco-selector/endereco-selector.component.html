@@ -1,0 +1,166 @@
+<form class="example-form">
+
+    <div class="row" *ngIf="UltimoEnderecoPesquisado!=null" style="margin-bottom: 20px;
+    border-bottom: 2px solid red;
+    padding-bottom: 10px;">
+        <div class="col-md-12" >
+            <span> Último endereço pesquisado:</span><br>
+            <span>{{UltimoEnderecoPesquisado}}</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- offset-md-1 -->
+        <div class="col-md-1 " style="float: left; margin-right: 4px; padding: 0px; text-align: center;">
+            <button class="btn btn-primary" title="Buscar Latitude/Longitude" style="width: 100%;" (click)="CheckGoogle()">Localizar</button>
+        </div>
+
+        <div class="col-md-1" style="float: left; margin-right: 4px;">
+            <app-seletor-dropdown [Title]="'Tipo Endereço'" #dropdownTipoEndereco></app-seletor-dropdown>
+        </div>
+
+       
+
+        <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Cep</mat-label>
+                <input matInput [formControl]="form.controls.cep" mask="00000-000" min="9" placeholder="CEP"
+                    (change)="FindCep()">
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-1" style="float: left; margin-right: 4px">
+            <app-seletor-dropdown [Title]="'UF'" #dropdownUF (OnChange)="OnChangeUF($event)"></app-seletor-dropdown>
+        </div>
+
+        <div class="col-md-3" style="float: left; margin-right: 4px">
+            <app-seletor-autocomplete [Title]="'Município'" #autoselecMunicipios (OnChange)="OnChangeMun($event)"></app-seletor-autocomplete>
+        </div>
+    
+        <div class="col-md-4" style="float: left; margin-right: 4px">
+            <app-seletor-autocomplete [Title]="'Bairro'" #autoselectBairros ></app-seletor-autocomplete>
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-md-1" style="float: left; margin-right: 4px;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Tipo Logradouro</mat-label>
+                <input matInput [formControl]="form.controls.tipoLogradouro">
+
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left; margin-right: 4px">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Logradouro</mat-label>
+                <input matInput [formControl]="form.controls.logradouro">
+
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left; margin-right: 4px">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Latitude</mat-label>
+                <input matInput readonly disabled [formControl]="form.controls.latitude" >
+
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-1" style="float: left; margin-right: 4px">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Longitude</mat-label>
+                <input matInput readonly disabled [formControl]="form.controls.longitude" >
+
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-1" style="float: left; margin-right: 4px">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Número</mat-label>
+                <input matInput [formControl]="form.controls.numero">
+
+            </mat-form-field>
+        </div>      
+
+        <div class="col-md-4" style="float: left; margin-right: 4px">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Complemento</mat-label>
+                <input matInput [formControl]="form.controls.complemento">
+
+            </mat-form-field>
+        </div>      
+
+        <button  style="width: 70px; float: right; position: relative; margin-left: auto;" *ngIf="indice>0" type="button" class="btn"
+            (click)="DeleteEndereco()" title="Remover endereço">
+            <i aria-hidden="true" title="close" class="fa fa-fw fa-close"></i>
+        </button>
+    </div>
+    <div class="row">
+
+    </div>
+
+
+    
+
+</form>
+
+
+    
+
+<ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-content">
+
+
+        <div class="modal-header">
+            <h4 class="modal-title">Selecione o cep</h4>
+            <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+            </button>
+        </div>
+
+        <div class="modal-body" style="display: block;">
+
+            <div style="width: 100%; height: 400px; overflow-y: scroll;">
+                <table class="table table-striped" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Cep</th>
+                            <th>Tipo</th>
+                            <th>Localidade</th>
+                            <th>Bairro</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let zip of lista_ceps">
+                                <td>
+                                    {{zip.cep1}}
+                                </td>
+                                <td>
+                                    {{zip.tipoOfiial}}
+                                </td>                             
+                                <td>
+                                    {{zip.nomeOficial}}
+                                </td>
+                                <td>
+                                    {{zip.bairro1Oficial}}
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary" (click)="SelecionaCep(zip)">Selecionar</button>
+                                </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+               
+            
+
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+        </div>
+    </div>
+</ng-template>
+
+<!-- <app-seletor-places-searchbox #seletorPlaces></app-seletor-places-searchbox> -->
+<app-seletor-places-service #seletorPlaces (OnSelecionChange)="GoogleAddressFound($event)"></app-seletor-places-service>

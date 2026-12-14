@@ -1,0 +1,183 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Dados da nota fiscal: {{numero}} </h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+    </button>
+  </div>
+  <div class="modal-body">
+    <!-- (onSelect)="changeTab($event)" -->
+    <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+      <ngx-tab tabTitle="NOTA FISCAL" tabSubTitle="Dados básicos da nota fiscal">
+        <div class="row">
+          <!-- mask="(999) 000-0000"  -->
+          <form>
+            <h6 class="subheading">INFORMAÇÕES PRINCIPAIS</h6>
+            <div class="row">
+              <div class="col-md-1" style="float: left;">
+                <mat-form-field class="col-md-12">
+                  <input matInput placeholder="Número" value="{{data.notaFiscal.numero}}" readonly>
+                </mat-form-field>
+              </div>
+              <div class="col-md-4" style="float: left;">
+                <mat-form-field class="col-md-12">
+                  <input matInput placeholder="Emitente" value="{{data.emitente.nome}}" readonly>
+                </mat-form-field>
+              </div>
+              <div class="col-md-4" style="float: left;">
+                <mat-form-field class="col-md-12">
+                  <input matInput placeholder="Destinatário" value="{{data.destinatario.nome}}" readonly>
+                </mat-form-field>
+              </div>
+              <div class="col-md-1" style="float: left;">
+                <mat-form-field class="col-md-12">
+                  <input matInput placeholder="No. Cliente" value="{{data.notaFiscal.numeroCliente}}" readonly>
+                </mat-form-field>
+              </div>
+              <div class="col-md-1" style="float: left;">
+                <mat-form-field class="col-md-12">
+                  <input matInput placeholder="Série" value="{{data.notaFiscal.serie}}" readonly>
+                </mat-form-field>
+              </div>
+              <div class="col-md-1" style="float: left;">
+                <mat-form-field class="col-md-12">
+                  <input matInput placeholder="Entrada" type="date" value="{{data.notaFiscal.dataEntrada}}" readonly>
+                </mat-form-field>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="row">
+          <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-12">
+              <input matInput placeholder="Emissão" type="date" value="{{data.notaFiscal.emissao}}" readonly>
+            </mat-form-field>
+          </div>
+           <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-12">
+              <input matInput placeholder="Previsão Entrega" type="date" value="{{data.notaFiscal.dataPrevisaoEntrega}}" readonly>
+            </mat-form-field>
+          </div>
+           <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-12">
+              <input matInput placeholder="Data Conclusão" type="date" value="{{data.notaFiscal.dataConclusao}}" readonly>
+            </mat-form-field>
+          </div>
+          <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-12">
+              <input matInput placeholder="Agendamento" type="date" value="{{data.notaFiscal.agendamentoData}}" readonly>
+            </mat-form-field>
+          </div>
+          <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-12">
+              <input matInput placeholder="Período" type="date" value="{{data.notaFiscal.agendamentoPeriodo}}" readonly>
+            </mat-form-field>
+          </div>
+          <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-12">
+              <input matInput placeholder="No. Cliente"  value="{{data.notaFiscal.numeroCliente}}" readonly>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <h6 class="subheading">ARQUIVOS / XML</h6>
+          <span>Arquivos eletrônicos (XML)</span>
+          <br>
+          <div style="margin-left: 0px;">
+
+          
+          <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>cód. sefaz</th>
+                  <th>descrição</th>
+                  <th>protocolo</th>
+                  <th>data evento</th>
+                  <th>id arquivo</th>
+                  <th>ano</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of getItemsParaTabela()">
+                  <td>{{item.codsefaz ?? item.codigoSefaz}}</td>
+                  <td>{{item.descricao}}</td>
+                  <td>{{item.protocolo}}</td>
+                  <td>{{(item.dataEvento || item.data) | date:'dd/MM/yyyy'}}</td>
+                  <td>{{item.ArquivoId ?? item.arquivoId ?? item.idarquivo}}</td>
+                  <td>{{item.ano}}</td>
+                  <td style="text-align: right;">
+                    <button type="button" style="width: 135px;" class="btn btn-primary" (click)="downloadXmlArquivo(item)" title="Baixar XML">
+                        <i aria-hidden="true" class="fa fa-fw fa-download"></i> baixar XML
+                    </button>
+                    <button type="button" style="width: 90px; background-color: tomato; margin-left: 4px;" class="btn btn-primary" (click)="downloadPdfArquivo(item)" title="Baixar PDF">
+                        <i aria-hidden="true" class="fa-solid fa-file-pdf pdf-icon-red"></i> PDF
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+          </table>
+          </div>
+        </div>
+
+
+      </ngx-tab>
+      <ngx-tab tabTitle="ITENS NOTA FISCAL" tabSubTitle="Itens/produtos da nota fiscal">
+        <div class="row" *ngIf="data?.itens?.length">
+          <h6 class="subheading">ITENS</h6>
+          <div class="table-responsive">
+            <table class="table table-striped table-sm">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Cód.</th>
+                  <th>Descrição</th>
+                  <th>EAN</th>
+                  <th>NCM</th>
+                  <th>Qtd</th>
+                  <th>Un.</th>
+                  <th>V. Unit.</th>
+                  <th>Lote</th>
+                  <th>V. Prod.</th>
+                  <th>Pedido</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of data.itens">
+                  <td>{{ item.nItem }}</td>
+                  <td>{{ item.cProd }}</td>
+                  <td class="text-truncate" [title]="item.descricao" style="max-width: 200px;">{{ item.descricao }}</td>
+                  <td>{{ item.cEan }}</td>
+                  <td>{{ item.ncm }}</td>
+                  <td>{{ item.quantidade ?? item.qCom }}</td>
+                  <td>{{ item.uCom }}</td>
+                  <td>{{ item.vUnCom | number:'1.2-4' }}</td>
+                  <td>{{ item.lote }}</td>
+                  <td>{{ item.vProd | number:'1.2-2' }}</td>
+                  <td>{{ item.xPed }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="row" *ngIf="!data?.itens?.length">
+          <p class="text-muted mb-0">Nenhum item cadastrado para esta nota fiscal.</p>
+        </div>
+      </ngx-tab>
+      <ngx-tab tabTitle="PARTICIPANTES" tabSubTitle="Dados de emitente e destinatário">
+        <app-nota-fiscal-participante *ngIf="data!=null" [Title]="'EMITENTE'" [data]="data.emitente"></app-nota-fiscal-participante>
+        <app-nota-fiscal-participante *ngIf="data!=null" [Title]="'REMETENTE'" [data]="data.remetente"></app-nota-fiscal-participante>
+        <app-nota-fiscal-participante *ngIf="data!=null" [Title]="'DESTINATÁRIO'" [data]="data.destinatario"></app-nota-fiscal-participante>
+      </ngx-tab>
+      <ngx-tab tabTitle="OCORRÊNCIAS" tabSubTitle="Lista de ocorrências">
+        <div>
+            <app-nota-fiscal-ocorrencia-matrix [data]="data.ocorrencias" > </app-nota-fiscal-ocorrencia-matrix>
+        </div>
+      </ngx-tab>
+    </ngx-tabset>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+  </div>
+</ng-template>

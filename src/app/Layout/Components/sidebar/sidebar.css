@@ -1,0 +1,34 @@
+.clickable-span {
+  display: inline-block;
+  padding: 10px;
+  border: 1px solid #ccc;
+  cursor: context-menu; /* Indica que algo especial acontece */
+}
+
+.context-menu {
+  position: fixed; /* Fixa o menu em relação à janela do navegador */
+  z-index: 1000;   /* Garante que o menu esteja acima de outros elementos */
+  background: white;
+  border: 1px solid #aaa;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+  min-width: 150px;
+}
+
+.menu-item {
+  padding: 8px 15px;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background-color: #f0f0f0;
+}
+
+/* Opcional: Um "fundo" invisível que cobre a tela para fechar o menu ao clicar fora */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999; /* Um nível abaixo do menu */
+}

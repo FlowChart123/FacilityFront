@@ -1,0 +1,106 @@
+<!-- <mat-form-field class="col-md-11" (click)="open()" style=" cursor: pointer;">
+  <input matInput placeholder="Pessoa" [value]="Nome" readonly style=" cursor: pointer;">
+  <div class="mat-select-arrow ng-tns-c338-2" style="right: 0px;
+    position: absolute;
+    top: 12px;"></div>
+</mat-form-field> -->
+
+
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">{{Title}}</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+    </button>
+  </div>
+
+  <div class="modal-body">
+
+    <div class="card mb-3">
+      <form>
+        <div class="p-2">
+          <div class="row">
+            <label for="staticEmail" style="margin-left: 22px;" class="col-auto col-form-label">Pesquisa:</label>
+            <div class="col-auto" style="padding-left: 0px; width: 350px;">
+
+              <div class="input-group mb-3">
+                <input type="text" style="margin-left: 0px !important;" id="sleSearch" class="form-control ms-2"
+                  name="searchTerm" [(ngModel)]="searchTerm" placeholder="Digite para pesquisar...">
+                <div class="input-group-append" [hidden]="!searchTerm || searchTerm.length==0">
+                  <span class="input-group-text btn btn-primary" id="basic-addon2" (click)="searchTerm=''"
+                    style="cursor: pointer; height: 100%;">
+                    <i title="close" class="fa fa-fw fa-close"></i>
+                    <!-- aria-hidden="true" -->
+                  </span>
+                </div>
+              </div>
+
+
+              <span class="ms-3" *ngIf="loading$ | async"
+                style="position: absolute; right: 100px; margin-top: -30px;">Carregando...</span>
+            </div>
+          </div>
+        </div>
+        <table class="table table-striped" *ngIf="data && data.length>0">
+          <colgroup>
+            <col style="width:auto" />
+            <col style="width:auto" />
+            <col style="width:120px" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th [hidden]="!_stateEdit" style="width:75px !important"></th>
+              <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'nome'">Nome</th>
+              <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'docnum'">Doc.</th>
+              <th scope="col "></th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- records$ | async -->
+            <tr *ngFor="let item of data   " class="hoverlist">
+              <td>
+                {{strMax(item.nome,48)}}
+              </td>
+              <td>
+                {{item.docNum}}
+              </td>
+              <td>
+                <button class="btn btn-primary" type="button" (click)="Confirm(item)">Selecionar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="!data || data.length==0">
+          <br>
+          <span>Nenhum registro encontrado</span><br><br>
+          <button type="button" title="Adicionar novo registro" (click)="DoNewRecord()" class="btn btn-primary">
+            Adicionar novo registro
+          </button>
+          <br><br>
+        </div>
+        <div class="card-footer pb-0">
+          <div class="d-flex w-100 justify-content-between">
+            <ngb-pagination [maxSize]="5" [collectionSize]="total$ | async " [(page)]="page"
+              [pageSize]="pageSize"></ngb-pagination>
+            <select class="custom-select form-select" style="width: auto" name="pageSize" [(ngModel)]="pageSize">
+              <option [ngValue]="5">5 itens por página</option>
+              <option [ngValue]="10">10 itens por página</option>
+              <option [ngValue]="15">15 itens por página</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+
+
+
+
+
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+    <button type="button" class="btn btn-primary" (click)="confirm()" role="submitter">Salvar</button>
+  </div>
+</ng-template>

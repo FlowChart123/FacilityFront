@@ -1,0 +1,39 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="row">
+        <div class="col-md-3" style="float: left;">
+            <app-seletor-dropdown [Title]="'Tipo de Lançamento'" #dropLancamento
+                (OnChange)="ChangeDropdown('tipolancamento',$event)" required></app-seletor-dropdown>
+
+            <mat-hint *ngIf="form.get('contaCorrenteTipoLancamentoId')?.errors?.['required'] &&  submitted==true">
+                Este campo é obrigatório
+            </mat-hint>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Data" formControlName="data" type="date" required>
+                <mat-hint *ngIf="form.get('data')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Descrição" formControlName="descricao" type="text" required>
+                <mat-hint *ngIf="form.get('descricao')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Valor" formControlName="valor" type="number" required>
+                <mat-hint *ngIf="form.get('valor')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+    </div>
+</form>

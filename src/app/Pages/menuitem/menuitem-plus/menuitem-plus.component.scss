@@ -1,0 +1,56 @@
+ul {
+  list-style: none;
+}
+
+.circle {
+  border-radius: 50%;
+  font-size: 22px;
+  width: 65px;
+  height: 65px;
+  text-align: center;
+  line-height: 52px;
+  cursor: pointer;
+}
+
+.chevron {
+  color: white;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.right {
+  position: relative;
+  left: 2px;
+}
+
+.level1 {
+  border: 7.5px solid #d5e9f6;
+  background-color: #54a6d9;
+}
+
+.level2 {
+  border: 7.5px solid #eef6d5;
+  background-color: #bada55;
+}
+
+.level3 {
+  border: 7.5px solid #eef6d5;
+  background-color: #d67967;
+}
+
+.header {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.ul-sublevel {
+  margin-left: 15px;
+}
+
+.engine
+{
+    margin-left: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}

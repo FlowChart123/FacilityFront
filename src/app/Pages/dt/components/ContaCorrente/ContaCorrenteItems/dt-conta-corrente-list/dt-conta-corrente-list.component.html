@@ -1,0 +1,76 @@
+<div class="row" *ngIf="contaId!=''">
+    <div class="modal-body">
+        <!-- <h4 class="modal-title">{{Title}}</h4> -->
+
+        <div class="row">
+            <!-- <input style="width: 400px; float: left; margin-right: 4px;" max="44" class="form-control" type="text"
+                    [(ngModel)]="chave" [ngModelOptions]="{standalone:true}" placeholder="Digite ou cole a chave da nota/documento"> -->
+            <button style="float: left; width: 250px;" class="btn btn-primary" (click)="add()">Adicionar conta
+                corrente</button>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-md-12" *ngIf="data && data.length>0">
+                <table class="table table-striped">
+                    <thead>
+                        <tr style="text-transform: capitalize">
+                            <th>
+                                Tipo Lançamento
+                            </th>
+
+                            <th>
+                                Data
+                            </th>
+                            <th style=" text-align: right; padding-right: 4px;">
+                               Valor
+                            </th>
+                            <th>
+                                Histórico
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of data">
+                            <td>{{ item.contaCorrenteTipoLancamento? item.contaCorrenteTipoLancamento.descricao :'---'
+                                }}</td>
+                            <td>{{ item.data | date:'dd/MM/yyyy' }}</td>
+
+                            <td style=" text-align: right; padding-right: 4px;">
+                                {{ item.valor | currency:'R$ ' }}</td>
+                            <td>
+                                {{item.historico}}
+                            </td>
+
+                            <td>
+                                <a class="btn" (click)="RemoveItem(item)">
+                                    <i class="fa fa-fw fa-trash-o" aria-hidden="true" style="
+                                              float: left; position: relative; left: 15px;
+                                              cursor: pointer;
+                                              color: red;
+                                            "></i></a>
+
+                                <a class="btn" (click)="edit(item)">
+                                    <i class="fa fa-fw fa-pencil" aria-hidden="true" style="
+                                              float: left;
+                                              cursor: pointer;
+                                              color: black;
+                                            "></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+            <div class="col-md-12" *ngIf="!data || data.length==0">
+                <span> <b>Lista de contas está vazia </b></span>
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+<app-dt-conta-corrente-modal (OnInit)="InitContacorrentes($event)" #contaCorrenteModal (OnUpdated)="ContaUpdated()"></app-dt-conta-corrente-modal>

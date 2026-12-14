@@ -1,0 +1,89 @@
+<div class="row ">
+
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">
+      {{title}}
+
+    </div>
+    <div class="card-body">
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="Principal" tabSubTitle="Dados básicos de cadastro">
+          <div class="row">
+            <form [formGroup]="form" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm">
+              <h6 class="subheading">Informações principais</h6>
+              <div class="row">
+                <div class="col-md-6" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Veiculo" style="cursor: pointer;" readonly [value]="_veiculoNome"
+                      (click)="OpenSearchVeiculo()">
+
+
+                  </mat-form-field>
+                  <mat-hint *ngIf="form.get('veiculoId')?.errors?.['required'] &&  submitted==true">Campo
+                    obrigatório
+                  </mat-hint>
+                </div>
+
+                <div class="col-md-6" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Transportador" style="cursor: pointer;" readonly
+                      [value]="_transportadorNome" (click)="OpenSearchTransportador()">
+
+                  </mat-form-field>
+                  <mat-hint *ngIf="form.get('transportadorId')?.errors?.['required'] &&  submitted==true">Campo
+                    obrigatório
+                  </mat-hint>
+                </div>
+
+                <div class="col-md-6" style="float: left;"> 
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Motorista" style="cursor: pointer;" readonly [value]="_motoristaNome"
+                      (click)="OpenSearchMotorista()">
+
+
+                  </mat-form-field>
+                  <mat-hint *ngIf="form.get('transportadorId')?.errors?.['required'] &&  submitted==true">Campo
+                    obrigatório
+                  </mat-hint>
+                </div>
+
+              </div>
+
+              <!-- *ngIf="mode=='zero'" -->
+              <div class="d-block text-end ">
+
+                  <button *ngIf="IsPopPup==false" class="btn-shadow-primary btn btn-primary btn-lg"
+                  (click)="Back()">Voltar à Lista</button>
+
+                <input *ngIf="IsPopPup==true && inserting==false" type="button"
+                  class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;" value="Selecionar"
+                  (click)="SelectRecord()">
+
+                <input [disabled]="SaveDisable()" type="submit" class="btn-shadow-primary btn btn-primary btn-lg"
+                  style="margin-left: 5PX;" value="Salvar">
+
+              </div>
+
+            </form>
+          </div>
+        </ngx-tab>
+
+        <!-- <ngx-tab tabTitle="COMPLEMENTOS" tabSubTitle="Informações complementares" >
+          
+        </ngx-tab> -->
+      </ngx-tabset>
+
+
+    </div>
+  </div>
+</div>
+
+
+<app-transportador-tnt-search-modal-plus (OnSelecionChange)="ModalSelected($event,'transportador')"
+  [modoPessoaOpen]="modoPessoaOpen" #transportadorSearch></app-transportador-tnt-search-modal-plus>
+
+<app-motorista-search-modal-plus (OnSelecionChange)="ModalSelected($event,'motorista')"
+  [modoPessoaOpen]="modoPessoaOpen" #motoristaSearch></app-motorista-search-modal-plus>
+
+<app-veiculo-search-modal-plus (OnSelecionChange)="ModalSelected($event,'veiculo')"
+  #veiculoSearch></app-veiculo-search-modal-plus>

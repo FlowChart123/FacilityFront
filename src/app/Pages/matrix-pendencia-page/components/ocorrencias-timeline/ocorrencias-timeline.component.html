@@ -1,0 +1,60 @@
+<!-- <div class="timeline-container">
+        <div class="timeline-item" *ngFor="let item of data">
+            <div class="timeline-date">  {{item.data | date:'dd/MM/yyyy'}}</div>
+            <div class="timeline-content">
+                <h3>{{item.descricao}}</h3>
+                <p>Código: {{item.codigo}}  Hora: {{item.hora}}</p>
+            </div>
+        </div>
+
+      
+    </div> -->
+
+
+
+<div class="timesheet-v2">
+    <ul class="lista-minimalista">
+        <li *ngFor="let item of data">
+            <div class="col-hora">
+                <div *ngIf="item.data">
+                    {{item.data | date:'dd/MM/yyyy'}}<br>
+                    {{item.hora }}
+                </div>
+                <div *ngIf="!item.data">
+                    ---
+                </div>
+            </div>
+            <div class="col-conteudo">
+                <strong>Código: {{item.codigo}}</strong>
+                <div class="col-sm-10" style="float: left;">
+                    <p>
+                        <span *ngIf="item.descricao">{{item.descricao}} </span>
+                        <span *ngIf="!item.descricao">---</span>
+                        <ng-container *ngIf="item.arquivos.length==0">
+                            <br>
+                            <small>sem anexos</small>
+                        </ng-container>
+                    </p>
+                </div>
+                <div class="col-sm-2" style="float: left;">
+                    <button style="width: 135px;" *ngIf="getArquivosVisiveis(item)" class="btn btn-primary">Ver imagens
+                        <i aria-hidden="true" title="close" class="fa fa-fw fa-image" (click)="AbrirImagens(item)"></i>
+                    </button>
+                </div>
+                <!-- <button title="Excel" class="btn-icon icon-excel"></button>
+                <button title="Word" class="btn-icon icon-word"></button>
+                <button title="Câmera" class="btn-icon icon-camera"></button>
+                <button title="Imagem" class="btn-icon icon-image"></button> -->
+            </div>
+
+            <div class="col-acoes">
+
+            </div>
+
+        </li>
+
+    </ul>
+</div>
+
+
+<app-nota-fiscal-ocorrencia-imagens #imagens></app-nota-fiscal-ocorrencia-imagens>

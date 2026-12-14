@@ -1,0 +1,25 @@
+/* Remover setas (spinners) dos inputs de número */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Estilos para o grid de parcelas */
+.table-responsive {
+  overflow-x: hidden !important;
+}
+
+.table-responsive table {
+  margin-bottom: 0;
+}
+
+.table-responsive table td input {
+  box-sizing: border-box;
+}

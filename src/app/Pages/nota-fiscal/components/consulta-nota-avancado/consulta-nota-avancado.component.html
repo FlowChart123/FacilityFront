@@ -1,0 +1,194 @@
+<div style="margin-left: 5px;">
+    <span>Use para pesquisar por período e filtros</span>
+</div>
+<span class="ms-3" *ngIf="loading==true"
+    style="position: absolute; right: 100px; margin-top: -30px;">Carregando...</span>
+<hr>
+
+<div style="padding-top: 0px; margin-top: 8px;">
+
+    <h6 style="padding-left: 0PX; font-weight: bold;">PERÍODO (OBRIGATÓRIO)</h6>
+    <table style="width: 100%;">
+        <colgroup>
+            <col style="width: 200px;">
+            <col style="width: 200px;">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>
+                    <label for="periodi1Input">Início:</label>
+                </th>
+                <th>
+                    <label for="periodo2Input">Fim:</label>
+                </th>
+                <th>
+
+                </th>
+            </tr>
+
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <input type="date" class="form-control  date" [(ngModel)]="dataInicio">
+                </td>
+                <td>
+                    <input type="date" class="form-control  date" [(ngModel)]="dataFim">
+                </td>
+                <td style="padding-left: 10px;">
+                    <button class="btn btn-primary btn-m" (click)="setDate(7)">-7 Dias</button>
+                    <button class="btn btn-primary btn-m" (click)="setDate(14)">-14 Dias</button>
+                    <button class="btn btn-primary btn-m" (click)="setDate(21)">-21 Dias</button>
+                    <button class="btn btn-primary btn-m" (click)="setDate(30)">-30 Dias</button>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <!-- <div class="row" style="margin-top: 20px;">
+
+        <h6 style="font-weight: bold;">CLIENTE</h6>
+        <mat-form-field class="col-md-11 form-group">
+            <input matInput class="form-" placeholder="Cliente selecionado" style="cursor: pointer;" readonly
+                [value]="_clienteNome" (click)="OpenSearchCliente()" required>
+            <i aria-hidden="true" *ngIf="_clienteId!=null" style="float: right; cursor: pointer;"
+                (click)="ClearCliente()" title="close" class="fa fa-fw fa-close"></i>
+        </mat-form-field>
+
+    </div> -->
+
+    <div class="col-sm-9" style="margin-top: 20px; float: left;">
+        <h6 style=" font-weight: bold;">PESSOAS / DOCUMENTOS</h6>
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        <label>Nota:</label>
+                    </th>
+                    <th colspan="2">
+                        <label>Remetente:</label>
+                    </th>
+                    <th colspan="5">
+                        <label>Destinatário:</label>
+                    </th>
+                </tr>
+
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="input-container">
+                            <input type="text" class="form-control " placeholder="No. Nota" [(ngModel)]="numeroNota">
+                            <span class="barra"></span>
+                        </div>
+
+                    </td>
+                    <td>
+                        <div class="input-container">
+                            <input type="text" class="form-control " placeholder="CNPJ" [(ngModel)]="remetenteCnpj">
+                            <span class="barra"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-container">
+                            <input type="text" class="form-control " placeholder="Nome contém"
+                                [(ngModel)]="remetenteNome">
+                            <span class="barra"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-container">
+                            <input type="text" class="form-control " placeholder="CNPJ" [(ngModel)]="destinatarioCnpj">
+                            <span class="barra"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-container">
+                            <input type="text" class="form-control " placeholder="CPF" [(ngModel)]="destinatarioCpf">
+                            <span class="barra"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="input-container">
+                            <input type="text" class="form-control " placeholder="Nome contém..."
+                                [(ngModel)]="destinatarioNome">
+
+                            <span class="barra"></span>
+                        </div>
+
+                    </td>
+                    <td>
+                        <div class="input-container">
+                            <input type="text" class="form-control " placeholder="Fantasia contém..."
+                                [(ngModel)]="destinatarioFantasia">
+                            <span class="barra"></span>
+                        </div>
+
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+
+
+    <div class="col-sm-3" style="float: left; margin-top: 20px;">
+        <h6 style="padding-left: 0PX; font-weight: bold;">ENDEREÇO DESTINATÁRIO</h6>
+        <table style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>
+                        <label>UF:</label>
+                    </th>
+                    <th>
+                        <label>Município:</label>
+                    </th>
+
+                </tr>
+
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="input-container">
+                        <input type="text" class="form-control " maxlength="2" placeholder="UF do destinatário"
+                            [(ngModel)]="ufDestinatario">
+
+                            <span class="barra"></span>
+                        </div>
+
+                    </td>
+                    <td>
+                        <div class="input-container">
+                        <input type="text" class="form-control " style="width: 100%;" placeholder="Município contém...."
+                            [(ngModel)]="municipioDestinatario">
+
+                            <span class="barra"></span>
+                        </div>
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+<div class="row">
+    <div style="width: 100%; margin-top: 10px; text-align: right;">
+        <button class="btn btn-primary" style="width: 120px; margin-right: 4px;" (click)="LimparDados()">LIMPAR</button>
+        <button class="btn btn-primary" style="width: 120px; margin-left: auto; margin-right: 0px;"
+            (click)="Load2()">PESQUISAR</button>
+    </div>
+</div>
+
+<div style="margin-top: 15px;">
+    <app-consulta-nota-grid [data]="data"></app-consulta-nota-grid>
+</div>
+<app-matrix-notafiscal-modal #notaFiscalModal></app-matrix-notafiscal-modal>
+<!-- <app-cliente-search-modal #clientes (OnSelecionChange)="SelecionouCliente($event)"></app-cliente-search-modal> -->
+<app-codigo-cliente-serch-modal-body #clientes
+    (OnSelected)="SelecionouCliente($event)"></app-codigo-cliente-serch-modal-body>

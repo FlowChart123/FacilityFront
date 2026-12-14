@@ -1,0 +1,10 @@
+
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode==false"></app-left-toolbox-form>
+
+<app-etiqueta-anymarketing-list [hidden]="editMode==true" (OnEdit)="Edit($event)" #dataList></app-etiqueta-anymarketing-list>
+
+<app-etiqueta-anymarketing-form  #dataForm (OnCallBack)="FormCallBack($event)" [model]="model" *ngIf="editMode==true"></app-etiqueta-anymarketing-form>    
+
+
+
+

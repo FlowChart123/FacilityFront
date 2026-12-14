@@ -1,0 +1,38 @@
+#map {
+    /* top:20%; */
+    height: 100%;
+    /* The height is 400 pixels */
+    width: 80%;
+    position: fixed !important;
+    /* The width is 600 pixels */
+}
+
+#panel-map
+{
+    position: absolute;
+    height: 100%;
+    width: 20%;
+    right: 0px;
+    border-left: 1px solid gray;
+}
+/* 
+.map-right-container {
+    direction: ltr;
+    position: fixed;
+    height: 100vh;
+    top: 79px;
+    width: 1033px;
+    right: -1035px;
+    background-color: #fff;
+    z-index: 8;
+    transition: all 0.3s ease;
+    border-top-left-radius: 10px;
+    border: 1px solid darkgrey;
+    padding: 10px;
+}
+
+.map-right-container.open {
+    right: 0px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px 1px rgba(68, 102, 242, 0.05);
+} */

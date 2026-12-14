@@ -1,0 +1,16 @@
+
+<!-- <app-page-title [heading]="heading" [subheading]="subheading" [icon]="icon" (OnAdd)="Adding()"></app-page-title> -->
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode==false"></app-left-toolbox-form>
+
+<app-pessoa-list [hidden]="editMode==true" (OnEdit)="Edit($event)" #dataList></app-pessoa-list>
+
+<!-- TABMODELO -->
+
+<div [hidden]="editMode==false">
+    <app-pessoa-form  #dataForm (OnCallBack)="FormCallBack($event)" ></app-pessoa-form>       
+</div>
+
+
+
+
+

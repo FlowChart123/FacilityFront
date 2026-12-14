@@ -1,0 +1,71 @@
+<ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header">
+    <h4 class="modal-title">Ítem de Produto</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+    </button>
+  </div>
+   
+
+    <div class="modal-body">
+        <div class="row">
+            <div [formGroup]="form" *ngIf="form!=null">
+
+                <div class="col-md-2" style="float: left;margin-right: 6px;">
+                    <mat-form-field class="col-md-11">
+                        <input matInput placeholder="Código Ean" formControlName="cEan">
+                    </mat-form-field>
+                </div>
+
+                  <div class="col-md-2" style="float: left;margin-right: 6px;">
+                    <mat-form-field class="col-md-11">
+                        <input matInput placeholder="Cód. Ean Trib" formControlName="cEANTrib">
+                    </mat-form-field>
+                </div>
+                
+                  <div class="col-md-2" style="float: left;margin-right: 6px">
+                    <mat-form-field class="col-md-11">
+                        <input matInput placeholder="Ncm" formControlName="ncm">
+                    </mat-form-field>
+                </div>
+                   <div class="col-md-2" style="float: left;margin-right: 6px">
+                    <mat-form-field class="col-md-11">
+                        <input matInput placeholder="Lote" formControlName="lote">
+                    </mat-form-field>
+                </div>
+                <div class="col-md-2" style="float: left;margin-right: 6px">
+                    <mat-form-field class="col-md-11">
+                        <input matInput placeholder="Un. Trib." formControlName="uTrib">
+                    </mat-form-field>
+                </div>
+                <div class="col-md-2" style="float: left;margin-right: 6px">
+                    <mat-form-field class="col-md-11">
+                        <input matInput placeholder="Qtd. Trib." formControlName="qTrib">
+                    </mat-form-field>
+                </div>
+                 <div class="col-md-2" style="float: left;margin-right: 6px">
+                    <mat-form-field class="col-md-11">
+                        <input matInput placeholder="CFOP" formControlName="cfop">
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left;margin-right: 6px">
+                    <mat-form-field class="col-md-11">
+                        <input matInput placeholder="XPed" formControlName="xPed">
+                    </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left;margin-right: 6px">
+                    <mat-form-field class="col-md-11">
+                        <input matInput placeholder="N. Item" formControlName="nItem">
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')" (click)="Reset()">Cancelar</button>
+    <button type="button" class="btn btn-primary" (click)="Confirm()" >Confirmar</button>
+  </div>
+</ng-template>

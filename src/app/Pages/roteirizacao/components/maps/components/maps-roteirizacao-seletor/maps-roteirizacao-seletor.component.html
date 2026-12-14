@@ -1,0 +1,139 @@
+<div style="position: absolute; left: 0px; width: 100%; height: 100%;">
+    <div style="text-align: center;">
+        <p>Selecione os romaneios no kanban</p>
+    </div>
+
+    <div style="text-align: center;">
+        <legend>Estilo de Mapa</legend>
+        <label style="margin-right: 8px;">
+            <input type="radio" value="colorido" name="maptype" checked="checked" (change)="ChageMap($event)"> Colorido
+        </label>
+        <label>
+            <input type="radio" value="cinza" name="maptype" (change)="ChageMap($event)"> Cinza
+        </label>
+    </div> 
+    
+    <br>
+    <div>
+        <ul style="padding-left: 4px; list-style: none;">
+            <li *ngFor="let f of ids">
+                <table>
+                    <tr>
+                        <td style="width:22px; vertical-align: top;">
+                            <div style="position: relative; width: 20px; height: 20px;padding-left: 3px;
+                            padding-top: 2px; " [style.background-color]="f.cor">
+                                <input style="opacity: 0.5; float: left;" type="checkbox" [(ngModel)]="f.selected"
+                                    [value]="f.id" (change)="OnSelect($event)">
+
+                            </div>
+                        </td>
+                        <td style="text-align: left;">
+                            <span title="Clique para ver os detalhes" (click)="OpenDetalhesRota()"
+                                style="float: left; cursor: pointer; font-weight: bold; color: darkslategray; ">Romaneio:
+                                {{f && f.romaneio ? f.romaneio.numero:'-'}}</span>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <div [hidden]="dataloads==false">
+
+                                Tipo: {{GetRomaneioTipo(f)}} <br>
+                                <div *ngIf="GetVeiculoInfo(f)!=null">
+                                    Veículo: {{GetVeiculoInfo(f).placa}} <br>
+                                    Motorista: {{GetMotorista(f).substring(0,26)}} <br>
+                                    Capac. Peso: {{GetVeiculoInfo(f).capacidadePeso}} Kgs <br>
+                                    Cor: {{GetVeiculoInfo(f).cor}}
+                                </div>
+
+                                <h6 style="cursor: pointer;text-decoration: underline; color: blue;"
+                                    (click)="f.show=!f.show">
+                                    {{f.summary}}</h6>
+                                <div [hidden]="f.show==false">
+                                    <ul class="route-ul" [class.opacityNarrow]="!f.selected"
+                                        *ngIf="f && f.route && f.route.legs">
+                                        <li
+                                            style="padding-left: 4px; line-height: 48px; background-color: steelblue;color: white;">
+                                            Tempo total: {{GetTempoTotal(f.route.legs)}}</li>
+                                        <li
+                                            style=" padding-left: 4px; line-height: 48px; background-color: steelblue;color: white;">
+                                            Distância total: {{GetDistanciaTotal(f.route.legs)}}</li>
+
+
+                                        <!-- ================================= -->
+
+
+                                        <li [class.selected]="f && f.route && f.route.legs && f.route.legs[0].startselect && f.route.legs[0].startselect==true "
+                                            (click)="SelectStart(f,f.route.legs,f.route.legs[0])">
+
+                                            <b> Início da Viagem - Partida </b>
+                                            <br>
+                                            <span *ngIf="f && f.route && f.route.legs">
+                                                {{f.route.legs[0].start_address.substring(0,38)}}<br></span>
+                                        </li>
+
+                                        <!-- o ultimo marcador nao será exibido, esta no hiden, pois é o endereço de chegada -->
+                                        <li *ngFor="let point of f.route.legs;  let  i = index"
+                                            [hidden]="i==f.markers.length-2"                                            
+                                            style="min-height: 166px;"> 
+                                            <!-- [class.selected]="point.selected && point.selected==true " -->
+                                            <div (click)="SelectNode(f,f.route.legs,point,i)">
+
+
+                                                <b> Parada: {{i+1}} </b>
+                                                <br>
+                                                <div style="max-width: 180px;" class="box-wrap">
+                                                    Docs: <b>
+                                                        {{getNumberDoc(f,i)}}
+                                                    </b>
+                                                </div>
+                                            </div>
+                                            <br>
+                                            {{getDestinatario(f,i).substring(0,26)}} <br>
+                                            {{point.end_address.substring(0,38)}}<br>
+                                            <small style="color:steelblue"> {{point.duration.text}}</small> -
+                                            <small style="color:tomato"> {{point.distance.text}} </small>
+                                            <br>
+                                            <small>Tempo de Entrega: 0 min</small>
+
+                                            <button [disabled]="cursing" *ngIf="i<f.route.legs.length"
+                                                class="btn btn-primary" style="float: right; "
+                                                (click)="AnimateNode(f,i)">Play</button>
+                                        </li>
+
+
+
+                                        <li *ngIf="f.chegada">
+                                            <b> Fim da Viagem - Chegada </b> <br>
+                                            {{f.route.legs[f.route.legs.length-1].end_address.substring(0,38)}}
+                                            <br>
+                                            {{f.chegada.tipo}}<br>
+                                        </li>
+
+
+
+                                        <!-- ============================================ -->
+                                        <li
+                                            style="padding-left: 4px; line-height: 48px; background-color: steelblue;color: white;">
+                                            Tempo total: {{GetTempoTotal(f.route.legs)}}</li>
+                                        <li
+                                            style=" padding-left: 4px; line-height: 48px; background-color: steelblue;color: white;">
+                                            Distância total: {{GetDistanciaTotal(f.route.legs)}}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- <button style="position: absolute; bottom: 50px;" (click)="OpenDetalhesRota()" >Open</button> -->
+<app-detalhes-parada-modal (OnRemove)="OnRemoveDocs()" #detalhesRota
+    [data]="PontoSelecionado"></app-detalhes-parada-modal>
+
+<!-- <app-rota-detalhes-modal [data]="NotaSelecionada" #detalhesRota></app-rota-detalhes-modal> -->

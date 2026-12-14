@@ -1,0 +1,98 @@
+<!--Local de coleta-->
+<div class="row">
+  <div class="main-card mb-3 card">
+    <div class="card-body">
+      <h5 class="card-title">Local de Coleta</h5>
+      <div class="row">
+        <div class="col-md-4" style="float: left">
+          <label>UF</label>
+          <select
+            id="custom-inp-top"
+            type="select"
+            class="form-select"
+            formControlName="idEstadoColeta"
+            (change)="onChangeLocalColetaUf($event)"
+          >
+            <option *ngFor="let i of _ufs" value="{{ i.id }}">
+              {{ i.nome }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-4" style="float: left">
+          <label>Cidade</label>
+          <select
+            id="custom-inp-top"
+            type="select"
+            class="form-select"
+            formControlName="idCidadeColeta"
+          >
+            <option *ngFor="let i of _cidadesCLUf" value="{{ i.id }}">
+              {{ i.nome }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-4" style="float: left">
+          <label>Filial Origem</label>
+          <select id="custom-inp-top" type="select" class="form-select">
+            <option *ngFor="let i of _filiais" value="{{ i.id }}">
+              {{ i.nomeFilial }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Destino do Serviço-->
+<div class="row">
+  <div class="main-card mb-3 card">
+    <div class="card-body">
+      <h5 class="card-title">Destino do serviço</h5>
+      <div class="row">
+        <div class="col-md-4" style="float: left">
+          <label>UF</label>
+          <select
+            id="custom-inp-top"
+            type="select"
+            class="form-select"
+            formControlName="idEstadoDestinoServico"
+            (change)="onChangeLocalDestinoServicoUf($event)"
+          >
+            <option *ngFor="let i of _ufs" value="{{ i.id }}">
+              {{ i.nome }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-4" style="float: left">
+          <label>cidade</label>
+          <select
+            id="custom-inp-top"
+            type="select"
+            class="form-select"
+            formControlName="idCidadeDestinoServico"
+          >
+            <option
+              *ngFor="let i of _cidadesDestinoServicoUf"
+              value="{{ i.id }}"
+            >
+              {{ i.nome }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-4" style="float: left">
+          <label>Filial Destino</label>
+          <select id="custom-inp-top" type="select" class="form-select">
+            <option *ngFor="let i of _filiais" value="{{ i.id }}">
+              {{ i.nomeFilial }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

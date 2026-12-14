@@ -1,0 +1,10 @@
+
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode==false"></app-left-toolbox-form>
+
+<app-transportador-list [hidden]="editMode==true" (OnEdit)="Edit($event)" #dataList></app-transportador-list>
+
+<app-transportador-form  #dataForm [model]="model" *ngIf="editMode==true" (OnCallBack)="FormCallBack($event)" ></app-transportador-form>    
+
+
+
+

@@ -1,0 +1,61 @@
+<ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <h4 class="modal-title">Notas Fiscais</h4>
+      <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+      </button>
+    </div>
+    <div class="modal-body" style="overflow-x: auto;">
+       <table class="table table-striped" style="width: 100%;">
+        <thead>
+          <tr>
+            <th scope="col" >número</th>
+            <th scope="col" >data entrada </th>
+            <th scope="col" >destinatário</th>
+            <th scope="col" >emitente</th>
+            <th scope="col" >no. cliente</th>
+            <th scope="col" >remetente</th>
+            <th scope="col" style="text-align: right; padding-right: 4px;" >série</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- records$ | async -->
+          <tr *ngFor="let item of data   " class="hoverlist">
+
+            <!-- CONTROLS -->
+            <td (click)="OpenNota(item)" style="color: black; font-weight: bold; text-decoration: underline; cursor: pointer;">           
+              {{item.numero}}
+              
+            </td>     
+            <td>           
+              {{item.dataEntrada}}              
+            </td>                 
+            <td>           
+              {{item.destinatario}}              
+            </td>   
+            <td>           
+              {{item.emitente}}              
+            </td>     
+            <td>           
+              {{item.numeroCliente}}              
+            </td>  
+               <td>           
+              {{item.remetente}}              
+            </td> 
+               <td style="text-align: right; padding-right: 4px;">           
+              {{item.serie}}              
+            </td> 
+          </tr>
+        </tbody>
+      </table>
+    
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-success btn-sm" (click)="exportarExcel()" [disabled]="!data?.length" title="Exportar lista para Excel">
+        <i class="fa fa-file-excel-o me-1"></i> Exportar Excel
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+    </div>
+  </ng-template>
+
+  

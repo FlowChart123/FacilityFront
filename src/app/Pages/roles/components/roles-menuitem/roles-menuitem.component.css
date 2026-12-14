@@ -1,0 +1,48 @@
+li {
+    cursor: pointer;
+    line-height: 2.35;
+}
+
+ul{
+    list-style: none;
+}
+
+.active0{
+   background-color: #889097;
+    padding: 7px;
+    border-radius: 4px;
+    color: white;
+}
+
+.parentDisabled{
+    background-color: whitesmoke;
+    padding: 7px;
+    border-radius: 4px;
+    color: gray;
+}
+
+.level0{
+    height: 30px;
+    width: 30px; 
+    border-radius: 50%;   
+    background-color: #54a6d9;
+    border: 3.5px solid #d5e9f6;
+    font-size: 22px;
+}
+
+.level1{
+    height: 30px;
+    width: 30px; 
+    border-radius: 50%;   
+    background-color: #bada55;
+    border: 3.5px solid #d5e9f6;
+    font-size: 22px;
+}
+.level2{
+    height: 30px;
+    width: 30px; 
+    border-radius: 50%;   
+    background-color: #d67967;
+    border: 3.5px solid #d5e9f6;
+    font-size: 22px;
+}

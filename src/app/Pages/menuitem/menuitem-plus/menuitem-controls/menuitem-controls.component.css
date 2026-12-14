@@ -1,0 +1,16 @@
+.controls {
+    padding: 4px;
+    border: 1px solid gray;
+    border-radius: 6px;
+    top: -6px;
+    position: relative;
+    margin-left: 6px;
+}
+
+.btn-control {
+    padding: 4px;
+    padding-right: 4px;
+    padding-left: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}

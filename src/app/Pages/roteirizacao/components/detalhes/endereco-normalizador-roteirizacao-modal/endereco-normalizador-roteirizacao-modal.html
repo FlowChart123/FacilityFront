@@ -1,0 +1,60 @@
+<!-- <p>impresso-seletor works!</p>
+ -->
+
+
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Corrigir endereços não localizados</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+    </button>
+  </div>
+
+  <div class="modal-body" style="text-align: center;">
+
+    <div style="margin-bottom: 20px;" [hidden]="addressSelected==null">
+      <div *ngIf="addressSelected!=null" style="text-align: left; margin-bottom: 8px;">
+        <h6 style="text-align: left;"> <b>Endereço selecionado: </b> </h6>
+        <span>{{addressSelected.location.formattedAddress}}</span>
+      </div>
+
+      <h6 style="text-align: left;"> <b>Informe aqui o endereço correto: </b> </h6>
+      <input class="form-control" style="width: 800px;" id="addressInput" type="text" 
+        placeholder="Comece a digitar o endereço..." onKeydown="setUpperLocation()">
+    </div>
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th style="width: 80px;"></th>
+          <th style="text-align: left;" scope="col" [grid]="'primary'" [field]="'destinatario'">Destinatário</th>
+          <th style="text-align: left;" scope="col" [grid]="'primary'" [field]="'CidadeOficial'">Endereço</th>
+          <th scope="col" [grid]="'primary'" [field]="'Cep1'">Opções</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of data   " class="hoverlist">
+          <td style="width: 80px;">
+             <i *ngIf="item.correct==false" class="fa fa-fw fa-remove" aria-hidden="true" style="float: left; cursor: pointer; color: red; font-weight: bold;"></i>
+             <i *ngIf="item.correct==true" class="fa fa-fw fa-check" aria-hidden="true" style="float: left; cursor: pointer; color: green; font-weight: bold;"></i>
+          </td>
+          <td style="text-align: left;">
+            {{item.romaneioDocumentos[0].documento.documento.destinatario.nome}}
+          </td>
+          <td style="text-align: left;">
+            {{item.location.formattedAddress}}
+          </td>
+          <td>
+            <input type="checkbox" [(ngModel)]="item.selected" (change)="ChangeLine(item)">
+            <!-- <a class="btn" > <i class="fa fa-fw fa-pencil" aria-hidden="true" style="float: left; cursor: pointer;"></i></a> -->
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+    <button type="button" (click)="Select();" class="btn btn-primary">Atualizar</button>
+  </div>
+</ng-template>

@@ -1,0 +1,83 @@
+<!-- NIVEL 1 -->
+<input type="checkbox" [(ngModel)]="Movimentos"> <span style="margin-left: 6px;top: -2px; position: relative;">Ativar controles de ordenação</span> <br>
+<input type="checkbox" [(ngModel)]="Lixeiras"> <span style="margin-left: 6px;top: -2px; position: relative;">Ativar controles de exclusão</span>
+
+<ul style="margin-top: 10px;">
+  <a class="btn" (click)="AddGrupo()">Adicionar grupo</a>
+  <li *ngFor="let l1 of data">
+    <table>
+      <tr>
+        <td>
+          <div class="circle level1" (click)="Expand(l1)">
+            <a class="chevron down" *ngIf="l1.active==true"> &#9660;</a>
+            <a class="chevron right" *ngIf="l1.active==false"> &#x25B6;</a>
+          </div>
+        </td>
+        <td>
+          <span class="header">{{l1.title}}</span>
+          <span class="engine" (click)="AbrirOpcoes(l1,null,1)"> &#9881;</span>
+          <a class="btn" [hidden]="Lixeiras==false" style="padding-right: 2px;" (click)="Delete(l1)"> <i class="fa fa-fw fa-trash" aria-hidden="true" style="font-size: 17px; cursor: pointer;top: -2px; position: relative;"></i></a>
+        </td>
+        <td>
+          <app-menuitem-controls (DoAction)="DoAction($event,l1,null)"
+            [hidden]="Movimentos==false"></app-menuitem-controls>
+        </td>
+      </tr>
+    </table>
+
+
+    <!-- NIVEL 2 -->
+    <ul class="ul-sublevel" *ngIf="l1.active==true">
+      <a class="btn" (click)="AddChild(l1)">Adicionar sub-grupo</a>
+      <li *ngFor="let l2 of l1.childs">
+        <table>
+          <tr>
+            <td>
+              <div class="circle level2" (click)="Expand(l2)">
+                <a class="chevron down" *ngIf="l2.active==true"> &#9660;</a>
+                <a class="chevron right" *ngIf="l2.active==false"> &#x25B6;</a>
+              </div>
+            </td>
+            <td>
+              <span class="header">{{l2.title}}</span>
+              <span class="engine" (click)="AbrirOpcoes(l2,l1,2)"> &#9881;</span>
+              <a class="btn" [hidden]="Lixeiras==false" style="padding-right: 2px;" (click)="Delete(l2)"> <i class="fa fa-fw fa-trash" aria-hidden="true" style="font-size: 17px; cursor: pointer;top: -2px; position: relative;"></i></a>
+            </td>
+            <td>
+              <app-menuitem-controls (DoAction)="DoAction($event,l2,l1)"
+                [hidden]="Movimentos==false"></app-menuitem-controls>
+            </td>
+          </tr>
+        </table>
+
+        <!-- NIVEL 3 -->
+        <ul class="ul-sublevel" *ngIf="l2.active==true">
+          <a class="btn" (click)="AddLink(l2)">Adicionar link</a>
+          <li *ngFor="let l3 of l2.childs">
+            <table>
+              <tr>
+                <td>
+                  <div class="circle level3" (click)="Expand(l3)">
+                    <a class="chevron down"> &#9733;</a>
+                  </div>
+                </td>
+                <td>
+                  <span class="header">{{l3.title}}</span>
+                  <span class="engine" (click)="AbrirOpcoes(l3,l2,3)"> &#9881;</span>
+                  <a class="btn" [hidden]="Lixeiras==false" style="padding-right: 2px;" (click)="Delete(l3)"> <i class="fa fa-fw fa-trash" aria-hidden="true" style="font-size: 17px; cursor: pointer;top: -2px; position: relative;"></i></a>
+                </td>
+                <td>
+                  <app-menuitem-controls (DoAction)="DoAction($event,l3,l2)"
+                    [hidden]="Movimentos==false"></app-menuitem-controls>
+                </td>
+              </tr>
+            </table>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<app-menuitem-options-modal #options></app-menuitem-options-modal>
+<app-menuitem-plus-modal [sistema]="sistema" #modal (OnUpdate)="UnUpdate($event)"></app-menuitem-plus-modal>

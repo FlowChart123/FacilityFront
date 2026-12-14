@@ -1,0 +1,27 @@
+
+    <mat-form-field style="width: 100%;" >
+
+        <mat-label>{{Title}}</mat-label>
+        <input #inputAutoComplete [formControl]="myControl" [matAutocomplete]="auto" #trigger="matAutocompleteTrigger"
+            matInput type="text" />
+
+        <div matSuffix style="display:flex">
+            <button (click)="clearInput($event)" *ngIf=" myControl?.value!==null && myControl?.value!==''"
+                aria-label="Clear" mat-icon-button type="button">
+                <mat-icon>clear</mat-icon>
+            </button>
+
+            <button (click)="openOrClosePanel($event, trigger)" aria-label="Clear" mat-icon-button type="button">
+                <mat-icon>{{arrowIconSubject.getValue()}}</mat-icon>
+            </button>
+        </div>
+
+        <mat-autocomplete #auto="matAutocomplete" (closed)="arrowIconSubject.next('arrow_drop_down')"
+            (opened)="arrowIconSubject.next('arrow_drop_up')"
+            (optionSelected)="OptionChange($event)" [displayWith]="displayFn">
+            <mat-option *ngFor="let option of filteredOptions | async " [value]="option">
+                {{option.caption}}
+            </mat-option>
+        </mat-autocomplete>
+    </mat-form-field>
+    

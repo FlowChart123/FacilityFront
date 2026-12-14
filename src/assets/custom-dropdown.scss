@@ -1,0 +1,108 @@
+/* Dropdown styles */
+
+.table-dropdown {    
+    position: relative;
+    width: 98%;
+  }
+  
+  .dropdown-btn {
+    background: white;
+    font-size: 1em;
+    width: 100%;
+    border: 1px solid #ced4da;
+    // color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4em 0.5em;
+    border-radius: 0.5em;
+    padding-left: 12px;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  
+  .arrow {
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    // border-top: 6px solid #fff;
+    transition: transform ease-in-out 0.3s;
+  }
+  
+  .dropdown-content {
+    list-style: none;
+    position: absolute;
+    top: 3.2em;
+    width: 100%;
+    background:white;
+    max-height: 300px;
+    overflow-y: scroll;
+    padding:10px;
+    border-radius:5px;
+    visibility: hidden;    
+    border: 1px solid #ced4da;
+  }
+  
+  .dropdown-content div {
+    background: #2f3238;
+    border-radius: 0.5em;
+    position: relative;
+    left: 100%;
+    transition: 0.5s;
+    transition-delay: calc(60ms * var(--delay));
+  }
+  
+  .dropdown-btn:focus + .dropdown-content div {
+    left: 0;
+  }
+  
+  .dropdown-btn:focus + .dropdown-content {
+    // visibility: visible;
+  }
+  
+  .dropdown-btn:focus > .arrow {
+    transform: rotate(180deg);
+  }
+  
+  .dropdown-content div:hover {
+    background: #1d1f24;
+  }
+  
+  .dropdown-content div a {
+    display: block;
+    padding: 0.7em 0.5em;
+    color: #fff;
+    margin: 0.1em 0;
+    text-decoration: none;
+  }
+  
+
+  .table-selector
+  {
+    position: relative;
+    border-collapse: collapse; 
+  }
+
+  .table-selector tr:hover :not(th){
+        background-color: #1d1f24 !important;
+        color:white !important;
+  }
+  .table-selector th
+  {
+    position: sticky;
+    background-color: white;
+    top:-10px;
+  }
+
+
+  
+.cdk-overlay-container
+{
+    z-index: 99999999 !important;
+}
+
+
+
+.mat-input-element[type=date]::after
+{
+  content: none !important;
+}

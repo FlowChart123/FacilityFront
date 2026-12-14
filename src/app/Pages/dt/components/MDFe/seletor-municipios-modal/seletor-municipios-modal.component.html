@@ -1,0 +1,33 @@
+<ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">Selecionar Município</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+        </button>
+    </div>
+
+    <div class="modal-body">
+        <div class="modal-body">
+            <div class="col-md-4" style="float: left;">
+                <label>UF: </label>
+                <select id="sleEstados" type="select" class="form-select" [(ngModel)]="estadoId" [disabled]="!estados || estados.length==0" (change)="OnEstadoChange()">
+                    <option *ngFor="let i of estados" value="{{ i.id }}" >
+                        {{ i.nome }}
+                    </option>
+                </select>                
+            </div>
+
+            <div class="col-md-4" style="float: left; margin-left: 4px;">
+                <label>Município:</label>
+                <select id="custom-inp-top" type="select" class="form-select" [(ngModel)]="municipioId" [disabled]="!municipios || municipios.length==0">
+                    <option *ngFor="let i of municipios" value="{{ i.id }}" >
+                        {{ i.nome }}
+                    </option>
+                </select>
+            </div> 
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+        <button type="button" class="btn btn-primary" (click)="Confirm()" role="submitter">Confirmar</button>
+    </div>
+</ng-template>

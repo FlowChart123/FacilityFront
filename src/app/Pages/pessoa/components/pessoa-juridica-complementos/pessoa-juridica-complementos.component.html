@@ -1,0 +1,43 @@
+<div class="row">
+  <div [formGroup]="form" *ngIf="form">
+    <div formGroupName="pessoaJuridica">
+      <h6 class="subheading">DADOS DE PESSOA JURÍDICA</h6>
+
+      <div class="row">
+        <div class="col-sm-4" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input matInput placeholder="FANTASIA" formControlName="fantasia">
+            <mat-hint *ngIf="form.get('pessoaJuridica.fantasia')?.errors?.['required'] &&  submitted==true">
+              FANTASIA
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="col-sm-2" style="float: left;" >
+          <span>CNPJ</span> <br>
+          <span>{{formatCnpjCpf(model.pessoaJuridica.cnpj)}}</span>
+        </div>
+
+       
+
+        <div class="col-sm-3" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input matInput placeholder="Inscrição Estadual" formControlName="inscricaoEstadual">
+            <mat-hint *ngIf="form.get('pessoaJuridica.inscricaoEstadual')?.errors?.['required'] &&  submitted==true">
+              INSCRIÇÃO ESTADUAL
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="col-sm-3" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input matInput placeholder="Inscrição Municipal" formControlName="inscricaoMunicipal">
+            <mat-hint *ngIf="form.get('pessoaJuridica.inscricaoMunicipal')?.errors?.['required'] &&  submitted==true">
+              INSCRIÇÃO MUNICIPAL
+            </mat-hint>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

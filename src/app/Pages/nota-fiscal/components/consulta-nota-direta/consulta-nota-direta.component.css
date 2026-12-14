@@ -1,0 +1,4 @@
+table {
+  border-collapse: separate; /* Necessário para o spacing funcionar */
+  border-spacing: 10px 0px; /* Espaço entre as colunas e linhas */
+}

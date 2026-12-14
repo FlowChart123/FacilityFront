@@ -1,0 +1,189 @@
+<div class="row ">
+
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">
+      <!--  -->
+      ORDEM DE SERVIÇO
+    </div>
+    <div class="card-body">
+
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados básicos de cadastro">
+          <div class="row">
+            <!-- (ngSubmit)="SaveEnd()" -->
+            <form [formGroup]="form" *ngIf="form!=null" #primaryFormElement="ngForm">
+
+              <h6 class="subheading-no-line">INFORMAÇÕES PRINCIPAIS</h6>
+
+              <div class="row">
+
+                <div class="col-md-6" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Emitente" style="cursor: pointer;" readonly [value]="_emitenteNome"
+                      (click)="OpenSearchEmitente()" required>
+                    <mat-hint *ngIf="form.get('emitenteId')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório
+                    </mat-hint>
+                    <mat-icon matSuffix>zoom-in</mat-icon>
+                  </mat-form-field>
+                  <!-- <mat-hint *ngIf="form.get('transportadorId')?.errors?.['required'] &&  submitted==true">Campo
+                    obrigatório
+                  </mat-hint> -->
+                </div>
+
+                <div class="col-md-2" style="float: left; ">
+                  <app-seletor-dropdown [Title]="'Codificação'" #dropdownCodificacao
+                    (OnChange)="ChangeDropdown($event,'codificacao')"></app-seletor-dropdown>
+                </div>
+
+
+                <div class="col-md-2" style="float: left; ">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Série" formControlName="serie" (change)="SetNumerador()">
+                    <mat-icon matSuffix style="cursor: pointer;" (click)="SetNumerador()">refresh</mat-icon>
+                  </mat-form-field>
+                </div>
+                <div class="col-md-1" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Número" formControlName="numero" readonly>
+                  </mat-form-field>
+                </div>
+                <div class="col-md-1" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput type="date" placeholder="Data de Emissão" formControlName="dataEmissao" required>
+                  </mat-form-field>
+                </div>
+
+
+                <div class="col-md-6" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Remetente" style="cursor: pointer;" readonly [value]="_remetenteNome"
+                      (click)="OpenSearchPessoa()">
+                    <mat-icon matSuffix>zoom_in</mat-icon>
+                  </mat-form-field>
+                  <mat-hint *ngIf="form.get('pessoaId')?.errors?.['required'] &&  submitted==true">Campo
+                    obrigatório
+                  </mat-hint>
+                </div>
+
+                <!-- <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Remetente" formControlName="remetente" required>
+                    <mat-hint *ngIf="form.get('remetente')?.errors?.['required'] &&  submitted==true">Informe a
+                      descricao do produto </mat-hint>
+                  </mat-form-field>
+                </div> -->
+
+
+                <div class="col-md-6" style="float: left; ">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Destinatário" style="cursor: pointer;" readonly
+                      [value]="_destinatarioNome" (click)="OpenSearchCliente()" required>
+                    <mat-hint *ngIf="form.get('destinatarioId')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório
+                    </mat-hint>
+                    <mat-icon matSuffix>zoom_in</mat-icon>
+                  </mat-form-field>
+                  <!-- <mat-hint *ngIf="form.get('transportadorId')?.errors?.['required'] &&  submitted==true">Campo
+                    obrigatório
+                  </mat-hint> -->
+                </div>
+
+
+
+
+
+              </div>
+
+              <div class="row">
+                <div class="col-6">
+                  <h6 class="subheading-no-line">ENDEREÇO DE ENTREGA:</h6>
+                  <app-endereco-selector-nfe #enderecoColetaControl></app-endereco-selector-nfe>
+                </div>
+                <div class="col-sm-6">
+                  <h6 class="subheading-no-line">ENDEREÇO SERVIÇO:</h6>
+                  <app-endereco-selector-nfe #enderecoServicoControl></app-endereco-selector-nfe>
+                </div>
+              </div>
+              
+
+              <div class="row">
+                <h6 class="subheading-no-line">DADOS DO PEDIDO</h6>
+                <div class="col-md-2" style="float: left; ">
+                  <app-seletor-dropdown [Title]="'Região de Origem'" #dropdownRegiaoOrigem
+                    (OnChange)="ChangeDropdown($event,'regiaoOrigem')"></app-seletor-dropdown>
+                </div>
+
+                <div class="col-md-2" style="float: left; ">
+                  <app-seletor-dropdown [Title]="'Região de Destino'" #dropdownRegiaoDestino
+                    (OnChange)="ChangeDropdown($event,'regiaoDestino')"></app-seletor-dropdown>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+
+                  <mat-form-field class="col-md-11">
+                    <input matInput type="date" placeholder="Data de Entrada" formControlName="dataEntrada"
+                      required>
+                  </mat-form-field>
+                </div>
+
+
+                <div class="col-md-6" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Transportador" style="cursor: pointer;" readonly
+                      [value]="_transportadorNome" (click)="OpenSearchTransportador()" required>
+                    <mat-hint *ngIf="form.get('transportadorId')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório
+                    </mat-hint>
+                    <mat-icon matSuffix>zoom_in</mat-icon>
+                  </mat-form-field>
+                </div>
+
+              </div>
+
+
+
+              <!-- *ngIf="mode=='zero'" -->
+              <div class="d-block text-end " >
+                <button class="btn-shadow-primary btn btn-primary btn-lg" (click)="Back()">Voltar à Lista</button>
+
+                <button (click)="SaveEnd()" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;"
+                  value="Salvar">Salvar</button>
+              </div>
+
+            </form>
+
+          </div>
+        </ngx-tab>
+
+        
+        <ngx-tab tabTitle="ITENS" tabSubTitle="Ítens do Pedido" *ngIf="model && model.id!=zeroId">
+          <div class="row">
+            <app-list-items-pedido #items [ParentModel]="model"></app-list-items-pedido>
+          </div>
+        </ngx-tab>
+        
+      </ngx-tabset>
+    </div>
+  </div>
+</div>
+
+
+<app-pessoa-search-modal-plus [Title]="'Pesquisar remetente'" 
+  (OnSelecionChange)="ModalPessoaSelected($event)" 
+  #pessoaSearch></app-pessoa-search-modal-plus>
+
+
+  <app-pessoa-search-modal-plus [Title]="'Pesquisar emitente'" 
+  (OnSelecionChange)="ModalEmitenteSelected($event)" 
+  #emitenteSearch></app-pessoa-search-modal-plus>
+
+
+  <app-transportador-tnt-search-modal-plus (OnSelecionChange)="ModalTransportadorSelected($event)"
+   #transportadorSearch></app-transportador-tnt-search-modal-plus>
+
+
+   
+  <app-pessoa-search-modal-plus [Title]="'Pesquisar cliente'" 
+  (OnSelecionChange)="ModalDestinatarioSelected($event)" 
+   #destinatarioSearch></app-pessoa-search-modal-plus>

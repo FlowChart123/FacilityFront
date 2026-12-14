@@ -1,0 +1,135 @@
+<div class="app-header-left">
+  <ul [ngStyle]="{'opacity': value ? '0' : '1'}" class="header-megamenu nav">
+    <li class="nav-item">
+
+      <div class="dropdown-menu-rounded btn-group" ngbDropdown [open]="forceMegamenu||false">
+        <button type="button" class="btn btn-link" ngbDropdownToggle *ngIf="hiddenMenu()==false" [disabled]="!useMegaMenu" (change)="OnDisabledMegamenu()">
+          <span>
+            <i class="nav-link-icon pe-7s-settings"></i>
+            {{label}}
+          </span>
+        </button>
+        <button type="button" class="btn btn-link" *ngIf="hiddenMenu()==true">
+          <span>
+            <i class="nav-link-icon pe-7s-settings"></i>
+            {{label}}
+          </span>
+        </button>
+        <div class="dropdown-menu-lg" ngbDropdownMenu>
+          <div class="dropdown-menu-header">
+            <div class="dropdown-menu-header-inner bg-success" style="padding: 10px;">
+              Tenant Selecionada:
+              <div class="menu-header-image2 opacity-1 dd-header-bg-3">
+              </div>
+
+              <select class="form-control" id="seltenant" [(ngModel)]="selectTenant" #seletortenant
+                [ngModelOptions]="{standalone:true}" (change)="selecionarTenant(seletortenant.value)">
+                <option *ngFor="let i of tenants" value="{{i.id}}">{{i.tenant}} </option>
+              </select>
+
+              <div class="menu-header-content text-start">
+              </div>
+            </div>
+          </div>
+          <!-- EMPRESAS E FILIAIS -->
+          <div class="companyBlock" style="max-height: 498px;
+            overflow-y: scroll;">
+            <ng-container *ngFor="let e of empresas">
+              <div style="margin-bottom: 3px;" *ngIf="e.filiais.length>0">
+                <span style="padding-left: 42px;">Empresa: {{e.empresa}}</span>
+              </div>
+              <ng-container *ngFor="let f of e.filiais">
+                <button *ngIf="f.check==true" type="button" class="dropdown-item" style="padding-left: 62px;">
+                  <i class="dropdown-icon lnr-checkmark-circle" style="color:green; opacity: 1;"></i>
+                  Filial: {{f.filial}}</button>
+
+                <button *ngIf="f.check==false" type="button" class="dropdown-item" style="padding-left: 62px;"
+                  (click)="SelecionarFilial(f.filialId)">
+                  Filial: {{f.filial}}</button>
+              </ng-container>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+      <!-- <input type="checkbox" class=" checkbox " style="width: 22px; height: 22px; float: right; margin-top: 4px;" [(ngModel)]="useMegaMenu"> -->
+    </li>
+  </ul>
+</div>
+
+
+<ng-template #headerMegaPopover>
+  <div class="dropdown-mega-menu">
+    <div class="grid-menu grid-menu-3col">
+      <div class="g-0 row">
+        <div class="col-sm-6 col-xl-4">
+          <ul class="nav flex-column">
+            <li class="nav-item-header nav-item">Overview</li>
+            <li class="nav-item">
+              <a [routerLink]="[]" class="nav-link">
+                <i class="nav-link-icon lnr-inbox"></i>
+                <span>Contacts</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a [routerLink]="[]" class="nav-link">
+                <i class="nav-link-icon lnr-book"></i>
+                <span>Incidents</span>
+                <div class="ms-auto badge rounded-pill bg-danger">5</div>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a [routerLink]="[]" class="nav-link">
+                <i class="nav-link-icon lnr-picture"></i>
+                <span>Companies</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a disabled="disabled" [routerLink]="[]" class="nav-link disabled">
+                <i class="nav-link-icon lnr-file-empty"></i>
+                <span>Dashboards</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-xl-4">
+          <ul class="nav flex-column">
+            <li class="nav-item-header nav-item">Favourites</li>
+            <li class="nav-item">
+              <a [routerLink]="[]" class="nav-link">Reports Conversions</a>
+            </li>
+            <li class="nav-item">
+              <a [routerLink]="[]" class="nav-link">Quick Start
+                <div class="ms-auto badge bg-success">New</div>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a [routerLink]="[]" class="nav-link">Users &amp; Groups</a>
+            </li>
+            <li class="nav-item">
+              <a [routerLink]="[]" class="nav-link">Proprieties</a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-xl-4">
+          <ul class="nav flex-column">
+            <li class="nav-item-header nav-item">Sales &amp; Marketing</li>
+            <li class="nav-item">
+              <a [routerLink]="[]" class="nav-link">Queues</a>
+            </li>
+            <li class="nav-item">
+              <a [routerLink]="[]" class="nav-link">Resource Groups</a>
+            </li>
+            <li class="nav-item">
+              <a [routerLink]="[]" class="nav-link">Goal Metrics
+                <div class="ms-auto badge bg-warning">3</div>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a [routerLink]="[]" class="nav-link">Campaigns</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

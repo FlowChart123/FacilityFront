@@ -1,0 +1,5 @@
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode === false"></app-left-toolbox-form>
+
+<app-regiao-entrega-list [hidden]="editMode === true" (OnEdit)="Edit($event)" #dataList></app-regiao-entrega-list>
+
+<app-regiao-entrega-form #dataForm (OnCallBack)="FormCallBack($event)" [model]="model" *ngIf="editMode === true"></app-regiao-entrega-form>

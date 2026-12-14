@@ -1,0 +1,51 @@
+
+
+
+
+<table class="table table-striped firstrow">
+    <thead>
+        <tr>
+            <th scope="col" dtHeader  [grid]="'primary'" [field]="'data'">Data</th>
+            <th scope="col" dtHeader  [grid]="'primary'" [field]="'tipo'">Tipo</th>
+            <th scope="col" dtHeader  [grid]="'primary'" [field]="'descricao'">Descrição</th>
+            <th scope="col" dtHeader  [grid]="'primary'" [field]="'valor'">Crédito</th>
+            <th scope="col" dtHeader  [grid]="'primary'" [field]="'valor'">Débito</th>
+            <th scope="col" dtHeader  [grid]="'primary'" [field]="'salo'">Saldo</th>
+            <th scope="col ">Opções</th>
+        </tr>
+    </thead>
+    <tbody>        
+        <tr *ngFor="let item of sortAsc()   " class="hoverlist ">
+            <td>
+                {{item.data | date:'dd/MM/yyyy'}}
+            </td>
+            <td>
+                {{item.contaCorrenteTipoLancamento.descricao}}
+            </td>
+            <td>
+                {{item.descricao}}
+            </td>
+            <td *ngIf="item.credito && item.credito>0">
+                {{item.credito | currency:'R$ '}}
+            </td>
+            <td *ngIf="!item.credito || item.credito==0">
+                
+            </td>
+            <td *ngIf="item.debito && item.debito>0">
+                {{item.debito | currency:'R$ '}}
+            </td>
+            <td *ngIf="!item.debito || item.debito==0">
+                
+            </td>
+            <td>
+                {{item.saldo | currency:'R$ '}}
+            </td>
+            <td>
+                <a class="btn" (click)="Edit(item)"> <i class="fa fa-fw fa-pencil" aria-hidden="true"
+                        style="float: left; cursor: pointer;"></i></a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<app-trans-cc-modal #ccmodal (OnUpdated)="Reload()"></app-trans-cc-modal>

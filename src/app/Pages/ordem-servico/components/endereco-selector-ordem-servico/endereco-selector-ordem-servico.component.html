@@ -1,0 +1,115 @@
+<div  *ngIf="form!=null" >    
+    <div class="row" >      
+        <div class="col-md-2" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Cep</mat-label>
+                <input matInput [formControl]="form.controls.cep" mask="00000-000" min="9" placeholder="CEP"
+                    (change)="FindCep()">
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-4" style="float: left; ">
+            <app-seletor-dropdown [Title]="'UF'" #dropdownUF (OnChange)="OnChangeUF($event)"></app-seletor-dropdown>
+        </div>
+
+        <div class="col-md-6" style="float: lef t;">
+            <app-seletor-autocomplete [Title]="'Município'" #autoselecMunicipios (OnChange)="OnChangeMun($event)"></app-seletor-autocomplete>
+        </div>
+    </div>
+    <div class="row">   
+        <div class="col-md-12" style="float: left; ">
+            <app-seletor-autocomplete [Title]="'Bairro'" #autoselectBairros ></app-seletor-autocomplete>
+        </div>
+    </div>
+    <div class="row">
+          <div class="col-md-4" style="float: left; ">
+            <app-seletor-dropdown [Title]="'Tipo'" #dropdownTipo (OnChange)="OnChangeTipo($event)"></app-seletor-dropdown>
+        </div>
+
+
+        <div class="col-md-6" style="float: left; ">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Logradouro</mat-label>
+                <input matInput [formControl]="form.controls.logradouro">
+
+            </mat-form-field>
+        </div>
+               
+        <div class="col-md-2" style="float: left; ">
+            <mat-form-field style="width: 80%;">
+                <mat-label>Número</mat-label>
+                <input matInput [formControl]="form.controls.numero">
+
+            </mat-form-field>
+        </div>      
+    </div>
+    <div class="row">
+        <div class="col-md-12" style="float: left; ">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Complemento</mat-label>
+                <input matInput [formControl]="form.controls.complemento">
+
+            </mat-form-field>
+        </div>      
+
+    </div>       
+</div>
+
+
+    
+
+<ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-content">
+
+
+        <div class="modal-header">
+            <h4 class="modal-title">Selecione o cep</h4>
+            <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+            </button>
+        </div>
+
+        <div class="modal-body" style="display: block;">
+
+            <div style="width: 100%; height: 400px; overflow-y: scroll;">
+                <table class="table table-striped" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Cep</th>
+                            <th>Tipo</th>
+                            <th>Localidade</th>
+                            <th>Bairro</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let zip of lista_ceps">
+                                <td>
+                                    {{zip.cep1}}
+                                </td>
+                                <td>
+                                    {{zip.tipoOfiial}}
+                                </td>                             
+                                <td>
+                                    {{zip.nomeOficial}}
+                                </td>
+                                <td>
+                                    {{zip.bairro1Oficial}}
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary" (click)="SelecionaCep(zip)">Selecionar</button>
+                                </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+               
+            
+
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+        </div>
+    </div>
+</ng-template>
+<app-pedido-ceps-modal (OnSelecionChange)="SelecionaCep($event)" #cepSeletor></app-pedido-ceps-modal>

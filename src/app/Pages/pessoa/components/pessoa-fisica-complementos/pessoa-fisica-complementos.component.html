@@ -1,0 +1,147 @@
+<div [formGroup]="form" *ngIf="form">
+  <div formGroupName="pessoaFisica">
+    <h6 class="subheading">DADOS DE PESSOA FÍSICA</h6>
+    <div class="row">
+
+      <div class="col-sm-3" style="float: left;">
+        <span>CPF</span> <br>
+        <span>{{formatCnpjCpf(model.pessoaFisica.cpf)}}</span>
+      </div>
+
+      <!-- PESSOA FISICA COMPLEMENTO -->
+      <ng-container formGroupName="pessoaFisicaComplemento">
+        <div class="col-md-3" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input matInput placeholder="RG" formControlName="rg"  required>
+            <mat-hint *ngIf="form.get('pesoaFisica.pessoaFisicaComplemento.rg')?.errors?.['required'] &&  submitted==true">
+              Informe o RG
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input type="date" matInput placeholder="RG Emissão" formControlName="rgEmissaoData" >
+            <mat-hint
+              *ngIf="form.get('pesoaFisica.pessoaFisicaComplemento.rgEmissaoData')?.errors?.['required'] &&  submitted==true">
+              Informe o a data de emissão
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+          <app-seletor-dropdown [Title]="'RG Emissão UF'" #dropdownEmissaoUF
+            (OnChange)="ChangeDropdown('EmissaoUF',$event)"></app-seletor-dropdown>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+          <app-seletor-dropdown [Title]="'RG Emissão Município'" #dropdownEmissaoMunicipio
+            (OnChange)="ChangeDropdown('EmissaoMunicipio',$event)"></app-seletor-dropdown>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input type="date" matInput placeholder="Data Nascimento" formControlName="nascimentoData" >
+            <mat-hint
+              *ngIf="form.get('pesoaFisica.pessoaFisicaComplemento.nascimentoData')?.errors?.['required'] &&  submitted==true">
+              Informe o a data de nascimento
+            </mat-hint>
+          </mat-form-field>
+        </div>
+        <div class="col-md-3" style="float: left;">
+          <app-seletor-dropdown [Title]="'Nascimento UF'" #dropdownNascimentoUF
+            (OnChange)="ChangeDropdown('NascimentoUF',$event)"></app-seletor-dropdown>
+        </div>
+        <div class="col-md-3" style="float: left;">
+          <app-seletor-dropdown [Title]="'Nascimento Município'" #dropdownNascimentoMunicipio
+            (OnChange)="ChangeDropdown('NascimentoMunicipio',$event)"></app-seletor-dropdown>
+        </div>
+
+        <div class="col-sm-6" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input matInput placeholder="Nome Pai" formControlName="nomePai" >
+            <mat-hint *ngIf="form.get('pesoaFisica.pessoaFisicaComplemento.nomePai')?.errors?.['required'] &&  submitted==true">
+              Informe o nome do pai
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input matInput placeholder="Nome Mãe" formControlName="nomeMae" >
+            <mat-hint *ngIf="form.get('pesoaFisica.pessoaFisicaComplemento.nomeMae')?.errors?.['required'] &&  submitted==true">
+              Informe o nome da mãe
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input matInput placeholder="CNH" formControlName="cnh"  max="20">
+            <mat-hint *ngIf="form.get('pesoaFisica.pessoaFisicaComplemento.cnh')?.errors?.['required'] &&  submitted==true">
+              Informe o número da CNH
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input type="date" matInput placeholder="CNH Emissão" formControlName="cnhEmissao" >
+            <mat-hint *ngIf="form.get('pesoaFisica.pessoaFisicaComplemento.cnhEmissao')?.errors?.['required'] &&  submitted==true">
+              Informe o a data de emissão CNH
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input type="date" matInput placeholder="CNH Validade" formControlName="cnhValidade" >
+            <mat-hint *ngIf="form.get('pesoaFisica.pessoaFisicaComplemento.cnhValidade')?.errors?.['required'] &&  submitted==true">
+              Informe a validade da CNH
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input matInput placeholder="CNH Categoria" formControlName="cnhCategoria" >
+            <mat-hint
+              *ngIf="form.get('pesoaFisica.pessoaFisicaComplemento.cnhCategoria')?.errors?.['required'] &&  submitted==true">
+              Informe a categoria da CNH
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+
+        <div class="col-md-3" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input type="date" matInput placeholder="CNH 1a Habilitação" formControlName="cnhPrimeiraHabilitacao"
+              required>
+            <mat-hint
+              *ngIf="form.get('pesoaFisica.pessoaFisicaComplemento.cnhPrimeiraHabilitacao')?.errors?.['required'] &&  submitted==true">
+              Informe o a data 1a habilitação
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+          <mat-form-field class="col-md-11">
+            <input matInput placeholder="Nacionalidade" formControlName="nacionalidade" >
+            <mat-hint
+              *ngIf="form.get('pesoaFisica.pessoaFisicaComplemento.nacionalidade')?.errors?.['required'] &&  submitted==true">
+              Informe a nacionalidade
+            </mat-hint>
+          </mat-form-field>
+        </div>
+
+      </ng-container>
+
+    </div>
+
+    <div class="row">
+      <div class="d-block text-end ">
+        <button type="button" class="me-2 btn btn-link btn-sm" (click)="Clear()">Limpar</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<!--<ngx-tabset customNavClass="nav-test-class" (onSelect)="SelectTab($event)">-->
+<ngx-tabset customNavClass="nav-test-class">
+  <ngx-tab tabTitle="CTe's">
+    <app-left-toolbox-form
+      (OnAdding)="Adding()"
+      *ngIf="editMode == false"
+    ></app-left-toolbox-form>
+
+    <app-ctes-list
+      [hidden]="editMode == true"
+      (OnEdit)="Edit($event)"
+      #dataList
+    ></app-ctes-list>
+  </ngx-tab>
+  <ngx-tab tabTitle="Gerar CTe">
+    <nfes-disponiveis-list></nfes-disponiveis-list>
+  </ngx-tab>
+  <ngx-tab tabTitle="Em Processamento">
+    <div style="position: relative; min-height: 800px"></div>
+  </ngx-tab>
+</ngx-tabset>
+
+<app-ctes-form
+  #dataForm
+  (OnCallBack)="FormCallBack($event)"
+  [model]="model"
+  *ngIf="editMode == true"
+></app-ctes-form>

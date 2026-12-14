@@ -1,0 +1,159 @@
+<div class="kpi-ajuda-page container py-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-light">
+      <h5 class="mb-0"><strong>KPI de Conhecimentos Emitidos – Curva ABC e Concentração de Faturamento</strong></h5>
+    </div>
+    <div class="card-body">
+      <section class="mb-4">
+        <h6 class="text-primary">Objetivo</h6>
+        <p class="text-secondary small">
+          O <strong>KPI de Conhecimentos Emitidos</strong> tem como objetivo analisar o faturamento da operação de transporte a partir dos conhecimentos emitidos (CT-e ou documentos equivalentes), identificando:
+        </p>
+        <ul class="small text-secondary">
+          <li>participação de cada cliente no faturamento total</li>
+          <li>concentração de receita na carteira de clientes</li>
+          <li>classificação estratégica dos clientes através da <strong>Curva ABC</strong></li>
+          <li>indicadores de risco de dependência comercial</li>
+        </ul>
+        <p class="text-secondary small">
+          Esse indicador permite compreender <strong>quais clientes realmente sustentam o faturamento da operação</strong> e qual é o <strong>nível de concentração da receita</strong>.
+        </p>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Período de Análise</h6>
+        <p class="text-secondary small">
+          A função recebe um intervalo de <strong>Ano/Mês</strong>, por exemplo:
+        </p>
+        <ul class="small text-secondary">
+          <li>Início: 2026-01</li>
+          <li>Final: 2026-03</li>
+        </ul>
+        <p class="text-secondary small">
+          Internamente o sistema converte esse período para: Data inicial: 01/01/2026 | Data final: 01/04/2026.<br>
+          O filtro é aplicado utilizando o campo <strong>Data de Emissão do Documento</strong>. Isso garante que todos os conhecimentos emitidos dentro do período sejam considerados, independentemente da hora da emissão.
+        </p>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Dados considerados no cálculo</h6>
+        <p class="text-secondary small">Para cada cliente são consolidados os seguintes dados:</p>
+        <ul class="small text-secondary">
+          <li><strong>Cliente</strong> – Nome do cliente</li>
+          <li><strong>CNPJ</strong> – Identificação do cliente</li>
+          <li><strong>Volumes</strong> – Total de volumes transportados</li>
+          <li><strong>PesoBruto</strong> – Peso total transportado</li>
+          <li><strong>ValorNota</strong> – Soma do valor das notas fiscais transportadas</li>
+          <li><strong>Frete</strong> – Total de frete faturado no período</li>
+          <li><strong>ValorAgregado</strong> – Valor da carga por kg transportado</li>
+        </ul>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Valor Agregado</h6>
+        <p class="text-secondary small">
+          O <strong>Valor Agregado</strong> representa o valor médio da mercadoria transportada por quilo.<br>
+          Fórmula: <em>ValorAgregado = ValorTotalDasNotas / PesoTotalTransportado</em>
+        </p>
+        <p class="text-secondary small">
+          Esse indicador é importante para entender o <strong>perfil da carga transportada</strong>, por exemplo: cargas de alto valor agregado, cargas de baixo valor agregado, impacto potencial de risco logístico. Para evitar erros de cálculo, o sistema protege automaticamente contra <strong>divisão por zero</strong>.
+        </p>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Percentual de Faturamento</h6>
+        <p class="text-secondary small">
+          Cada cliente possui sua participação no faturamento total do período.<br>
+          Fórmula: <em>PercentualFaturamento = FreteCliente / FreteTotal * 100</em>
+        </p>
+        <p class="text-secondary small">
+          Esse indicador mostra <strong>quanto cada cliente representa dentro da receita total da operação</strong>. Exemplo: Cliente A R$ 500.000 (35%); Cliente B R$ 300.000 (21%); Cliente C R$ 200.000 (14%).
+        </p>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Percentual Acumulado</h6>
+        <p class="text-secondary small">
+          O <strong>percentual acumulado</strong> soma progressivamente a participação dos clientes ordenados do maior para o menor faturamento. Exemplo: Cliente A 35% → 35%; Cliente B 21% → 56%; Cliente C 14% → 70%; Cliente D 10% → 80%. Esse cálculo permite aplicar a <strong>Curva ABC</strong>.
+        </p>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Curva ABC de Clientes</h6>
+        <p class="text-secondary small">
+          A Curva ABC é uma metodologia clássica de análise de concentração baseada no princípio de Pareto. A classificação funciona assim:
+        </p>
+        <ul class="small text-secondary">
+          <li><strong>Classe A</strong> – Clientes que representam até 80% do faturamento acumulado</li>
+          <li><strong>Classe B</strong> – Clientes entre 80% e 95% do faturamento acumulado</li>
+          <li><strong>Classe C</strong> – Clientes acima de 95% do faturamento acumulado</li>
+        </ul>
+        <p class="text-secondary small">
+          Na prática: <strong>Clientes A</strong> sustentam a operação; <strong>Clientes B</strong> possuem importância intermediária; <strong>Clientes C</strong> representam baixa participação no faturamento.
+        </p>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Ranking de Clientes</h6>
+        <p class="text-secondary small">
+          Cada cliente recebe um <strong>ranking baseado no faturamento</strong>: 1º maior cliente, 2º maior cliente, 3º maior cliente, etc. Esse ranking permite identificar rapidamente: principais clientes da carteira, distribuição da receita e dependência comercial.
+        </p>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Indicadores de Concentração de Faturamento</h6>
+        <p class="text-secondary small">Além da Curva ABC, o sistema calcula automaticamente indicadores estratégicos de concentração:</p>
+        <ul class="small text-secondary">
+          <li><strong>Total de Clientes</strong> – Quantidade total de clientes que geraram faturamento no período.</li>
+          <li><strong>Top 1</strong> – Percentual de faturamento do maior cliente. Ex.: Top1 = 22% significa que um único cliente representa 22% da receita total.</li>
+          <li><strong>Top 3</strong> – Percentual de faturamento somado dos três maiores clientes. Ex.: Top3 = 48% indica quanto os três principais clientes representam da receita total.</li>
+          <li><strong>Top 5</strong> – Percentual de faturamento dos cinco maiores clientes. Ex.: Top5 = 61%.</li>
+        </ul>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Índice de Concentração Comercial</h6>
+        <p class="text-secondary small">
+          O sistema classifica automaticamente o nível de concentração da carteira de clientes com base no <strong>Top 3</strong>:
+        </p>
+        <ul class="small text-secondary">
+          <li><strong>Baixa</strong> – até 30%</li>
+          <li><strong>Média</strong> – até 50%</li>
+          <li><strong>Alta</strong> – até 70%</li>
+          <li><strong>Crítica</strong> – acima de 70%</li>
+        </ul>
+        <p class="text-secondary small">
+          Esse indicador mostra o <strong>risco de dependência comercial da operação</strong>.
+        </p>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Interpretação Estratégica</h6>
+        <p class="text-secondary small">
+          Uma concentração elevada pode indicar risco operacional. Exemplos: Top3 = 28% → carteira bem distribuída; Top3 = 45% → dependência moderada; Top3 = 65% → risco comercial relevante; Top3 = 80% → dependência crítica. Quando poucos clientes concentram grande parte da receita, a perda de um deles pode gerar impacto significativo no faturamento.
+        </p>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Benefícios do Indicador</h6>
+        <p class="text-secondary small">
+          Esse KPI permite: identificar clientes estratégicos; monitorar concentração de receita; apoiar decisões comerciais; avaliar crescimento da carteira; entender perfil da carga transportada; apoiar planejamento logístico.
+        </p>
+      </section>
+
+      <section class="mb-4">
+        <h6 class="text-primary">Observação Importante</h6>
+        <p class="text-secondary small">
+          Este indicador mede <strong>participação no faturamento</strong>, não necessariamente <strong>rentabilidade</strong>. Um cliente com alto faturamento pode não ser o mais lucrativo quando considerados fatores como: custo operacional, rotas de baixa densidade, restrições de entrega, tentativas adicionais de entrega, devoluções, tempo de espera. Por esse motivo, a análise ideal deve ser complementada com indicadores de <strong>margem de contribuição por cliente</strong>.
+        </p>
+      </section>
+
+      <section class="mb-0">
+        <h6 class="text-primary">Conclusão</h6>
+        <p class="text-secondary small mb-0">
+          O KPI de Conhecimentos Emitidos fornece uma visão clara da distribuição do faturamento e da concentração da carteira de clientes, permitindo decisões estratégicas baseadas em dados. A combinação de: Curva ABC, Ranking de clientes, Percentual acumulado e Índice de concentração oferece uma ferramenta poderosa para gestão comercial e planejamento da operação logística.
+        </p>
+      </section>
+    </div>
+  </div>
+</div>

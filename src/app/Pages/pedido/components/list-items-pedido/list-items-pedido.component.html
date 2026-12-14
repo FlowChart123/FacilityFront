@@ -1,0 +1,36 @@
+<div *ngFor="let i of data">
+    <app-item-pedido [Adding]="Adding" [ParentModel]="ParentModel" (OnUpdateOnly)="UpdateOnly($event)"
+        (OnChanges)="HasChanges($event)" (OnDelete)="OnDelete($event)" [model]="i"></app-item-pedido>
+</div>
+<div>
+    <div class="row">
+
+        <div class="col-offset-6 col-md-1" style="float: left; text-align: right;">
+            <b>Qtd. Total: {{totalQtd}}</b>
+        </div>
+
+        <div class="col-offset-1 col-md-1" style="float: left; text-align: right;">
+            <b>Valor Total: {{totalItems | currency:'R$ '}}</b>
+        </div>
+
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-2">
+        <button class="btn btn-primary" style="width: 100%;" (click)="add()">ADICIONAR ITEM</button>
+    </div>
+    <div class="col-md-2">
+        <button [disabled]="Adding==false" style="width: 100%;" class="btn btn-primary" (click)="SaveChanges()">SALVAR
+            ADIÇÕES</button>
+    </div>
+    <div class="col-md-2">
+        <button [disabled]="Adding==false" style="width: 100%;" class="btn btn-primary"
+            (click)="CancelAdding()">CANCELAR ADIÇÕES</button>
+    </div>
+
+    <!-- <div class="col-md-1">
+        <a title="Resetar listagem" class="btn" (click)="reset()"> <i class="fa fa-fw fa-refresh" aria-hidden="true"
+                style="cursor: pointer;"></i></a>
+    </div> -->
+</div>

@@ -1,0 +1,156 @@
+<div class="row">
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">
+      {{ title }}
+    </div>
+    <div class="card-body">
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados básicos">
+          <div class="row">
+            <form [formGroup]="form!" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm">
+              <h6 class="subheading">INFORMAÇÕES PRINCIPAIS</h6>
+              <div class="row">
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Nome" formControlName="nome" required>
+                    <mat-hint *ngIf="form.get('nome')?.errors?.['required'] && submitted==true">Campo obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Descrição" formControlName="descricao">
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4" style="float: left;">
+                  <mat-slide-toggle formControlName="ativo" color="primary">Ativo</mat-slide-toggle>
+                </div>
+              </div>
+              <div class="d-block text-end">
+                <button type="button" class="btn-shadow-primary btn btn-primary btn-lg" (click)="Back()">Voltar à Lista</button>
+                <button type="submit" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5px;">Salvar</button>
+              </div>
+            </form>
+          </div>
+        </ngx-tab>
+        <ngx-tab tabTitle="ITENS" tabSubTitle="Polígonos / locais da região base" *ngIf="model?.id">
+          <div class="row" *ngIf="model?.id">
+            <div class="col-12 mb-3">
+              <h6 class="subheading">Mapa com todos os itens</h6>
+              <p class="text-muted small mb-2">Um único mapa exibe todos os polígonos (RegiaoBaseItem) desta região. Cada item com cor e nome no centro.</p>
+              <button type="button" class="btn btn-primary btn-sm me-2" (click)="initMapAllItems()" [disabled]="mapAllItemsLoading">
+                {{ mapAllItemsInitialized ? 'Atualizar mapa' : 'Carregar mapa' }}
+              </button>
+              <div class="position-relative d-inline-block" *ngIf="mapAllItemsInitialized">
+                <label class="form-label small mb-1 ms-2 d-inline-block align-middle">Tipo de mapa</label>
+                <select class="form-select form-select-sm d-inline-block w-auto ms-2 align-middle" [ngModel]="mapTypeAllItems" (ngModelChange)="setMapTypeAllItems($event)" [ngModelOptions]="{standalone: true}">
+                  <option value="clean">Mapa limpo</option>
+                  <option value="roadmap">Mapa (ruas)</option>
+                  <option value="satellite">Satélite</option>
+                  <option value="hybrid">Híbrido</option>
+                  <option value="terrain">Terreno</option>
+                </select>
+                <label class="form-check-label small ms-3 align-middle d-inline-block">
+                  <input type="checkbox" class="form-check-input me-1" [ngModel]="showMarkersOnMap" (ngModelChange)="showMarkersOnMap = $event; updateMarkersVisibility()" [ngModelOptions]="{standalone: true}">
+                  Mostrar marcadores (nomes)
+                </label>
+              </div>
+              <div class="col-12 mt-2 position-relative">
+                <div id="mapRegiaoBaseAllItems" style="height: 450px; width: 100%; min-height: 400px;"></div>
+              </div>
+              <p class="text-muted small mt-2 mb-4" *ngIf="!mapAllItemsInitialized">Clique em &quot;Carregar mapa&quot; para exibir todos os itens no mesmo mapa.</p>
+            </div>
+            <div class="col-12 mb-3">
+              <button type="button" class="btn btn-primary btn-sm" (click)="novoItem()" [disabled]="showItemForm">
+                Novo item
+              </button>
+              <span class="text-muted small ms-2">Cada item é um polígono (WKT). Use Importar KMZ/KML no formulário para preencher o polígono.</span>
+            </div>
+            <div class="col-12" *ngIf="!showItemForm">
+              <table class="table table-striped table-sm">
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>Descrição</th>
+                    <th>Ordem</th>
+                    <th>Ativo</th>
+                    <th>Opções</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let it of itemsList">
+                    <td>{{ it.nome }}</td>
+                    <td>{{ it.descricao || '-' }}</td>
+                    <td>{{ it.ordem ?? '-' }}</td>
+                    <td>{{ it.ativo ? 'Sim' : 'Não' }}</td>
+                    <td>
+                      <button type="button" class="btn btn-sm btn-link p-0 me-1" (click)="editarItem(it)">Editar</button>
+                      <button type="button" class="btn btn-sm btn-link p-0 text-danger" (click)="excluirItem(it)">Excluir</button>
+                    </td>
+                  </tr>
+                  <tr *ngIf="itemsList.length === 0">
+                    <td colspan="5" class="text-muted">Nenhum item. Clique em &quot;Novo item&quot; para adicionar um polígono (WKT).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="col-12" *ngIf="showItemForm && itemForm">
+              <h6 class="subheading">{{ editingItemId ? 'Editar item' : 'Novo item' }}</h6>
+              <form [formGroup]="itemForm" (ngSubmit)="salvarItem()">
+                <div class="row mb-2 align-items-start">
+                  <div class="col-md-3">
+                    <mat-form-field class="w-100">
+                      <input matInput placeholder="Nome do item" formControlName="nome" required>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-md-5">
+                    <mat-form-field class="w-100">
+                      <input matInput placeholder="Descrição" formControlName="descricao">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-md-2">
+                    <mat-form-field class="w-100">
+                      <input matInput type="number" placeholder="Ordem" formControlName="ordem">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-md-2 d-flex align-items-center pt-2">
+                    <mat-checkbox formControlName="ativo">Ativo</mat-checkbox>
+                  </div>
+                </div>
+                <div class="row mb-2">
+                  <div class="col-12">
+                    <mat-form-field class="w-100">
+                      <textarea matInput placeholder="Polígono WKT - importe KMZ/KML ou cole o texto" formControlName="bordasWkt" rows="3" required></textarea>
+                      <mat-hint *ngIf="itemForm.get('bordasWkt')?.errors?.['required'] && itemForm.get('bordasWkt')?.touched">Obrigatório. Use Importar KMZ/KML ou cole o WKT.</mat-hint>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="row mb-2">
+                  <div class="col-12">
+                    <button type="button" class="btn btn-outline-primary btn-sm me-2" (click)="triggerImportItemFile(false)">
+                      Importar KMZ/KML (1 arquivo)
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm me-2" (click)="triggerImportItemFile(true)">
+                      Importar vários KMZ/KML
+                    </button>
+                    <input #importItemFileInput type="file" accept=".kml,.kmz" multiple (change)="onImportItemFiles($event)" style="display: none;">
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12">
+                    <button type="button" class="btn btn-secondary btn-sm me-2" (click)="cancelarItem()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary btn-sm" [disabled]="itemForm.invalid">Salvar item</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <p class="text-muted small" *ngIf="!model?.id">Salve a região na aba Principal para gerenciar os itens (polígonos).</p>
+        </ngx-tab>
+      </ngx-tabset>
+    </div>
+  </div>
+</div>

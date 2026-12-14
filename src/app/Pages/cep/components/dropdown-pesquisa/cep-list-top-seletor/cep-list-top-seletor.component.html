@@ -1,0 +1,23 @@
+<div class="row">
+    <div class="col-md-2" style="float: left;">
+      <app-seletor-dropdown [Title]="'UF'" #dropdownUF
+        (OnChange)="ChangeDropdown('uf',$event)"></app-seletor-dropdown>
+    </div>
+
+    <!-- <div class="col-md-2" style="float: left;">
+      <app-seletor-dropdown [Title]="'Município'" #dropdownMun
+        (OnChange)="ChangeDropdown('mun',$event)"></app-seletor-dropdown>
+    </div> -->
+
+  <div class="col-md-2" style="float: left; margin-right: 4px">
+            <app-seletor-autocomplete [Title]="'Cep'" #dropdownMun (OnChange)="ChangeMun($event)"></app-seletor-autocomplete>
+        </div>
+
+    
+    <div class="col-md-2" style="float: left;">
+      <app-seletor-dropdown [Title]="'Bairro'" #dropdownBairro
+        (OnChange)="ChangeDropdown('bairro',$event)"></app-seletor-dropdown>
+    </div>
+
+  
+  </div>

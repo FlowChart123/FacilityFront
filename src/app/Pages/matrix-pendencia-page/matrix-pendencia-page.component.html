@@ -1,0 +1,91 @@
+<div class="row"  >
+
+    <!-- <span class="col-md-1" style="width: 66px;
+    text-align: left;
+    margin-top: 6px;" ><b> DIAS: </b></span> -->
+
+    <!-- <select class="select col-1" [(ngModel)]="TotalDias" [ngModelOptions]="{standalone:true}" (change)="recalc()" >
+        <option value="7">7</option>
+        <option value="14">14</option>
+        <option value="21">21</option>
+        <option value="30">30</option>
+    </select> -->
+    <div class="right" style="margin-bottom: 10px; position: fixed; right: 10px;">
+    <button (click)="selectModel(d)" class="btn btn-primary" *ngFor="let d of dias" [ngClass]="{'selButtonX': TotalDias.toString()==d}"  style="margin-right: 2px; width: 60px; text-align: center; float: right;">
+        {{d}}
+    </button>
+</div>
+</div>
+<div id="bolonhesa" [ngClass]="{'highLarge': TotalDias==30}" style="margin-top: 60px; ">
+<table *ngIf="data && data.length>0"  class="table"  >
+    <thead>
+        <tr style="border-bottom: 1p solid gray; ">
+            <th style="width: 150px;">FILIAL</th>            
+            <th style="text-align: right; width: 120px;">Anterior a</th>
+            <th *ngFor="let i of data[0].colunas" style="text-align: center; width: 90px;">
+                {{i.data}}
+            </th>
+            <th style="width: 90px; text-align: right;">TOTAIS</th>
+            <th style="width: 100px;">
+
+            </th>
+            <!-- <th style="width: 120px; text-align: center;">
+                SUB-TOTAL
+            </th> -->
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="height: 22px;" colspan="90"></td>
+        </tr>
+        <tr *ngFor="let item of data">
+            <td>
+                {{item.filial}}
+            </td>
+                    
+            <td style="text-align: right;">
+                <span *ngIf="item.anterior == 0" style="color: #d0c5c5;">{{item.anterior}}</span>
+                <span *ngIf="item.anterior > 0" (click)="ListarNotasAnterior(item)" style="color: black; cursor: pointer;"><b>{{item.anterior}}</b></span>
+            </td>
+            <td *ngFor="let i of item.colunas" style="text-align: center;">
+                <span *ngIf="i.valor==0" style="color: #d0c5c5;"> {{i.valor}} </span>
+                <span *ngIf="i.valor>0"  (click)="ListarNotas(i,item.filialId)"  style="color: black;  cursor: pointer;"> <b> {{i.valor}}  </b></span>
+            </td>
+             <td style="text-align: right; ">
+               <b  *ngIf="item.totais>0" style="color:steelblue;"> {{item.totais}}</b>
+               <b  *ngIf="item.totais==0" style="color: whitesmoke"> {{item.totais}}</b>
+            </td>   
+            <td style="width: 100px;">
+
+            </td>
+            <!-- <td style="text-align: center; width: 120px; background-color: whitesmoke;">
+                {{GetTotalRow(item)}} 
+            </td> -->
+        </tr>
+    </tbody>
+    <tfoot>
+        <tr style="border-top: 1px solid gray;">
+            <td>
+
+            </td>
+            <td style="text-align: right;">
+                    {{matrix.somaAnterior}}
+            </td>
+            <td style="text-align: center;" *ngFor="let i of footer">
+                {{i}}
+            </td>
+            <td style="text-align: right;">
+              <b>  {{total}}</b>
+            </td>
+        </tr>
+    </tfoot>
+</table>
+</div>
+
+<!-- <div class="row" style="text-align: right; border-top: 1px solid gray;padding-top: 8px; margin-top: 4px;">
+    <button class="btn btn-primary" style="width: 80px; margin-right: 2px" (click)="Anterior()">Anterior</button>
+    <button class="btn btn-primary" style="width: 80px;" (click)="Proximo()">Próximo</button>
+    <span style="position: relative; right: 54px;">Página {{(PaginaAtual).toString()}}  de {{TotalPages}}</span>
+</div> -->
+<app-matrix-listanotas-modal #listaNotas (SelecionouNota)="SelecionouNota($event)"></app-matrix-listanotas-modal>
+<app-matrix-notafiscal-modal #notaFiscal></app-matrix-notafiscal-modal>

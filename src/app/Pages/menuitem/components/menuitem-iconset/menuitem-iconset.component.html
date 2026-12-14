@@ -1,0 +1,32 @@
+<ngx-tabset customNavClass="nav-test-class" customTabsClass="container2"  (onSelect)="onTabSelected($event)">
+    <ngx-tab tabTitle="LOGÍSTICA E ARMAZENAMENTO" [active]="tabindex==0">
+        <div style="width:100%; height: 364px; overflow-y: scroll;">
+            <i  [class]="getIcon(x)" [title]="x" *ngFor="let x of icons1" style="padding:10px; cursor: pointer; font-size: 33px; margin-right: 12px;"
+                (click)="SelectIcon(x)"></i>
+        </div>
+    </ngx-tab>
+    <ngx-tab tabTitle="RASTREAMENTO E ROTA"  [active]="tabindex==1">
+        <div style="width:100%; height: 364px; overflow-y: scroll;">
+            <i  [class]="getIcon(x)" [title]="x" *ngFor="let x of icons2" style="padding:10px; cursor: pointer; font-size: 33px; margin-right: 12px;"
+                (click)="SelectIcon(x)"></i>
+        </div>
+    </ngx-tab>
+    <ngx-tab tabTitle="OPERAÇÕES E DADOS" [active]="tabindex==2">
+        <div style="width:100%; height: 364px; overflow-y: scroll;">
+            <i  [class]="getIcon(x)" [title]="x" *ngFor="let x of icons3" style="padding:10px; cursor: pointer; font-size: 33px; margin-right: 12px;"
+                (click)="SelectIcon(x)"></i>
+        </div>
+    </ngx-tab>
+    <ngx-tab tabTitle="GESTÃO E CONFIGURAÇÃO" [active]="tabindex==3">
+        <div style="width:100%; height: 364px; overflow-y: scroll;">
+            <i  [class]="getIcon(x)" [title]="x" *ngFor="let x of icons4" style="padding:10px; cursor: pointer; font-size: 33px; margin-right: 12px;"
+                (click)="SelectIcon(x)"></i>
+        </div>
+    </ngx-tab>
+    <ngx-tab tabTitle="GERAL"  [active]="tabindex==4">
+        <div style="width:100%; height: 364px; overflow-y: scroll;">
+            <i  [class]="getIcon(x)" [title]="x" *ngFor="let x of icons" style="padding:10px; cursor: pointer; font-size: 33px; margin-right: 12px;"
+                (click)="SelectIcon(x)"></i>
+        </div>
+    </ngx-tab>
+</ngx-tabset>

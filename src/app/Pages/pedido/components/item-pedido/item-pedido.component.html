@@ -1,0 +1,67 @@
+<form [formGroup]="form" *ngIf="form!=null">
+    <div class="row">
+        <div *ngIf="Adding==true && model.id!='00000000-0000-0000-0000-000000000000'" style="position: absolute;  width: 100%; left:0px; height:56px; z-index: 11111; background-color: white; opacity: 0.4;">
+
+        </div>
+        <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Cód. Produto" formControlName="cProd" (change)="LoadByCodigo()">
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-4" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Produto" style="cursor: pointer;" readonly formControlName="descricao"
+                    (click)="OpenSearchTProdutoTnt()">
+            </mat-form-field>
+        </div>
+
+
+        <!-- mask="00000-000" min="9" -->
+        <div class="col-md-2" style="float: left; margin-right: 4px">
+            <app-seletor-autocomplete (OnChange)="ChangeEmbalagem($event)" #seletorCB
+                [Title]="'UM/Código de Barras'"></app-seletor-autocomplete>
+        </div>
+
+        <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Qtd. Compra" formControlName="qCom">
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Vr. Unitário" formControlName="vUnCom">
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <!-- formControlName="vProd" -->
+                <input matInput placeholder="Total Produto" readonly style="background-color: whitesmoke; text-align: right; padding-right: 4px;"   value="{{model.vProd | currency:'R$ '}}">
+            </mat-form-field>
+        </div>
+        
+
+        <div class="col-md-1">
+            <table>
+                <tr>
+                    <td>
+                        <a class="btn" (click)="ShowExtra()"> <i class="fa fa-fw fa-list" aria-hidden="true"
+                                style="cursor: pointer;"></i></a>
+
+                    </td>
+                    <td>
+                         <a class="btn" (click)="delete()"> <i class="fa fa-fw fa-trash" aria-hidden="true"
+                                style="cursor: pointer;"></i></a>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+</form>
+
+
+<app-produto-tnt-search-modal-plus (OnSelecionChange)="ModalSelected($event,'produto')"
+    #searchProdutoTnt></app-produto-tnt-search-modal-plus>
+
+<app-doc-extra-data #extra (OnConfirm)="ConfirmExtra($event)"></app-doc-extra-data>

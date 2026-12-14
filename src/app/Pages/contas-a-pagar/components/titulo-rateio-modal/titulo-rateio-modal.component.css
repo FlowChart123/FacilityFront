@@ -1,0 +1,19 @@
+.modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.table-responsive {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.btn-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.alert-info {
+  font-size: 0.9rem;
+}
+

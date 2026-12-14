@@ -1,0 +1,10 @@
+
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode==false"></app-left-toolbox-form>
+
+<app-codigobarra-list [hidden]="editMode==true" (OnEdit)="Edit($event)" #dataList></app-codigobarra-list>
+
+<app-codigobarra-form  #dataForm [model]="model" *ngIf="editMode==true" (OnCallBack)="FormCallBack($event)" ></app-codigobarra-form>    
+
+
+
+

@@ -1,0 +1,66 @@
+<div class="payment-container" *ngIf="isPaid==false">
+  <div class="payment-card">
+    <div class="header">
+      <h2>Finalize seu Pix</h2>
+      <p>Escaneie o código ou clique no botão copiar</p>
+      <p style="font-weight: bold; color: black;"> <b> {{descricao}} </b></p>
+    </div>
+
+    <!-- <div class="value-section">
+      <span class="currency">R$</span>
+      <span class="amount">{{ value | number:'1.2-2' }}</span>
+    </div>
+
+    <div class="qrcode-section">
+      <div class="qrcode-wrapper">
+        <img [src]="qrcode" alt="QR Code de Pagamento" class="qrcode-img" onerror="this.src='./assets/images/qrcode-error.png'">
+      </div>
+      <div class="expiry-badge" [class.expired]="isExpired()">
+        <span class="icon">🕒</span>
+        Expira em: <strong>{{ expiresDate | date:'shortTime' }}</strong>
+      </div>
+    </div> -->
+
+    <hr class="divider">
+
+    <div class="brcode-section">
+      <label for="brcode">Código Pix (Copia e Cola)</label>
+      <div class="copy-box">
+        <input type="text" [value]="brcode" readonly #brcodeInput>
+        <button (click)="copyToClipboard(brcodeInput.value)" class="copy-btn">
+          Copiar
+        </button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Aprovação instantânea via Woovi</p>
+    </div>
+  </div>
+
+
+
+  <div class="payment-card-info">
+    <div class="value-section">
+      <span class="currency">R$</span>
+      <span class="amount">{{ value | number:'1.2-2' }}</span>
+    </div>
+
+    <div class="qrcode-section">
+      <div class="qrcode-wrapper">
+        <img [src]="qrcode" alt="QR Code de Pagamento" class="qrcode-img"
+          onerror="this.src='./assets/images/qrcode-error.png'">
+      </div>
+      <div class="expiry-badge" [class.expired]="isExpired()">
+        <span class="icon">🕒</span>
+        Expira em: <strong>{{ expiresDate | date:'shortTime' }}</strong>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<div *ngIf="isPaid==true && comprovante!=null">
+  <app-pix-comprovante [data]="comprovante"></app-pix-comprovante>
+</div>

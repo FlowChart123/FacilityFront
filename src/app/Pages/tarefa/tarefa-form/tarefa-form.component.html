@@ -1,0 +1,62 @@
+<div class="row ">
+
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">
+      <!--  -->
+      {{title}}
+    </div>
+    <div class="card-body">
+
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados básicos de cadastro">
+          <div class="row">
+
+            <form [formGroup]="form" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm">
+
+              <h6 class="subheading">INFORMAÇÕES PRINCIPAIS</h6>
+
+              <div class="row">
+              
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Descrição" formControlName="descricao" required>
+                    <mat-hint *ngIf="form.get('produto')?.errors?.['required'] &&  submitted==true">Informe a descricao
+                      do produto </mat-hint>
+                  </mat-form-field>
+                </div>
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Chave" formControlName="chave" required>
+                    <mat-hint *ngIf="form.get('chave')?.errors?.['required'] &&  submitted==true">Informe a chave
+                      do produto </mat-hint>
+                  </mat-form-field>
+                </div>
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Observação" formControlName="observacao" >
+                  </mat-form-field>
+                </div>
+                <div class="col-md-3" style="float: left;">
+                  <div class="col-md-11" style="padding-top: 24px;">
+                    Ativa: <input  style="margin-left: 4px;    position: relative; top: 3px;" placeholder="Ativa" type="checkbox" formControlName="ativo" >
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- *ngIf="mode=='zero'" -->
+              <div class="d-block text-end ">
+                <button class="btn-shadow-primary btn btn-primary btn-lg" (click)="Back()">Voltar à Lista</button>
+
+                <input type="submit" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;"
+                  value="Salvar">
+              </div>
+
+            </form>
+
+          </div>
+        </ngx-tab>        
+      </ngx-tabset>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode==false"></app-left-toolbox-form>
+
+<app-motorista-list [hidden]="editMode==true" (OnEdit)="Edit($event)" #dataList></app-motorista-list>
+
+<app-motorista-form  #dataForm [model]="model" *ngIf="editMode==true" (OnCallBack)="FormCallBack($event)" ></app-motorista-form>    
+
+
+
+

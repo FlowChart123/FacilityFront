@@ -1,0 +1,452 @@
+// BOOTSTRAP 5 VARIABLES
+
+
+// 1. Include functions first (so you can manipulate colors, SVGs, calc, etc)
+@import "components/bootstrap5/functions";
+
+// // ArchitectUI Themes Variables
+// 2. Include any default variable overrides here
+@import "themes/layout-variables";
+
+// 3. Include remainder of required Bootstrap stylesheets
+
+@import "components/bootstrap5/variables";
+@import "components/bootstrap5/mixins";
+@import "components/bootstrap5/utilities";
+
+
+
+
+// BOOTSTRAP 5 IMPORTS
+// 4. Include any optional Bootstrap components as you like
+
+@import "components/bootstrap5/root";
+@import "components/bootstrap5/reboot";
+@import "components/bootstrap5/type";
+@import "components/bootstrap5/images";
+@import "components/bootstrap5/containers";
+@import "components/bootstrap5/grid";
+@import "components/bootstrap5/tables";
+@import "components/bootstrap5/forms";
+@import "components/bootstrap5/buttons";
+@import "components/bootstrap5/transitions";
+@import "components/bootstrap5/dropdown";
+@import "components/bootstrap5/button-group";
+@import "components/bootstrap5/nav";
+@import "components/bootstrap5/navbar";
+@import "components/bootstrap5/card";
+@import "components/bootstrap5/accordion";
+@import "components/bootstrap5/breadcrumb";
+@import "components/bootstrap5/pagination";
+@import "components/bootstrap5/badge";
+@import "components/bootstrap5/alert";
+@import "components/bootstrap5/progress";
+@import "components/bootstrap5/list-group";
+@import "components/bootstrap5/close";
+@import "components/bootstrap5/toasts";
+@import "components/bootstrap5/modal";
+@import "components/bootstrap5/tooltip";
+@import "components/bootstrap5/popover";
+@import "components/bootstrap5/carousel";
+@import "components/bootstrap5/spinners";
+@import "components/bootstrap5/offcanvas";
+@import "components/bootstrap5/helpers";
+@import "components/bootstrap5/utilities/api";
+
+// 5. Add additional custom code here
+// LAYOUT
+
+@import "layout/layout";
+
+// // UTILS
+
+@import "utils/helpers";
+@import "utils/backgrounds";
+@import "utils/animate";
+@import "utils/comps-animations";
+
+// // Angular Material Components
+
+@import "components/material/base";
+
+// // ELEMENTS
+
+@import "elements/buttons";
+@import "elements/dropdown";
+@import "elements/navs";
+@import "elements/badges";
+@import "elements/cards";
+@import "elements/tabs";
+@import "elements/accordions";
+@import "elements/modals";
+@import "elements/progressbar";
+@import "elements/loaders";
+@import "elements/timeline";
+@import "elements/listgroup";
+@import "elements/forms";
+@import "elements/pagination";
+@import "elements/chat";
+@import "elements/popovers-tooltips";
+
+// // DASHBOARD BOXES
+
+@import "widgets/chart-boxes/chart-boxes";
+@import "widgets/content-boxes/content-boxes";
+@import "widgets/profile-boxes/profile-boxes";
+
+// // PAGES
+@import "pages/userpages";
+
+// // Applications
+@import "applications/applications-base";
+
+// // COMPONENTS
+
+// // Perfect Scrollbar
+@import "components/perfect-scrollbar/perfect-scrollbar";
+
+// // Loading buttons
+@import "components/loading-buttons/loading-buttons";
+
+// // Drawer
+@import "components/drawer/drawer";
+
+// // Gauges
+@import "components/gauges/gauges";
+
+// // Hamburger button
+@import "components/hamburgers/hamburgers";
+
+// // Notifications
+@import "components/notifications/sweetalerts";
+@import "components/notifications/toastr";
+
+// // Calendar
+@import "components/calendar/calendar";
+
+// // Slick Slider
+@import "components/slick-carousel/slick/slick";
+
+// // Range Slider
+@import "components/rangeslider/rangeslider";
+
+// // Tables
+@import "components/tables/tables";
+
+// // Icons
+@import "components/icons/p7icons";
+@import "components/icons/linearicons";
+@import "components/icons/ionicons";
+@import "components/icons/flagkit";
+
+// // FORMS
+@import "components/forms/input-select/input-select";
+@import "components/forms/toggle-switch/toggle-switch";
+
+// // Responsive
+@import "layout/responsive/responsive-base";
+
+// // DEMO
+@import "demo-ui/demo";
+
+
+
+.asc {
+    background-color: #f9f9f9 !important;
+    color: black;
+}
+
+.asc::before {
+    content: "\25be";
+    float: right;
+    color: gray;
+}
+
+.desc {
+    background-color: #f9f9f9 !important;
+    color: black;
+
+}
+
+.desc::before {
+    // content: "\25be  or  \25bc  ?  ";
+    content: "\25b5";
+    float: right;
+    color: gray;
+}
+
+.error-input {
+    margin-left: 2px;
+    margin-top: 6px;
+    font-style: italic;
+    color: tomato;
+}
+
+.form-toolbox {
+    top: -45px;
+    right: 0px;
+    position: absolute;
+}
+
+.form-toolbox button {
+    height: 33px !important;
+}
+
+@media print {
+
+    .no-print,
+    .no-print * {
+        display: none !important;
+    }
+}
+
+
+form {
+    padding: 8px;
+}
+
+
+.subheading {
+    font-weight: bold;
+    padding-bottom: 7px;
+    border-bottom: 1px dotted gray;
+    margin-bottom: 20px;
+}
+.subheading-no-line {
+    font-weight: bold;
+    padding-bottom: 7px;
+    margin-bottom: 20px;
+}
+
+// Padrão global: título de secção → h6.subheading ou h6.subheading-no-line
+// Legenda de campo (discreta, abaixo do título de secção) → label.form-field-label
+label.form-field-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    font-weight: 400;
+    color: #6c757d;
+    opacity: 1;
+}
+
+.mat-hint {
+    color: tomato !important;
+}
+
+.form-array .mat-form-field {
+    margin-right: 6px;
+}
+
+.example-full-width {
+    width: 100%;
+}
+
+
+.address-field-wrong {
+    border: 1px dashed tomato;
+    border-radius: 4px;
+    padding: 10px;
+}
+
+.address-row {
+    background-color: #dcdcdc0a;
+    margin-bottom: 8px;
+    border-bottom: 2px solid red;
+
+    /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#000000+0,000000+100&0+0,0.65+100 */
+    // background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgb(241 241 241 / 65%) 100%);
+
+    // background: linear-gradient(135deg, rgba(246, 248, 249, 1) 0%, rgba(229, 235, 238, 1) 50%, rgba(215, 222, 227, 1) 51%, rgba(245, 247, 249, 1) 100%);
+    background: linear-gradient(135deg, rgba(246, 248, 249, 1) 0%, rgba(229, 235, 238, 1) 5%, rgba(215, 222, 227, 1) 51%, rgba(245, 247, 249, 1) 100%);
+    /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    margin-bottom: 15px;
+}
+
+body {
+    font-size: 14.08px;
+    // font-family:'Segoe UI Historic", "Segoe UI", Helvetica, Arial, sans-serif';
+    // font-family:'Helvetica, Arial, sans-serif';    
+    // font-family:courier;
+    // font-family: "Mechanical";
+    font-family: "Sofia Sans";
+}
+
+tbody tr.hoverlist:hover {
+    // border-left: 2px solid;    
+    // border-right: 2px solid;    
+    // border-color: darkslategray;
+    border-bottom: none;
+    background-color: aliceblue;
+    // transition: all 0.5s;
+}
+
+.table> :not(caption)>*>* {
+    border-bottom-width: 0px !important;
+}
+
+
+.card-header {
+    padding-left: 12px;
+}
+
+.mat-form-field {
+    width: 100% !important;
+}
+
+
+.p-tree {
+    border: none !important;
+}
+
+
+.icon-selected {
+    background-color: steelblue;
+    color: white;
+}
+
+.block-selection {
+    margin-bottom: 10px;
+}
+
+.block-selection label {
+    margin-left: 4px;
+    font-weight: bold;
+}
+
+.block-selection select {
+    margin-top: 4px;
+}
+
+
+.table th {
+    text-transform: lowercase;
+    font-weight: 600;
+}
+
+.table> :not(caption)>*>* {
+    padding: 0.1rem 0.1rem;
+}
+
+.form-control {
+    font-size: 14px !important;
+}
+
+
+/*essa tag sere para nao dar quebra de breakline nas clunas da table*/
+td {
+    white-space: nowrap;
+}
+
+.force-visibility {
+    visibility: visible !important;
+}
+
+.v-sidebar-menu {
+    width: auto !important;
+    padding: 0 1.5rem 1.5rem;
+}
+
+.app-sidebar .app-sidebar-content {
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%;
+}
+
+.ps-indicator-bottom {
+    background: none !important;
+}
+
+
+// esta classe ps é importante para o alinhamento do perfect-scroller do menu
+.ps {
+    position: absolute !important;
+}
+
+.ps__thumb-y {
+    height: 100% !important;
+}
+
+.route-ul {
+    list-style: none;
+    padding: 2px;
+    padding-left: 6px;
+    width: 292px;
+}
+
+.route-ul li {
+    cursor: pointer;
+    margin-top: 6px;
+    border-bottom: 2px solid black;
+}
+
+.route-ul li:nth-child(odd) {
+    background: whitesmoke
+}
+
+.route-ul li:nth-child(even) {
+    background: white;
+}
+
+.route-ul li.selected {
+    padding: 4px;
+    border-radius: 4px;
+    border: 2px inset lightgray;
+    // transition: all 0.4s ease-in-out 0s;
+}
+
+
+.opacityNarrow {
+    opacity: 0.4;
+}
+
+
+
+.box-wrap {
+    display: table;
+    white-space: pre-wrap;
+    /* css-3 */
+    white-space: -moz-pre-wrap;
+    /* Mozilla, since 1999 */
+    white-space: -pre-wrap;
+    /* Opera 4-6 */
+    white-space: -o-pre-wrap;
+    /* Opera 7 */
+    word-wrap: break-word;
+    /* Internet Explorer 5.5+ */
+}
+
+// css atualizado 10/07/2024
+
+
+.highlight-icon:hover {
+    background-color: darkblue !important;
+    color: white !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+
+.fade-in-element {
+    //opacity: 0;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+  
+.firstrow tr:first-child td {
+    background-color: whitesmoke;
+    border-bottom: 1px solid black !important;
+    color:black;
+    vertical-align: middle;
+}

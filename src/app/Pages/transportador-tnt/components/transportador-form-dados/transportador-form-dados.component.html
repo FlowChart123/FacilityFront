@@ -1,0 +1,129 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="model!=null" #formTransportador="ngForm"  >
+    <!-- *ngIf="model.pessoaFisica!=null" -->
+    <h6 class="subheading">DADOS ESPECÍFICOS DO TRANSPORTADOR</h6>
+
+    <div class="row">
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Rntrc" formControlName="rntrc" required>
+                <mat-hint *ngIf="form.get('rntrc')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <app-seletor-dropdown [Title]="'Tipo de Rntrc'" #dropdownRntrc
+                (OnChange)="ChangeDropdown('tiporntc',$event)" required></app-seletor-dropdown>
+
+                <mat-hint *ngIf="form.get('tipoRntcId')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Rntc Validade" formControlName="rntrcValidade"  type="date" required>
+                <mat-hint *ngIf="form.get('rntrcValidade')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Data Verificação" formControlName="dataVerificacao"  type="date" required>
+                <mat-hint *ngIf="form.get('dataVerificacao')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+
+        <div class="col-md-3" style="float: left;">
+            <app-seletor-dropdown [Title]="'Tipo de Conta'" #dropdownTipoConta
+                (OnChange)="ChangeDropdown('tipoconta',$event)"></app-seletor-dropdown>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Chave Pix" formControlName="chavePix"   >
+                <mat-hint *ngIf="form.get('chavePix')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Banco" formControlName="banco"  type="number"  >
+                <mat-hint *ngIf="form.get('banco')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Nome Favorecido" formControlName="nomeFavorecido"   >
+                <mat-hint *ngIf="form.get('nomeFavorecido')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Agência" formControlName="agencia" type="number"   >
+                <mat-hint *ngIf="form.get('agencia')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Agência Díg." formControlName="agencidaDigito"   type="number" >
+                <mat-hint *ngIf="form.get('agencidaDigito')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-2 col-offset-2" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Conta" formControlName="conta" type="number"   >
+                <mat-hint *ngIf="form.get('conta')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Conta Díg." formControlName="contaDigito"   >
+                <mat-hint *ngIf="form.get('contaDigito')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+        
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Doc. Favorecido" formControlName="cnpjCpfFavorecido"   >
+                <mat-hint *ngIf="form.get('cnpjCpfFavorecido')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+       
+
+    </div>
+
+    <!-- <div class="row">
+        <div class="d-block text-end ">
+            <button type="button" class="me-2 btn btn-link btn-sm" (click)="Cancel()">Limpar</button>
+            <input type="submit" class="btn-shadow-primary btn btn-primary btn-lg" value="Salvar dados do transportador">
+        </div>
+    </div> -->
+
+
+</form>

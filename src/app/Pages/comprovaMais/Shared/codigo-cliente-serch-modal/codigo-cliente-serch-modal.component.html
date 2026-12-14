@@ -1,0 +1,66 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Código Cliente</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="p-2">
+      <div class="row">
+        <label for="staticEmail" style="margin-left: 22px;" class="col-auto col-form-label">Pesquisa:</label>
+        <div class="col-auto" style="padding-left: 0px; width: 350px;">
+
+          <div class="input-group mb-3">
+            <input type="text" style="margin-left: 0px !important;" id="sleSearch" class="form-control ms-2"
+              name="searchTerm" [(ngModel)]="searchTerm" placeholder="Digite para pesquisar...">
+            <div class="input-group-append" [hidden]="!searchTerm || searchTerm.length==0">
+              <span class="input-group-text btn btn-primary" id="basic-addon2" (click)="searchTerm=''"
+                style="cursor: pointer; height: 100%;">
+                <i title="close" class="fa fa-fw fa-close"></i>
+                <!-- aria-hidden="true" -->
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <br>
+    <table class="table table-striped ">
+      <thead>
+        <tr>
+          <th>
+            Código
+          </th>
+          <th>
+            Cliente
+          </th>
+          <th>
+
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of getFilter()">
+          <td>
+            {{item.id}}
+          </td>
+          <td>
+            {{item.cliente}}
+          </td>
+          <td>
+            <button class="btn btn-primary" (click)="Confirm(item)">
+              Confirmar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">Cancelar</button>
+    <!-- <button type="button" class="btn btn-primary" (click)="Confirm()">Confirmar</button> -->
+  </div>
+</ng-template>

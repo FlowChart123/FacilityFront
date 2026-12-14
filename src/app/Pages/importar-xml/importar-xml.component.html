@@ -1,0 +1,17 @@
+<!-- <app-left-toolbox-form
+  (OnAdding)="Adding()"
+  *ngIf="editMode == false"
+></app-left-toolbox-form> -->
+
+<app-importar-xml-list
+  [hidden]="editMode == true"
+  (OnEdit)="Edit($event)"
+  #dataList
+></app-importar-xml-list>
+
+<!-- <app-importar-xml-form
+  #dataForm
+  (OnCallBack)="FormCallBack($event)"
+  [model]="model"
+  *ngIf="editMode == true"
+></app-importar-xml-form> -->

@@ -1,0 +1,365 @@
+<ngx-tabset customNavClass="nav-test-class" (onSelect)="onTabSelected($event)">
+  <ngx-tab tabTitle="ROTA DETALHES" tabSubTitle="Selecione um dt para exibição" [active]="tabindex==0">
+
+    <div class="card">
+
+      <div class="card-header">
+        <h6><b>DETALHES</b></h6>
+      </div>
+      <div class="card-body">
+
+        <table class="table table-striped">
+          <colgroup>
+          </colgroup>
+          <thead>
+            <tr>
+
+              <th scope="col" dtHeader>Filial</th>
+              <th scope="col" dtHeader>Número</th>
+              <th scope="col" dtHeader>Placa</th>
+              <th scope="col" dtHeader>Motorista</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Total Docs</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Serviços</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Serv.
+                Finalizados</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Vr. Nota</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Peso Bruto</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Volumes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- records$ | async -->
+            <tr *ngFor="let item of data   " style="cursor: pointer;" class="hoverlist" (click)="Selecionar(item)">
+
+              <!-- CONTROLS -->
+
+
+              <td>
+                <ngb-highlight [result]="item.filial" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.numero" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.placa" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.motorista" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.totalDocs" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.servico" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: center;  padding-top: 6px;">
+                <!-- <ngb-highlight [result]="item.servicosFinalizados" [term]="searchTerm"></ngb-highlight> -->
+                <!-- <div _ngcontent-serverapp-c497="" class="progress-bar-xs progress"><div _ngcontent-serverapp-c497="" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" class="progress-bar bg-warning" style="width: 32%;"></div></div> -->
+                <app-line-percent-dashboard [model]="getModel(item)"></app-line-percent-dashboard>
+
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                {{item.valorNota | currency:'R$ '}}
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.pesoBruto" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.volumes" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: right; padding: 0px; padding-bottom: 2px">
+                <button class="btn btn-primary"><i aria-hidden="true" title="mapa"
+                    class="fa fa-fw fa-map"></i></button>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ngx-tab>
+
+  <ngx-tab tabTitle="ROTA PARADAS" tabSubTitle="Lista de paradas" [active]="tabindex==1">
+
+    <div class="card">
+      <div class="card-header">
+        <h6><b>DT. SELECIONADO </b></h6>
+      </div>
+      <div class="card-body">
+
+        <table class="table table-striped">
+          <colgroup>
+          </colgroup>
+          <thead>
+            <tr>
+
+              <th scope="col" dtHeader>Cpf</th>
+              <th scope="col" dtHeader>Celular</th>
+              <th scope="col" dtHeader>Motorista</th>
+              <th scope="col" dtHeader>Dt. Início Viagem</th>
+              <th scope="col" dtHeader>Placa</th>
+              <th scope="col" dtHeader>Filial</th>
+              <th scope="col" dtHeader>Numero</th>
+
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Total Docs</th>
+
+              <th scope="col" dtHeader>Serviços</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Serv.
+                Finalizados</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Vr. Nota</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Peso Bruto</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Volumes</th>
+              <!-- <th></th> -->
+            </tr>
+          </thead>
+          <tbody>
+            <!-- records$ | async -->
+            <tr *ngFor="let item of data2" style="cursor: pointer;" title="Clique para selecionar o regisro"
+              class="hoverlist" (click)="Selecionar2(item)">
+
+              <td>
+                <ngb-highlight [result]="item.cpf" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.celular" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.motorista" [term]="searchTerm"></ngb-highlight>
+              </td>
+
+              <td>
+                <ngb-highlight [result]="item.dataInicioViagem | date:'dd/MM/yyyy'" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.placa" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.filial" [term]="searchTerm"></ngb-highlight>
+              </td>
+
+
+              <td>
+                <ngb-highlight [result]="item.numero" [term]="searchTerm"></ngb-highlight>
+              </td>
+
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.totalDocs" [term]="searchTerm"></ngb-highlight>
+              </td>
+
+              <td>
+                <ngb-highlight [result]="item.servico" [term]="searchTerm"></ngb-highlight>
+              </td>
+
+              <td style="text-align: center;  padding-top: 6px;">
+                <app-line-percent-dashboard [model]="getModel(dtSelecionado)"></app-line-percent-dashboard>
+              </td>
+
+              <td style="text-align: right; padding-right: 4px;">
+                {{item.valorNota | currency:'R$ '}}
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.pesoBruto" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.volumes" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <!-- <td style="text-align: right; padding: 0px; padding-bottom: 2px;">
+            <button class="btn btn-primary" (click)="Selecionar2(item)">SELECIONAR</button>
+          </td> -->
+
+
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+
+    <br><br>
+
+    <div *ngIf="data3 && data3.length>0" class="card">
+      <div class="card-header">
+        <h6><b> PARADAS</b></h6>
+      </div>
+
+      <div class="card-body">
+        <table class="table table-striped">
+          <colgroup>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" dtHeader>cnpj/cpf</th>
+              <th scope="col" dtHeader>Destinatário</th>
+              <th scope="col" dtHeader>Tipo</th>
+              <th scope="col" dtHeader>Logradouro</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Número</th>
+              <th scope="col" dtHeader>Bairro</th>
+              <th scope="col" dtHeader>Município</th>
+              <th scope="col" dtHeader>UF</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Total Docs.</th>
+              <th scope="col" style="width: 56px; text-align: center;" dtHeader>Mapa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hoverlist" *ngFor="let item of data3" style="cursor: pointer;" (click)="SelecionarParada(item)">
+              <td>
+                <ngb-highlight [result]="item.cnpjCpf" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.destinatario" [term]="searchTerm"></ngb-highlight>
+              </td>
+
+              <td>
+                <ngb-highlight [result]="item.tipo" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.logradouro" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.numero" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.bairro" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.municipio" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.uf" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.totalDocs" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: center; vertical-align: middle;" (click)="$event.stopPropagation()">
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="AbrirMapaParada(item)" [disabled]="!temCoordenadas(item)" [title]="temCoordenadas(item) ? 'Ver no mapa' : 'Sem coordenadas (lat/lon)'">
+                  <i class="fa fa-map-marker" aria-hidden="true"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+
+
+
+    <br><br>
+
+    <div *ngIf="data4 && data4.length>0" class="card">
+      <div class="card-header">
+        <h6><b> NOTAS</b></h6>
+      </div>
+
+      <div class="card-body">
+        <table class="table table-striped">
+          <colgroup>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" dtHeader>cnpj/cpf</th>
+              <th scope="col" dtHeader>Remtente</th>
+              <th scope="col" dtHeader>Tipo</th>
+              <th scope="col" dtHeader>Logradouro</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Número</th>
+              <th scope="col" dtHeader>Bairro</th>
+              <th scope="col" dtHeader>Município</th>
+              <th scope="col" dtHeader>UF</th>
+              <th scope="col" dtHeader>CEP</th>
+              <th scope="col" dtHeader>NFe</th>
+              <th scope="col" dtHeader>Tracking</th>
+
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Vr. Nota</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Peso Bruto</th>
+              <th scope="col" style="text-align: right; padding-right: 4px;" dtHeader>Volumes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hoverlist" *ngFor="let item of data4" style="cursor: pointer;">
+              <td>
+                <ngb-highlight [result]="item.cnpjCpf" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                {{limite(item.remetente)}}
+              </td>
+
+              <td>
+                <ngb-highlight [result]="item.tipo" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.logradouro" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                <span  > {{item.numero}}</span>                
+              </td>
+              <td>
+                <ngb-highlight [result]="item.bairro" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.municipio" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.uf" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <ngb-highlight [result]="item.cep" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td>
+                <span (click)="OpenNota(item)" style="cursor: pointer; text-decoration:underline; font-weight: bold;"> {{item.nFe}} </span>                
+              </td>
+              <td>
+                <ngb-highlight [result]="item.tracking" [term]="searchTerm"></ngb-highlight>
+              </td>
+
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.valorNota" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.pesoBruto" [term]="searchTerm"></ngb-highlight>
+              </td>
+              <td style="text-align: right; padding-right: 4px;">
+                <ngb-highlight [result]="item.volumes" [term]="searchTerm"></ngb-highlight>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+
+  </ngx-tab>
+</ngx-tabset>
+
+<app-matrix-notafiscal-modal #notaFiscal></app-matrix-notafiscal-modal>
+
+<!-- Modal mapa parada -->
+<ng-template #modalMapaParada let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Parada no mapa</h5>
+    <button type="button" class="btn-close" aria-label="Fechar" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body p-2">
+    <div *ngIf="paradaParaMapa" class="small text-muted mb-2">
+      <div class="d-flex flex-wrap gap-3 gap-md-4 align-items-baseline">
+        <span><strong class="text-dark">Destinatário:</strong> {{ paradaParaMapa.destinatario || '-' }}</span>
+        <span><strong class="text-dark">CNPJ/CPF:</strong> {{ paradaParaMapa.cnpjCpf || '-' }}</span>
+        <span><strong class="text-dark">Endereço:</strong> {{ (paradaParaMapa.tipo || '') + (paradaParaMapa.logradouro ? ' ' + paradaParaMapa.logradouro : '') + (paradaParaMapa.numero ? ', ' + paradaParaMapa.numero : '') || '-' }}</span>
+      </div>
+      <div class="d-flex flex-wrap gap-3 gap-md-4 align-items-baseline mt-1">
+        <span><strong class="text-dark">Bairro:</strong> {{ paradaParaMapa.bairro || '-' }}</span>
+        <span><strong class="text-dark">Cidade/UF:</strong> {{ (paradaParaMapa.municipio || '') + (paradaParaMapa.uf ? ' / ' + paradaParaMapa.uf : '') || '-' }}</span>
+        <span><strong class="text-dark">Total Docs:</strong> {{ paradaParaMapa.totalDocs ?? '-' }}</span>
+      </div>
+    </div>
+    <div id="mapParadaModal" class="w-100 rounded" style="height: 480px; min-height: 400px;"></div>
+    <p *ngIf="paradaParaMapa && !temCoordenadas(paradaParaMapa)" class="text-warning small mt-2 mb-0">
+      Não é possível exibir no mapa: coordenadas ausentes ou zeradas (latitude/longitude inválidas).
+    </p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Fechar</button>
+  </div>
+</ng-template>

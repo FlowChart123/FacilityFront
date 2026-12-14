@@ -1,0 +1,201 @@
+<div class="row ">
+
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">
+      {{title}}
+
+    </div>
+    <div class="card-body">
+
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="Principal" tabSubTitle="Dados básicos de cadastro">
+          <div class="row">
+
+            <form [formGroup]="form" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm">
+
+
+              <h6 class="subheading">Informações principais</h6>
+
+              <div class="row">
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Placa" formControlName="placa" required (change)="VerificarPlaca()">
+                    <mat-hint *ngIf="form.get('placa')?.errors?.['required'] &&  submitted==true">Campo obrigatório
+                    </mat-hint>
+                  </mat-form-field>
+                </div>
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Renavan" formControlName="renavan" required>
+                    <mat-hint *ngIf="form.get('renavan')?.errors?.['renavan'] &&  submitted==true">Campo obrigatório
+                    </mat-hint>
+                  </mat-form-field>
+                </div>
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Ano" formControlName="ano" required>
+                    <mat-hint *ngIf="form.get('ano')?.errors?.['required'] &&  submitted==true">Campo obrigatório
+                    </mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-3" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Cor" formControlName="cor" required>
+                    <mat-hint *ngIf="form.get('cor')?.errors?.['cor'] &&  submitted==true">Campo obrigatório </mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-3" style="float: left;">
+                    <mat-form-field class="col-md-11">
+                      <input matInput placeholder="Numero Crv" formControlName="numeroCrv" required>
+                      <mat-hint *ngIf="form.get('numeroCrv')?.errors?.['required'] &&  submitted==true">Campo
+                        obrigatório </mat-hint>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-md-3" style="float: left;">
+                    <mat-form-field class="col-md-11">
+                      <input matInput placeholder="Chassi" formControlName="chassi" required>
+                      <mat-hint *ngIf="form.get('chassi')?.errors?.['chassi'] &&  submitted==true">Campo obrigatório
+                      </mat-hint>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-md-3" style="float: left;">
+                    <mat-form-field class="col-md-11">
+                      <input matInput placeholder="Marca/Modelo" formControlName="marcaModelo" required>
+                      <mat-hint *ngIf="form.get('marcaModelo')?.errors?.['required'] &&  submitted==true">Campo
+                        obrigatório </mat-hint>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-md-3" style="float: left;">
+                    <mat-form-field class="col-md-11">
+                      <input matInput placeholder="Combustivel" formControlName="combustivel" required>
+                      <mat-hint *ngIf="form.get('combustivel')?.errors?.['combustivel'] &&  submitted==true">Campo
+                        obrigatório </mat-hint>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-md-3" style="float: left;">
+                    <mat-form-field class="col-md-11">
+                      <input matInput placeholder="Tara" formControlName="tara">
+                    </mat-form-field>
+                    <mat-hint *ngIf="form.get('tara')?.errors?.['required'] &&  submitted==true">Campo obrigatório
+                    </mat-hint>
+                  </div>
+
+                  <div class="col-md-3" style="float: left;">
+                    <mat-form-field class="col-md-11">
+                      <input matInput placeholder="Eixos" formControlName="eixos">
+                    </mat-form-field>
+                    <mat-hint *ngIf="form.get('eixos')?.errors?.['required'] &&  submitted==true">Campo obrigatório
+                    </mat-hint>
+                  </div>
+
+
+
+                  <div class="col-md-3" style="float: left;">
+                    <mat-form-field class="col-md-11">
+                      <input matInput placeholder="Capacidade Peso" type="number" formControlName="capacidadePeso">
+                    </mat-form-field>
+                    <mat-hint *ngIf="form.get('capacidadePeso')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório
+                    </mat-hint>
+                  </div>
+
+                  <div class="col-md-3" style="float: left;">
+                    <mat-form-field class="col-md-11">
+                      <input matInput placeholder="Capacidade M3" type="number" formControlName="capacidadeM3">
+                    </mat-form-field>
+                    <mat-hint *ngIf="form.get('capacidadeM3')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório
+                    </mat-hint>
+                  </div>
+
+                  <div class="col-md-3" style="float: left;">
+                    <app-seletor-dropdown [Title]="'Tipo Veículo'" #dropdownTipoVeiculo
+                      (OnChange)="ChangeDropdown('tipoVeiculo',$event)"></app-seletor-dropdown>
+                    <mat-hint *ngIf="form.get('veiculoTipoId')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório
+                    </mat-hint>
+                  </div>
+
+                  <div class="col-md-3" style="float: left;">
+                    <app-seletor-dropdown [Title]="'Tipo Carroceria'" #dropdownTipoCarroceria
+                      (OnChange)="ChangeDropdown('tipoCarroceria',$event)"></app-seletor-dropdown>
+                    <mat-hint
+                      *ngIf="form.get('veiculoTipoCarroceriaId')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório
+                    </mat-hint>
+                  </div>
+
+
+                  <div class="col-md-3" style="float: left;">
+                    <app-seletor-dropdown [Title]="'Tipo Rodado'" #dropdownTipoRodado
+                      (OnChange)="ChangeDropdown('tipoRodado',$event)"></app-seletor-dropdown>
+                    <mat-hint *ngIf="form.get('veiculoTipoRodadoId')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório
+                    </mat-hint>
+                  </div>
+
+                  <div class="col-md-6" style="float: left;">
+                    <mat-form-field class="col-md-11">
+                      <input matInput placeholder="Proprietário" style="cursor: pointer;" readonly
+                        [value]="GetProperty('proprietario')" (click)="OpenSearchProprietario()">
+                    </mat-form-field>
+                    <mat-hint *ngIf="form.get('proprietarioId')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório
+                    </mat-hint>
+                  </div>
+
+                  <div class="col-md-6" style="float: left;">
+                    <mat-form-field class="col-md-11">
+                      <input matInput placeholder="Transportador" style="cursor: pointer;" readonly
+                        [value]="GetProperty('transportador')" (click)="OpenSearchTransportador()">
+
+
+                    </mat-form-field>
+                    <mat-hint *ngIf="form.get('transportadorId')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório
+                    </mat-hint>
+                  </div>
+
+
+                </div>
+              </div>
+
+              <!-- *ngIf="mode=='zero'" -->
+              <div class="d-block text-end ">
+                <button *ngIf="IsPopPup==false" class="btn-shadow-primary btn btn-primary btn-lg"
+                  (click)="Back()">Voltar à Lista</button>
+
+                <input *ngIf="IsPopPup==true && inserting==false" type="button"
+                  class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;" value="Selecionar"
+                  (click)="SelectRecord()">
+
+                <input type="submit" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;"
+                  value="Salvar">
+              </div>
+
+            </form>
+          </div>
+        </ngx-tab>
+
+        <!-- <ngx-tab tabTitle="COMPLEMENTOS" tabSubTitle="Informações complementares" >
+          
+        </ngx-tab> -->
+      </ngx-tabset>
+    </div>
+  </div>
+</div>
+
+<app-pessoa-search-modal-plus [Title]="'Pesquisar proprietário'" (OnNewRecord)="NewRecord('proprietario')"
+  (OnSelecionChange)="ModalSelected($event,'proprietario')" [modoPessoaOpen]="modoPessoaOpen"
+  #pessoaSearch></app-pessoa-search-modal-plus>
+
+<app-motorista-search-modal (OnSelecionChange)="ModalSelected($event,'motorista')"
+  (OnNewRecord)="NewRecord('motorista')" #motoristaSearch></app-motorista-search-modal>
+
+<app-transportador-tnt-search-modal-plus (OnSelecionChange)="ModalSelected($event,'transportador')"
+  [modoPessoaOpen]="modoPessoaOpen" (OnNewRecord)="NewRecord('transportador')"
+  #transportadorSearch></app-transportador-tnt-search-modal-plus>

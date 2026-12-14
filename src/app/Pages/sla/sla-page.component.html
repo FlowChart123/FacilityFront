@@ -1,0 +1,597 @@
+<table *ngIf="data != null">
+  <thead>
+    <tr>
+      <th style="text-align: left; background-color: whitesmoke">Prazos</th>
+      <th colspan="2" style="text-align: center; background-color: #eae5e5">
+        D zero
+      </th>
+      <th colspan="2" style="text-align: center; background-color: whitesmoke">
+        24 hs
+      </th>
+      <th colspan="2" style="text-align: center; background-color: #eae5e5">
+        48 hs
+      </th>
+      <th colspan="2" style="text-align: center; background-color: whitesmoke">
+        72 hs
+      </th>
+
+      <th
+        colspan="2"
+        style="text-align: center; background-color: blanchedalmond"
+      >
+        Total 72 hs
+      </th>
+
+      <th colspan="2" style="text-align: center; background-color: whitesmoke">
+        96 hs
+      </th>
+
+      <th colspan="2" style="text-align: center; background-color: #eae5e5">
+        120 hs
+      </th>
+
+      <th colspan="2" style="text-align: center; background-color: whitesmoke">
+        Acima 120 hs
+      </th>
+
+      <th
+        style="text-align: right; padding-right: 2px; background-color: #eae5e5"
+      >
+        Total
+      </th>
+    </tr>
+    <tr>
+      <th>Ano/Mês</th>
+
+      <!-- D0 -->
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        Notas
+      </th>
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        %
+      </th>
+
+      <!-- D1 -->
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        Notas
+      </th>
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        %
+      </th>
+
+      <!-- D2 -->
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        Notas
+      </th>
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        %
+      </th>
+
+      <!-- D3 -->
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        Notas
+      </th>
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        %
+      </th>
+
+      <!-- SUB1 -->
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: blanchedalmond;
+        "
+      >
+        Notas
+      </th>
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: blanchedalmond;
+        "
+      >
+        %
+      </th>
+
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        Notas
+      </th>
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        %
+      </th>
+
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        Notas
+      </th>
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        %
+      </th>
+
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        Notas
+      </th>
+      <th
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        %
+      </th>
+
+      <th style="text-align: right; padding-right: 2px; width: 80px">Notas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let l of data.items">
+      <td>
+        {{ l.linha.anoMes }}
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        {{ l.linha.qtde0 }}
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        {{ l.linha.pct0 }}
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        {{ l.linha.qtde1 }}
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        {{ l.linha.pct1 }}
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        {{ l.linha.qtde2 }}
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        {{ l.linha.pct2 }}
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        {{ l.linha.qtde3 }}
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        {{ l.linha.pct3 }}
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: blanchedalmond;
+        "
+      >
+        {{ l.totais1.total }}
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: blanchedalmond;
+        "
+      >
+        {{ l.totais1.percent }}
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        {{ l.linha.qtde4 }}
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        {{ l.linha.pct4 }}
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        {{ l.linha.qtde5 }}
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        {{ l.linha.pct5 }}
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        {{ l.linha.qtdeAcima5 }}
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        {{ l.linha.pctAcima5 }}
+      </td>
+
+      <td style="text-align: right; padding-right: 2px; width: 80px">
+        {{ l.linha.totalMes }}
+      </td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr style="border-top: 1px solid gray">
+      <td
+        style="
+          text-align: left;
+          padding-right: 4px;
+          background-color: whitesmoke;
+        "
+      >
+        <b>Totais:</b>
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        <b> {{ data.footer0.total }}</b>
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        <b> {{ data.footer0.percent | number : "1.2-2" }}</b>
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        <b> {{ data.footer1.total }}</b>
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+        ;
+      >
+        <b> {{ data.footer1.percent | number : "1.2-2" }}</b>
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        <b>{{ data.footer2.total }}</b>
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        <b>{{ data.footer2.percent | number : "1.2-2" }}</b>
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        <b>{{ data.footer3.total }}</b>
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        <b>{{ data.footer3.percent | number : "1.2-2" }}</b>
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: blanchedalmond;
+        "
+      >
+        <b>{{ data.footerSub1.total }}</b>
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: blanchedalmond;
+        "
+      >
+        <b>{{ data.footerSub1.percent | number : "1.2-2" }}</b>
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        <b> {{ data.footer4.total }}</b>
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        <b>{{ data.footer4.percent | number : "1.2-2" }}</b>
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        <b>{{ data.footer5.total }}</b>
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        <b>{{ data.footer5.percent | number : "1.2-2" }}</b>
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        <b> {{ data.footer6.total }}</b>
+      </td>
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: whitesmoke;
+        "
+      >
+        <b>{{ data.footer6.percent | number : "1.2-2" }}</b>
+      </td>
+
+      <td
+        style="
+          text-align: right;
+          padding-right: 2px;
+          width: 80px;
+          background-color: #eae5e5;
+        "
+      >
+        <b> {{ data.footer7.total }}</b>
+      </td>
+    </tr>
+  </tfoot>
+</table>
+
+<br />
+<br />

@@ -1,0 +1,111 @@
+<h6>DADOS BANCÁRIOS</h6>
+
+<form class="parcelamento-form" *ngIf="form!=null">
+
+    <div class="row">
+
+        <div class="col-md-2" style="float: left; margin-right: 4px; padding-left: 3px;">
+            <app-seletor-dropdown [Title]="'Banco'" #dropdownBancos
+                (OnChange)="ChangeDrodown('',$event)"></app-seletor-dropdown>
+        </div>
+
+        <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <mat-label>AGência</mat-label>
+                <input matInput [formControl]="form.controls.agencia" placeholder="Agência" [readonly]="true"
+                    style="background-color: whitesmoke;">
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Dígito</mat-label>
+                <input matInput [formControl]="form.controls.digito" placeholder="Dígito" [readonly]="true"
+                    style="background-color: whitesmoke;">
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Conta</mat-label>
+                <input matInput [formControl]="form.controls.conta" placeholder="Conta" [readonly]="true"
+                    style="background-color: whitesmoke;">
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left; text-align: right;">
+            <label style="font-size: 12px;
+    color: gray;
+    top: -5px;
+    position: relative; width: 100%; ">Saldo</label><br>
+            {{f('saldo') | currency:'R$ '}}
+        </div>
+
+
+        <!-- <div class="col-md-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Cep</mat-label>
+                <input matInput [formControl]="form.controls.cep" mask="00000-000" min="9" placeholder="CEP">                    
+            </mat-form-field>
+        </div> -->
+    </div>
+
+    <div class="row">
+        <!-- <div class="col-md-1" style="float: left; margin-right: 4px;">
+            <mat-form-field class="col-md-11">
+                <mat-label>Tipo Logradouro</mat-label>
+                <input matInput [formControl]="form.controls.tipoLogradouro">
+
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left; margin-right: 4px">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Logradouro</mat-label>
+                <input matInput [formControl]="form.controls.logradouro">
+
+            </mat-form-field>
+        </div>
+        <div class="col-md-1" style="float: left; margin-right: 4px">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Latitude</mat-label>
+                <input matInput readonly disabled [formControl]="form.controls.latitude" >
+
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-1" style="float: left; margin-right: 4px">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Longitude</mat-label>
+                <input matInput readonly disabled [formControl]="form.controls.longitude" >
+
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-1" style="float: left; margin-right: 4px">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Número</mat-label>
+                <input matInput [formControl]="form.controls.numero">
+
+            </mat-form-field>
+        </div>      
+
+        <div class="col-md-4" style="float: left; margin-right: 4px">
+            <mat-form-field style="width: 100%;">
+                <mat-label>Complemento</mat-label>
+                <input matInput [formControl]="form.controls.complemento">
+
+            </mat-form-field>
+        </div>       -->
+
+
+    </div>
+    <div class="row">
+
+    </div>
+</form>
+<h6>PARCELAMENTO</h6>
+
+<div *ngFor="let t of data; let islast=last; let i=index">
+    <app-faturamento-parcelas-aux [qtd]="data.length" [model]="t" [isLast]="islast" (OnAdd)="AddParcela()"
+        (OnRemove)="RemoveParcela(i)"></app-faturamento-parcelas-aux>
+</div>
+<br><br>

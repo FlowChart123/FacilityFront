@@ -1,0 +1,17 @@
+.mat-select-panel{
+    /* z-index: 99999; */
+}
+
+.mat-select-panel-wrap
+{
+    /* z-index: 99999; */
+}
+.mat-select-panel
+{
+    /* z-index: 99999; */
+}
+
+.cdk-overlay-container
+{
+    z-index: 99999999 !important;
+}

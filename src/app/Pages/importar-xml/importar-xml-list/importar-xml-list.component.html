@@ -1,0 +1,21 @@
+<div class="card mb-3">
+  <div class="card-header-tab card-header">
+    <div class="card-header-title font-size-lg  fw-normal">
+      <i class="header-icon lnr-laptop-phone me-3 text-muted opacity-6"> </i>
+      UPLOAD DE XML´S
+    </div>
+  </div>
+  <form>
+    <div class="row">
+      <div class="col-md-3" style="text-align: center"></div>
+      <div class="col-md-6">
+        <app-upload-files></app-upload-files>
+      </div>
+    </div>
+  </form>
+</div>
+
+<app-confirm-delete-modal
+  #deleteModal
+  (OnConfirmDelete)="ConfirmDelete()"
+></app-confirm-delete-modal>

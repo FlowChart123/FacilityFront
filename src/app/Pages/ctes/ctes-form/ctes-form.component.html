@@ -1,0 +1,933 @@
+<div class="row">
+  <div class="card-hover-shadow-2x mb-3 card">
+    <!-- <div class="card-header">{{ title }}</div> -->
+    <div class="card-body">
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados básicos de cadastro">
+          <div class="row">
+            <form [formGroup]="form" (ngSubmit)="SaveEnd()" *ngIf="form != null" #primaryFormElement="ngForm">
+              <h6 class="subheading">Montagem CTe</h6>
+              <div class="row">
+                <div class="col-md-4" style="float: left">
+                  <div class="main-card mb-3 card" style="min-height: 342px">
+                    <div class="card-body">
+                      <h6 class="subheading">Pesquisar documentos</h6>
+                      <div class="row">
+                        <div class="col-md-12">
+                          <mat-form-field>
+                            <input matInput placeholder="Informe uma Chave/Número" maxlength="44"
+                              formControlName="chavePesquisa" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-12" style="text-align: center">
+                          <input type="button" class="btn-shadow-primary btn btn-primary btn-lg" style="
+                              margin-left: 5px;
+                              width: 100px;
+                              margin-top: 5px;
+                              border-radius: 5px;
+                            " value="Pesquisar" (click)="pesquisarNfe(true)" />
+
+                          <input hidden type="button" class="btn-shadow-primary btn btn-primary btn-lg" style="
+                              margin-left: 5px;
+                              width: 100px;
+                              margin-top: 5px;
+                              border-radius: 5px;
+                            " value="Selecionar NF-e" class="btn-shadow-primary btn btn-primary btn-lg"
+                            (click)="openModalDocsSel(modalPesquisaDocumentos)" />
+
+                          <input type="button" class="btn-shadow-primary btn btn-primary btn-lg" style="
+                              margin-left: 5px;
+                              width: 100px;
+                              margin-top: 5px;
+                              border-radius: 5px;
+                            " (click)="openModalDocs(modalUploadDocumentos)" title="Importar XML"
+                            value="Importar XML " />
+
+                          <input type="button" class="btn-shadow-primary btn btn-primary btn-lg" style="
+                              margin-left: 5px;
+                              width: 100px;
+                              margin-top: 5px;
+                              border-radius: 5px;
+                            " (click)="importarFornecedorXML()" value=" Baixar XML*" />
+
+                        </div>
+                      </div>
+                      <div class="row" style="margin-top: 120px">
+                        <div class="col-md-12" style="text-align: center">
+                          <input type="button" class="btn-shadow-primary btn btn-primary btn-lg" style="
+                              margin-left: 5px;
+                              width: 150px;
+                              border-radius: 5px;
+                            " (click)="pesquisarNfe()" value="Enviar por e-mail" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-8">
+                  <div class="main-card mb-3 card">
+                    <div class="card-body">
+                      <h6 class="subheading">Dados básicos</h6>
+                      <div class="row">
+                        <div class="col-md-2">
+                          <label class="form-field-label">Tipo de CTe</label>
+                          <select id="custom-inp-top" type="select" class="form-select" formControlName="tipoCteId">
+                            <option *ngFor="let i of _tipoCte ?? []" [ngValue]="i.id ?? i.Id">
+                              {{ i.descricao || i.Descricao }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <div class="col-md-4">
+                          <label class="form-field-label">Tipo de Serviço</label>
+
+                          <select class="form-control" id="cbotipoServico" formControlName="tipoDeSevicoId">
+                            <option *ngFor="let i of _tipoDeSevicos ?? []" [ngValue]="i.id ?? i.Id">
+                              {{ i.descricao || i.Descricao }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <div class="col-md-2">
+                          <label class="form-field-label">Modal</label>
+                          <select id="custom-inp-top" type="select" class="form-select" formControlName="idModal">
+                            <option *ngFor="let i of _modalCte" value="{{ i.id }}">
+                              {{ i.descricao }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <div class="col-md-4">
+                          <label class="form-field-label">CTe Globalilizado</label>
+                          <select id="custom-inp-top" type="select" class="form-select" formControlName="globalizado">
+                            <option value="0">NAO</option>
+                            <option value="1">SIM</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="row" style="margin-top: 15px">
+                        <div class="col-md-2" style="float: left">
+                          <mat-form-field>
+                            <input matInput placeholder="Modelo" value="57" formControlName="modelo" />
+                          </mat-form-field>
+                        </div>
+
+                        <div class="col-md-4" style="float: left">
+                          <mat-form-field>
+                            <input matInput placeholder="Numero" formControlName="numero" />
+                          </mat-form-field>
+                        </div>
+
+                        <div class="col-md-2" style="float: left">
+                          <mat-form-field>
+                            <input matInput placeholder="Serie" formControlName="serie" />
+                          </mat-form-field>
+                        </div>
+
+                        <div class="col-md-4" style="float: left">
+                          <mat-form-field>
+                            <input matInput placeholder="Chave" value="Aguardando Envio Sefaz" formControlName="chave" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                      <div class="row" style="margin-top: 15px">
+                        <div class="col-md-6" style="float: left">
+                          <label class="form-field-label">CFOP</label>
+                          <select id="custom-inp-top" type="select" class="form-select" formControlName="cfopCteId">
+                            <option *ngFor="let i of _cfopCte" value="{{ i.id }}">
+                              {{ i.id }}-{{ i.descricao }}
+                            </option>
+                          </select>
+                        </div>
+                        <div class="col-md-2" style="float: left">
+                          <button
+                            type="button"
+                            class="btn btn-dark w-100 text-truncate mt-4"
+                            style="
+                              padding: 0.375rem 0.75rem;
+                              font-size: 1rem;
+                              line-height: 1.5;
+                              white-space: nowrap;
+                            "
+                            (click)="abrirModalPosEnvioSefaz(modalPosEnvioSefaz)"
+                            title="Detalhes do retorno SEFAZ e evento eletrônico"
+                          >
+                            Detalhes SEFAZ
+                          </button>
+                        </div>
+
+                        <div class="col-md-4" style="float: left; position: relative; top: 16px;">
+                          <mat-form-field class="w-100">
+                            <input matInput placeholder="Status" formControlName="status" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row" style="margin-top: 15px">
+                        <div class="col-md-6" style="float: left">
+                          <label class="form-field-label">Classificação do Serviço</label>
+                          <select id="custom-inp-top" type="select" class="form-select"
+                            formControlName="tipoServicoPrestadoId">
+                            <option *ngFor="let i of _servicoPrestado" value="{{ i.id }}">
+                              {{ i.descricao }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <div class="col-md-2" style="float: left">
+                          <mat-form-field>
+                            <input matInput placeholder="Protocolo" formControlName="protocolo" />
+                          </mat-form-field>
+                        </div>
+
+                        <div class="col-md-4" style="float: left">
+                          <mat-form-field>
+                            <input matInput placeholder="Motivo" formControlName="motivo" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="main-card mb-3 card">
+                    <div class="card-body">
+                      <h6 class="subheading">Envolvidos</h6>
+                      <div style="display: flex; flex-direction: row; gap: 10px">                        
+                        <div class="col-md-4">
+                          <mat-form-field class="col-md-11">
+                            <input matInput placeholder="Emissor" style="cursor: pointer;" readonly
+                              [value]="GetProperty('emissor')" (click)="OpenSearch('emissor')">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-4">
+                          <mat-form-field class="col-md-11">
+                            <input matInput placeholder="Tomador" style="cursor: pointer;" readonly
+                              [value]="GetProperty('tomador')" (click)="OpenSearch('tomador')">
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-4">
+                          <mat-form-field class="col-md-11">
+                            <input matInput placeholder="Expedidor" style="cursor: pointer;" readonly
+                              [value]="GetProperty('expedidor')" (click)="OpenSearch('expedidor')">
+                          </mat-form-field>
+                        </div>
+                      </div>
+                      <div style="display: flex; flex-direction: row; gap: 10px">
+                        <div class="col-md-4">
+                          <mat-form-field class="col-md-11">
+                            <input matInput placeholder="Remetente" style="cursor: pointer;" readonly
+                              [value]="GetProperty('remetente')" (click)="OpenSearch('remetente')">
+                          </mat-form-field>
+                        </div>
+                      <div class="col-md-4">
+                        <mat-form-field class="col-md-11">
+                          <input matInput placeholder="Destinatário" style="cursor: pointer;" readonly
+                            [value]="GetProperty('destinatario')" (click)="OpenSearch('destinatario')">
+                        </mat-form-field>
+                      </div>
+                      <div class="col-md-4">
+                        <mat-form-field class="col-md-11">
+                          <input matInput placeholder="Recebedor" style="cursor: pointer;" readonly
+                            [value]="GetProperty('recebedor')" (click)="OpenSearch('recebedor')">
+                        </mat-form-field>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!--Endereço do servico-->
+              <div class="row align-items-stretch">
+                <div class="col-md-4 d-flex" style="float: left">
+                  <div class="main-card mb-3 card h-100 w-100" style="max-height: 305px; overflow-y: auto;">
+                    <div class="card-body">
+                      <h6 class="subheading">Endereço do serviço</h6>
+
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field>
+                            <input matInput placeholder="CEP" formControlName="cepEnderecoServico"
+                              (blur)="consultarCep()" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <mat-form-field>
+                            <input matInput placeholder="Tipo Endereço" formControlName="tipo" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-12">
+                          <mat-form-field>
+                            <input matInput placeholder="Logradouro" formControlName="logradouro" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-6">
+                          <mat-form-field>
+                            <input matInput placeholder="Número" formControlName="numeroEndereco" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <mat-form-field>
+                            <input matInput placeholder="Complemento" formControlName="complemento" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-6">
+                          <label class="form-field-label">UF</label>
+                          <select id="custom-inp-top" type="select" class="form-select" formControlName="idEstadoServico"
+                            (change)="onChangeServicoUf($event)">
+                            <option *ngFor="let i of _ufs" value="{{ i.id }}">
+                              {{ i.nome }}
+                            </option>
+                          </select>
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-field-label">Cidade</label>
+                          <select id="custom-inp-top" type="select" class="form-select"
+                            formControlName="idCidadeServico">
+                            <option *ngFor="let i of _cidadesEstadosServicos" value="{{ i.id }}">
+                              {{ i.nome }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+
+                <!--Documentos-->
+                <div class="col-md-8 d-flex" style="float: left">
+                  <div class="main-card mb-3 card h-100 w-100" style="max-height: 305px; overflow-y: auto;">
+                  <div class="card-body">
+                    <h6 class="subheading">Documentos</h6>
+                    <div class="row">
+                      <div class="col-md-12">
+                        <table class="table table-striped table-documentos-cte">
+                          <thead>
+                            <tr style="text-transform: capitalize">
+                              <th style="text-transform: capitalize">
+                                Tipo De Documento
+                              </th>
+                              <th style="
+                                    text-transform: capitalize;
+                                    text-align: center;
+                                  ">
+                                Emissão
+                              </th>
+                              <th style="
+                                    text-transform: capitalize;
+                                    text-align: right;
+                                  ">
+                                Número
+                              </th>
+                              <th style="
+                                    text-transform: capitalize;
+                                    text-align: right;
+                                  ">
+                                Série
+                              </th>
+                              <th style="text-transform: capitalize">
+                                Chave
+                              </th>
+                              <th style="
+                                    text-transform: capitalize;
+                                    text-align: right;
+                                  ">
+                                M3
+                              </th>
+                              <th style="
+                                    text-transform: capitalize;
+                                    text-align: right;
+                                  ">
+                                Volumes
+                              </th>
+                              <th style="
+                                    text-transform: capitalize;
+                                    text-align: right;
+                                  ">
+                                Peso Líquido
+                              </th>
+                              <th style="
+                                    text-transform: capitalize;
+                                    text-align: right;
+                                  ">
+                                Peso Bruto
+                              </th>
+                              <th style="
+                                    text-transform: capitalize;
+                                    text-align: right;
+                                  ">
+                                Peso Cubado
+                              </th>
+                              <th style="
+                                    text-transform: capitalize;
+                                    text-align: right;
+                                  ">
+                                Valor Da Nota
+                              </th>
+                              <th style="text-transform: capitalize"></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let nfe of _nfes">
+                              <td>{{ nfe.tipoDoc }}</td>
+                              <td style="text-align: center">
+                                {{ nfe.dataEmissao | date : "dd/MM/yyyy" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.numero }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.serie }}
+                              </td>
+                              <td>{{ nfe.chave }}</td>
+                              <td style="text-align: right">
+                                {{ nfe.metragemCubica | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.volumes }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.pesoLiquido | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.pesoBruto | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.pesoCubado | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.valorDaNota | number : "1.2-2" }}
+                              </td>
+                              <td>
+                                <a class="btn" (click)="deleteNfe(nfe)">
+                                  <i class="fa fa-fw fa-trash-o" aria-hidden="true" style="
+                                        float: left;
+                                        cursor: pointer;
+                                        color: red;
+                                      "></i></a>
+                              </td>
+                            </tr>
+
+                            <tr>
+                              <td></td>
+                              <td></td>
+                              <td></td>
+                              <td></td>
+                              <td style="text-align: right">TOTAIS</td>
+                              <td style="text-align: right">
+                                {{
+                                    tot_nfesMetragemCubica | number : "1.3-3"
+                                  }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ tot_volumes }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ tot_pesoLiquido | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ tot_pesoBruto | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ tot_pesoCubado | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ tot_valorDaNota | number : "1.2-2" }}
+                              </td>
+                              <td style="text-align: right"></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <div class="row" style="margin-top: 100px">
+                      <div class="col-md-12">
+                        <mat-form-field>
+                          <input multiline matInput placeholder="Observações" height="100px" />
+                        </mat-form-field>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+              <!--Documentos-->
+
+              <!--Local de coleta / Destino do serviço-->
+              <div class="row align-items-stretch">
+                <div class="col-md-4 d-flex" style="float: left">
+                  <div class="main-card mb-3 card h-100 w-100" style="max-height: 360px; overflow-y: auto;">
+                    <div class="card-body">
+                      <h6 class="subheading">Local de coleta / Destino do serviço</h6>
+                      <div class="d-flex flex-wrap gap-3 mb-3 align-items-center">
+                        <a class="text-primary text-decoration-underline text-capitalize" style="cursor: pointer"
+                          (click)="usarDadosFilial()">Usar dados da Filial</a>
+                        <a class="text-primary text-decoration-underline text-capitalize" style="cursor: pointer"
+                          (click)="usarDadosRemetente()">Remetente</a>
+                        <a class="text-primary text-decoration-underline text-capitalize" style="cursor: pointer"
+                          (click)="usarDadosExpedidor()">Expedidor</a>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-12">
+                          <label class="form-field-label">Local de coleta</label>
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-field-label">UF</label>
+                          <select id="custom-inp-top" type="select" class="form-select" formControlName="idEstadoColeta"
+                            (change)="onChangeLocalColetaUf($event)">
+                            <option *ngFor="let i of _ufs" value="{{ i.id }}">
+                              {{ i.nome }}
+                            </option>
+                          </select>
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-field-label">Cidade</label>
+                          <select id="custom-inp-top" type="select" class="form-select" formControlName="idCidadeColeta">
+                            <option *ngFor="let i of _cidadesCLUf" value="{{ i.id }}">
+                              {{ i.nome }}
+                            </option>
+                          </select>
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-field-label">Filial Origem</label>
+                          <select id="custom-inp-top" type="select" class="form-select" formControlName="idFilialOrigem">
+                            <option *ngFor="let i of _filiais" value="{{ i.filialId }}">
+                              {{ i.filial }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+
+                      
+                      <hr style="margin-top: 28px; margin-bottom: 40px;" />
+
+                      <div class="row" style="margin-top: 8px">
+                        <div class="col-md-12">
+                          <label class="form-field-label">Destino do serviço</label>
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-field-label">UF</label>
+                          <select id="custom-inp-top" type="select" class="form-select"
+                            formControlName="idEstadoDestinoServico" (change)="onChangeLocalDestinoServicoUf($event)">
+                            <option *ngFor="let i of _ufs" value="{{ i.id }}">
+                              {{ i.nome }}
+                            </option>
+                          </select>
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-field-label">Cidade</label>
+                          <select id="custom-inp-top" type="select" class="form-select"
+                            formControlName="idCidadeDestinoServico">
+                            <option *ngFor="let i of _cidadesDestinoServicoUf" value="{{ i.id }}">
+                              {{ i.nome }}
+                            </option>
+                          </select>
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-field-label">Filial Destino</label>
+                          <select id="custom-inp-top" type="select" class="form-select" formControlName="idFilialDestino">
+                            <option *ngFor="let i of _filiais" value="{{ i.filialId }}">
+                              {{ i.filial }}
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-8 d-flex" style="float: left">
+                  <div class="main-card mb-3 card h-100 w-100" style="max-height: 360px; overflow-y: auto;">
+                    <div class="card-body">
+                      <h6 class="subheading">Informações do frete</h6>
+                      <div class="row">
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Frete Peso" formControlName="fretePeso" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('fretePeso')" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Gris" formControlName="gris" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('gris')" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Frete excedente" formControlName="freteExcedente"
+                              mask="separator.2" thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('freteExcedente')" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Despacho" formControlName="despacho" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('despacho')" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Frete valor" formControlName="freteValor" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('freteValor')" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="TDE" formControlName="tde" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('tde')" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Imposto à Recolher" formControlName="impostoArecolher"
+                              mask="separator.2" thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('impostoArecolher')" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="TRT" formControlName="trt" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('trt')" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Pedágio" formControlName="pedagio" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('pedagio')" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Tx. Coleta" formControlName="taxaDeColeta" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('taxaDeColeta')" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Tx. Entrega" formControlName="taxaDeEntrega" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('taxaDeEntrega')" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Outros" formControlName="outros" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('outros')" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Base de cálculo" formControlName="baseDeCalculo"
+                              mask="separator.2" thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('baseDeCalculo')" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Alíquota" formControlName="aliquota" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="ICMS/ISS" formControlName="icmsIss" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('icmsIss')" />
+                          </mat-form-field>
+                        </div>
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="CST" formControlName="cst" />
+                          </mat-form-field>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-3">
+                          <mat-form-field>
+                            <input matInput placeholder="Frete Total" formControlName="freteTotal" mask="separator.2"
+                              thousandSeparator="." decimalMarker="," prefix="R$ "
+                              (keydown)="preventDotOnMoney($event)"
+                              (blur)="normalizeMoneyField('freteTotal')" />
+                          </mat-form-field>
+                        </div>
+      
+<div class="col-md-3 d-flex align-items-start">
+  <button
+    class="btn-shadow-primary btn btn-primary btn-lg w-100"
+    style="margin-top: 2px;"
+    (click)="calcular()"
+  >
+    Calcular
+  </button>
+</div>
+                        <div class="col-md-3"></div>
+                        <div class="col-md-3"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="main-card mb-3 card">
+                  <div class="card-body">
+                    <div style="display: flex; flex-direction: row"></div>
+                  </div>
+                  <div class="row">
+                    <!-- <div class="col-md-4"></div> -->
+                    <div class="col-md-12" style="text-align: right">
+                      <div style="margin-right: 5px; margin-bottom: 10px">
+                        <input type="button" class="btn-shadow-primary btn btn-primary btn-lg"
+                          (click)="openModalRotas(modalRotas)" style="width: 120px; border-radius: 5px"
+                          value="Localizar Rotas" />
+
+                        <input type="button" class="btn-shadow-primary btn btn-primary btn-lg" (click)="calcularFrete()"
+                          style="margin-left: 5px; border-radius: 5px" value="Calcular Frete" />
+
+                        <input type="button" class="btn-shadow-primary btn btn-dark btn-lg" (click)="enviarSefaz()"
+                          style="margin-left: 5px; border-radius: 5px" value="Enviar Sefaz" />
+
+                        <input type="button" class="btn-shadow-primary btn btn-danger btn-lg" (click)="cancelarCte()"
+                          style="margin-left: 5px; border-radius: 5px" value="Cancelar CTe" />
+
+                        <input (click)="SaveEnd()" class="btn-shadow-primary btn btn-primary btn-lg"
+                          style="margin-left: 5px; width: 120px" value="Salvar" />
+
+                        <input type="button" class="btn-shadow-primary btn btn-primary btn-lg" (click)="Back()"
+                          style="margin-left: 5px; border-radius: 5px" value="Voltar à Lista" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </form>
+          </div>
+        </ngx-tab>
+      </ngx-tabset>
+    </div>
+  </div>
+</div>
+
+<ng-template #modalPosEnvioSefaz let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Retorno SEFAZ</h4>
+    <button type="button" class="btn-close" aria-label="Fechar" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body" *ngIf="sefazPosEnvioResumo as pos">
+    <h6 class="text-muted mb-2">Resumo (formulário / API)</h6>
+    <dl class="row mb-0 small">
+      <dt class="col-sm-4">Número CT-e</dt>
+      <dd class="col-sm-8">{{ pos.numeroCte ?? "—" }}</dd>
+      <dt class="col-sm-4">Data emissão</dt>
+      <dd class="col-sm-8">
+        <ng-container *ngIf="pos.dataEmissao; else semEmissao">
+          {{ pos.dataEmissao | date : "dd/MM/yyyy HH:mm" }}
+        </ng-container>
+        <ng-template #semEmissao>—</ng-template>
+      </dd>
+      <dt class="col-sm-4">Chave</dt>
+      <dd class="col-sm-8 text-break">{{ pos.chaveCte ?? "—" }}</dd>
+      <dt class="col-sm-4">cStat</dt>
+      <dd class="col-sm-8">{{ pos.cTeStatusSefazId ?? "—" }}</dd>
+      <dt class="col-sm-4">xMotivo</dt>
+      <dd class="col-sm-8 text-break">{{ pos.motivo ?? "—" }}</dd>
+      <dt class="col-sm-4">Protocolo</dt>
+      <dd class="col-sm-8 text-break">{{ pos.protocolo ?? "—" }}</dd>
+      <dt class="col-sm-4">CTeStatusId</dt>
+      <dd class="col-sm-8">{{ pos.cTeStatusId ?? "—" }}</dd>
+      <dt class="col-sm-4">Fila faturar</dt>
+      <dd class="col-sm-8">{{ pos.inseridoNaFilaFaturar ? "Sim" : "Não" }}</dd>
+    </dl>
+
+    <ng-container *ngIf="pos.documentoEletronicoEvento as ev">
+      <h6 class="text-muted mt-4 mb-2">Documento eletrônico (evento)</h6>
+      <dl class="row mb-0 small">
+        <dt class="col-sm-4">Id</dt>
+        <dd class="col-sm-8 text-break">{{ ev.id }}</dd>
+        <dt class="col-sm-4">DocumentoId</dt>
+        <dd class="col-sm-8 text-break">{{ ev.documentoId }}</dd>
+        <dt class="col-sm-4">CodigoSefaz</dt>
+        <dd class="col-sm-8">{{ ev.codigoSefaz ?? "—" }}</dd>
+        <dt class="col-sm-4">Descrição</dt>
+        <dd class="col-sm-8 text-break">{{ ev.descricao ?? "—" }}</dd>
+        <dt class="col-sm-4">Protocolo</dt>
+        <dd class="col-sm-8 text-break">{{ ev.protocolo ?? "—" }}</dd>
+        <dt class="col-sm-4">Data evento</dt>
+        <dd class="col-sm-8">{{ ev.dataEvento | date : "dd/MM/yyyy HH:mm:ss" }}</dd>
+        <dt class="col-sm-4">ArquivoId</dt>
+        <dd class="col-sm-8 text-break">{{ ev.arquivoId }}</dd>
+        <dt class="col-sm-4">Ano</dt>
+        <dd class="col-sm-8">{{ ev.ano }}</dd>
+      </dl>
+    </ng-container>
+    <p *ngIf="!pos.documentoEletronicoEvento" class="text-muted small mt-3 mb-0">
+      Nenhum registro de evento eletrônico veio neste retorno (pode ser indisponível ou leitura vazia).
+    </p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+  </div>
+</ng-template>
+
+<ng-template #modalRotas let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Rotas Encontradas</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th style="text-transform: capitalize">Rota</th>
+          <th style="text-transform: capitalize">Modal</th>
+          <th style="text-transform: capitalize">Filial Origem</th>
+          <th style="text-transform: capitalize">Filial Destino</th>
+          <th style="text-transform: capitalize">Região Origem</th>
+          <th style="text-transform: capitalize">Regiao Destino</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of itensGridRotas">
+          <td>{{ item.nomeRota }}</td>
+          <td>{{ item.nomeModal }}</td>
+          <td>{{ item.nomeFilialOrigem }}</td>
+          <td>{{ item.nomeFilialDestino }}</td>
+          <td>{{ item.nomeRegiaoOrigem }}</td>
+          <td>{{ item.nomeRegiaoDestino }}</td>
+          <td>
+            <button type="button" class="btn btn-primary" (click)="selectRoute(item); d('Cross click')">
+              Selecionar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">
+      Cancelar
+    </button>
+    <button type="button" class="btn btn-primary">Confirmar</button>
+  </div>
+</ng-template>
+
+<ng-template #modalPesquisaDocumentos let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Pesquisar Documentos</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body" style="overflow: scroll">
+    <table class="table table-striped" style="width: 100%;">
+
+      <thead style="font-size: 12px;">
+        <tr>
+          <th></th>
+          <th style="text-transform: capitalize;">Tipo</th>
+          <th style="text-transform: capitalize; text-align: right;">Número</th>
+          <th style="text-transform: capitalize">Cliente</th>
+          <th style="text-transform: capitalize">Remetente</th>
+          <th style="text-transform: capitalize">Destinatário</th>
+        </tr>
+      </thead>
+      <tbody style="font-size: 12px">
+        <tr *ngFor="let item of itensGridDocumentos" style="line-height: 15px; vertical-align: middle">
+          <td>
+            <button type="button" class="btn btn-primary" (click)="selectDocumento(item); d('Cross click')"
+              style="font-size: 10px; padding: 5px">
+              Selecionar
+            </button>
+          </td>
+          <td>{{ "NF-e" }}</td>
+          <td style="text-transform: capitalize; text-align: right">
+            {{ item.numero }} - {{ item.serie }}
+          </td>
+          <td>{{ item.remetente.nome }}</td>
+          <td>{{ item.remetente.nome }}</td>
+          <td>{{ item.destinatario.nome }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger" (click)="c('Close click')">
+      Fechar
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #modalUploadDocumentos let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Selecione um XML de NF-e</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <div class="position-relative mb-3">
+      <label for="uploadXMLFile" class="form-label">Arquivo</label>
+      <input name="file" id="uploadXMLFile" type="file" class="form-control" accept=".xml" multiple
+        (change)="addFiles($event)" />
+    </div>
+    <button class="mt-1 btn btn-primary" (click)="importarArquivos(); d('Cross click')">
+      Importar XML´s
+    </button>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger" (click)="c('Close click')">
+      Fechar
+    </button>
+  </div>
+</ng-template>
+<app-pessoa-search-modal-plus [Title]="'Pesquisar proprietário'" (OnNewRecord)="NewRecord('proprietario')"
+  (OnSelecionChange)="ModalSelected($event,'proprietario')" [modoPessoaOpen]="modoPessoaOpen"
+  #pessoaSearch></app-pessoa-search-modal-plus>
+
+<app-motorista-search-modal (OnSelecionChange)="ModalSelected($event,'motorista')"
+  (OnNewRecord)="NewRecord('motorista')" #motoristaSearch></app-motorista-search-modal>
+
+<app-transportador-tnt-search-modal-plus (OnSelecionChange)="ModalSelected($event,'transportador')"
+  [modoPessoaOpen]="modoPessoaOpen" (OnNewRecord)="NewRecord('transportador')"
+  #transportadorSearch></app-transportador-tnt-search-modal-plus>

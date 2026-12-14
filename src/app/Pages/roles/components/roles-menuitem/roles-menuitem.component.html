@@ -1,0 +1,33 @@
+<h6 class="subheading">ACESSO AOS ÍTENS DE MENU</h6>
+<small>Clique sobre o item de menu para marcar ou desmarcar o acesso</small>
+<br><br>
+<div class="row" style="margin-bottom: 10px;" *ngIf="menuItems && menuItems.length>0">
+    <button type="button" style="margin-right: 4px; width: 120px;" class="btn btn-primary" (click)="SetAll()">Marcar
+        todos</button>
+    <button type="button" style="width: 120px;" class="btn btn-primary" (click)="UnsetAll()">Desmarcar todos</button>
+</div>
+
+<div class="row">
+    <ul >
+        <li *ngFor="let l0 of menuItems">
+            <span style="position: absolute;" class="level0"></span>
+            <span  style="margin-left: 35px;" [class.active0]="l0.selected==true" (click)="setSelected(l0,0,null,null)"> {{l0.title}}</span>
+            <ul >
+                <li *ngFor="let l1 of l0.childs">
+                    <span style="position: absolute;" class="level1"></span>
+                    <span style="margin-left: 35px;"
+                        [ngClass]="{'active0': l1.selected==true, 'parentDisabled': l0.selected==false && l1.selected==true}"
+                        (click)="setSelected(l1,1,null,l0)"> {{l1.title}}</span>
+                    <ul>
+                        <li *ngFor="let l2 of l1.childs">
+                            <span style="position: absolute;" class="level2"></span>
+                            <span style="margin-left: 35px;"
+                                [ngClass]="{'active0': l2.selected==true, 'parentDisabled': (l0.selected==false || l1.selected==false) && l2.selected==true }"
+                                (click)="setSelected(l2,2,l1,l0)"> {{l2.title}}</span>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>

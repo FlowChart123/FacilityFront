@@ -1,0 +1,69 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Pesquisar localidade</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <!-- --- -->
+    <div class="pac-card" id="pac-card">
+      <div>
+        <div id="title">Selecione os filtros neste quadro</div>
+        <div id="type-selector" class="pac-controls">
+          <input type="radio" name="type" id="changetype-all" checked="checked" style="margin-right: 4px;" />
+          <label for="changetype-all" style="margin-right: 6px;">Tudo</label>
+
+          <input type="radio" name="type" id="changetype-establishment" style="margin-right: 4px;" />
+          <label for="changetype-establishment" style="margin-right: 6px;">Estabelecimntos</label>
+
+          <input type="radio" name="type" id="changetype-address" style="margin-right: 4px;" />
+          <label for="changetype-address" style="margin-right: 6px;">Endereços</label>
+
+          <input type="radio" name="type" id="changetype-geocode" style="margin-right: 4px;" />
+          <label for="changetype-geocode" style="margin-right: 6px;">Geocode</label>
+
+          <input type="radio" name="type" id="changetype-cities" style="margin-right: 4px;" />
+          <label for="changetype-cities" style="margin-right: 6px;">Cidades</label>
+
+          <input type="radio" name="type" id="changetype-regions" style="margin-right: 4px;" />
+          <label for="changetype-regions" style="margin-right: 6px;">Regiões</label>
+        </div>
+        <br />
+        <!-- <div id="strict-bounds-selector" class="pac-controls">
+                <input type="checkbox" id="use-location-bias" value="" checked  style="margin-right: 4px;"/>
+                <label for="use-location-bias" style="margin-right: 6px;">Viés para visualizar o mapa</label>
+      
+                <input type="checkbox" id="use-strict-bounds" value="" style="margin-right: 4px;" />
+                <label for="use-strict-bounds">Limites estritos</label>
+              </div> -->
+      </div>
+      <div id="pac-container">
+        <input id="pac-input" type="text" placeholder="Informe uma sugestão de localidade" />
+      </div>
+    </div>
+    <div id="map" style="margin-top: 20px;"></div>
+    <div id="infowindow-content">
+      <span id="place-name" class="title"></span><br />
+      <span id="place-address"></span> <br>
+      <span> --------------------------------------------------- </span> <br>
+      
+        <span style="font-weight: bold;" id="pais"></span> <br>
+        <span  style="font-weight: bold;" id="uf"></span><br>
+        <span style="font-weight: bold;" id="municipio"></span><br>
+        <span style="font-weight: bold;" id="bairro"></span><br>
+        <span style="font-weight: bold;" id="logradouro"></span><br>
+        <span  style="font-weight: bold;" id="numero"></span> <br>
+        <span  style="font-weight: bold;" id="cep"></span> <br>
+        <span  style="font-weight: bold;" id="latitude"></span> <br>
+        <span  style="font-weight: bold;" id="longitude"></span> 
+      
+    </div>
+    <!-- --- -->
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+    <button type="button" class="btn btn-primary" (click)="Confirm()" role="submitter">Confirmar</button>
+  </div>
+</ng-template>

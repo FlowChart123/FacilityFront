@@ -1,0 +1,65 @@
+<!-- <div *ngIf="isEmpty==true && InsertMode==false">
+    <button class="btn btn-primary col-sm-2" (click)="AddConta()">INSERIR CONTA CORRENTE</button>
+</div> -->
+
+<div *ngIf="model!=null">
+    <div class="card">
+        <div class="card-header">
+            <span>CONTA CORRENTE</span>
+        </div>
+        <div class="card-body">
+            <form [formGroup]="form" *ngIf="model!=null" (Submit)="OnSubmit($event)">
+                <div class="row">
+
+                    <div class="col-md-3" style="float: left;">
+                        <mat-form-field class="col-md-11">
+                            <input type="date" matInput placeholder="último Lançamento"
+                                formControlName="ultimoLancamento" readonly>
+                        </mat-form-field>
+                        <mat-hint
+                            *ngIf="form.get('ultimoLancamento')?.errors?.['ultimoLancamento'] &&  submitted==true">
+                            Este campo é obrigatório
+                        </mat-hint>
+                    </div>
+
+                    <div class="col-md-3" style="float: left;">
+                        <table>
+                            <body>
+                            <tr>
+                                <td>Saldo</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: bold;">
+                                    {{GetSaldo() | currency: 'R$ '}}
+                                </td>
+                            </tr>
+                        </body>
+                        </table>
+
+                        <!-- <mat-form-field class="col-md-11">
+                            <input matInput placeholder="Saldo" formControlName="saldo" readonly
+                                style="text-align: right;">
+                            <mat-hint *ngIf="form.get('saldo')?.errors?.['saldo'] &&  submitted==true">
+                                Este campo é obrigatório
+                            </mat-hint>
+                        </mat-form-field> -->
+                    </div>
+
+                </div>
+            </form>
+            <div class="row">
+                <span style="font-weight: bold;">LANÇAMENTOS</span>
+                <button (click)="NewItem()" class="btn btn-primary" style="margin-top: 10px; width: 150px;">Inserir
+                    Registro</button>
+
+                <div>
+                    <app-transportador-cc-items (OnSaldo)="SetSaldo($event)" #itemslancamentos
+                    [transportadorId]="parentModel.id"    [parentId]="model.id"></app-transportador-cc-items>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+</div>

@@ -1,0 +1,319 @@
+<div class="card mb-3">
+  <div class="card-header-tab card-header">
+    <div class="card-header-title font-size-lg  fw-normal">
+      <i class="header-icon lnr-laptop-phone me-3 text-muted opacity-6"> </i>
+      Documentos disponíveis para emissão CTe
+    </div>
+  </div>
+  <div style="width: 95%; margin: 0 auto">
+    <div class="row">
+      <div
+        class="col-md-6"
+        style="float: left; margin-top: 20px; text-align: left"
+      >
+        <div style="width: 100%; text-align: center; margin-bottom: 10px"></div>
+
+        <div class="flex-container">
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="cnkCliente"
+              (click)="selecionaCliente()"
+              [checked]="chkClienteSel"
+              style="cursor: pointer"
+            />
+            <label
+              class="form-check-label"
+              for="progressBarDecreasing"
+              >Cliente</label
+            >
+          </div>
+
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="chkRemetente"
+              (click)="selecionaRemetente()"
+              [checked]="chkRemetenteSel"
+              style="cursor: pointer"
+            />
+            <label
+              class="form-check-label"
+              for="progressBarDecreasing"
+              >Remetente</label
+            >
+          </div>
+
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="chkDestinatario"
+              (click)="selecionaDestinatario()"
+              [checked]="chkDestinatarioSel"
+              style="cursor: pointer"
+            />
+            <label
+              class="form-check-label"
+              for="progressBarDecreasing"
+              >Destinatário</label
+            >
+          </div>
+        </div>
+
+        <hr />
+        <div style="height: 600px; overflow: auto; padding: 5px">
+          <table class="table table-striped">
+            <thead>
+              <tr style="text-transform: capitalize">
+                <th>
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    style="cursor: pointer"
+                    (click)="selecionarAllNfes()"
+                    [checked]="selectAll"
+                  />
+                </th>
+                <th style="text-transform: capitalize">Empresa</th>
+                <th style="text-transform: capitalize">Filial</th>
+                <th style="text-transform: capitalize">Cliente</th>
+                <th style="text-transform: capitalize">Tipo Serviço</th>
+                <th style="text-transform: capitalize; text-align: right">
+                  Notas
+                </th>
+                <th style="text-transform: capitalize; text-align: right">
+                  Frete
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let nf of itensGrid">
+                <td>
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    style="cursor: pointer"
+                    [checked]="nf.sel"
+                    (change)="adicionarSelecionados(nf.IDLinha, $event)"
+                  />
+                </td>
+                <td>{{ nf.EmpresaNome }}</td>
+                <td>{{ nf.FilialNome }}</td>
+                <td>{{ nf.Nome }}</td>
+                <td>{{ nf.TipoServicoPrestado }}</td>
+                <td style="text-align: right">{{ nf.Notas }}</td>
+                <td style="text-align: right">{{ nf.Frete }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div
+        class="col-md-6"
+        style="float: left; margin-top: 28px; text-align: left"
+      >
+        <h6 class="subheading-no-line">Parâmetros de emissão</h6>
+        <div class="row">
+          <div class="col-md-6">
+            <label class="form-field-label">Modal</label>
+            <select
+              id="custom-inp-top"
+              type="select"
+              class="form-select"
+              [(ngModel)]="idModal"
+            >
+              <option *ngFor="let i of _modalCte" value="{{ i.id }}">
+                {{ i.descricao }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-field-label">Tipo de CTe</label>
+            <select
+              id="custom-inp-top"
+              type="select"
+              class="form-select"
+              [(ngModel)]="idTipoCte"
+            >
+              <option *ngFor="let i of _tipoCte ?? []" value="{{ i.id }}">
+                {{ i.descricao }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-field-label">Tipo de Serviço</label>
+            <select
+              class="form-control"
+              id="cbotipoServico"
+              [(ngModel)]="idTipoServico"
+            >
+              <option *ngFor="let i of _tipoDeSevicos ?? []" value="{{ i.id }}">
+                {{ i.descricao }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-6" style="float: left">
+            <label class="form-field-label">Classificação do Serviço</label>
+            <select
+              id="custom-inp-top"
+              type="select"
+              class="form-select"
+              [(ngModel)]="idClassificacaoServico"
+            >
+              <option *ngFor="let i of _servicoPrestado" value="{{ i.id }}">
+                {{ i.descricao }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-6" style="float: left">
+            <label class="form-field-label">CFOP</label>
+            <select
+              id="custom-inp-top"
+              type="select"
+              class="form-select"
+              [(ngModel)]="idCfop"
+            >
+              <option *ngFor="let i of _cfopCte" value="{{ i.id }}">
+                {{ i.id }}- {{ i.descricao }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-6" style="float: left">
+            <label class="form-field-label">Modo de emissão</label>
+
+            <select
+              id="custom-inp-top"
+              type="select"
+              class="form-select"
+              [(ngModel)]="tipoCte"
+            >
+              <option value="1 CTe por NFe">1 CTe por NFe</option>
+
+              <option value="Agrupar (Remetentes/Destinatários)">
+                Agrupar (Remetentes/Destinatários)
+              </option>
+
+              <option value="CTe Globalizado (Mín 5)">
+                CTe Globalizado (Mín 5)
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-12" style="float: left; margin-top: 8px">
+            <label class="form-field-label">Tomador do serviço</label>
+            <div class="input-group">
+              <input
+                type="text"
+                class="form-control"
+                [value]="tomadorDisplay"
+                readonly
+                placeholder="Por padrão = remetente do 1º documento"
+              />
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                (click)="abrirSelecaoTomador()"
+                title="Selecionar tomador do serviço"
+              >
+                Selecionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+        <div
+          style="height: 465px; overflow: auto; padding: 5px"
+          *ngIf="itensGridDetalhe.length > 0"
+        >
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    style="cursor: pointer"
+                    (click)="selecionarAllNfesDetalhe()"
+                    [checked]="selectAllDetalhe"
+                  />
+                </th>
+                <th
+                  style="
+                    text-align: right;
+                    cursor: pointer;
+                    text-transform: capitalize;
+                    margin-right: 50px;
+                  "
+                >
+                  Número
+                </th>
+
+                <th
+                  style="
+                    cursor: pointer;
+                    text-align: center;
+                    text-transform: capitalize;
+                  "
+                >
+                  Emissão
+                </th>
+                <th style="cursor: pointer; text-transform: capitalize">
+                  Remetente
+                </th>
+                <th style="cursor: pointer; text-transform: capitalize">
+                  Destintário
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let nf of itensGridDetalhe">
+                <td>
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    style="cursor: pointer"
+                    [checked]="nf.sel"
+                    (change)="adicionarSelecionadosDetalhe(nf.id, $event)"
+                  />
+                </td>
+                <td style="text-align: right">{{ nf.Numero }}</td>
+                <td style="text-align: center">{{ nf.DataEmissao }}</td>
+                <td>{{ nf.Remetente }}</td>
+                <td>{{ nf.Destinatario }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <br />
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 20px; margin-bottom: 15px">
+      <div class="col-md-10" style="float: left"></div>
+      <div class="col-md-2">
+        <button
+          *ngIf="showButton"
+          class="btn-shadow-primary btn btn-primary btn-lg"
+          (click)="gerarCte()"
+          style="width: 100%; font-size: 1rem"
+        >
+          Gerar CT-e
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-pessoa-search-modal-plus
+  #tomadorSearch
+  [Title]="'Selecionar tomador do serviço'"
+  (OnSelecionChange)="onTomadorSelecionado($event)"
+></app-pessoa-search-modal-plus>

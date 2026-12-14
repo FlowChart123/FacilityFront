@@ -1,0 +1,219 @@
+<ngx-tabset customNavClass="nav-test-class" (onSelect)="onTabSelected($event)">
+    <ngx-tab tabTitle="SELEÇÃO DE CLIENTES" tabSubTitle="Selecione os ítens para o faturamento" [active]="tabindex==0">
+        <table class="table table-striped">
+            <colgroup>
+                <col style="width:75px; text-align: center;" />
+            </colgroup>
+            <thead>
+                <tr>
+                    <th style="width:75px !important; text-align: center;">sel.</th>
+                    <th>Modal</th>
+                    <th>Serviço</th>
+                    <th>Cnpj</th>
+                    <th>Cpf</th>
+                    <th>Cliente</th>
+                    <th style="text-align: right; padding-right: 4px;">Docs</th>
+                    <th style="text-align: right; padding-right: 4px;">Vr. Serviço</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- records$ | async -->
+                <tr *ngFor="let item of data1   " class="hoverlist">
+
+                    <th style="width:75px !important; text-align: center;">
+                        <input type="checkbox" [(ngModel)]="item._selected" [ngModelOptions]="{standalone:true}"
+                            (change)="listData2(item)">
+                    </th>
+
+                    <td>
+                        {{item.modal}}
+                    </td>
+                    <td>
+                        {{item.servico}}
+                    </td>
+                    <td>
+                        {{item.cnpj}}
+                    </td>
+                    <td>
+                        {{item.cpf}}
+                    </td>
+                    <td>
+                        {{item.cliente}}
+                    </td>
+                    <td style="text-align: right; padding-right: 4px;">
+                        {{item.docs}}
+                    </td>
+                    <td style="text-align: right; padding-right: 4px;">
+                        {{item.valorServico | currency:'R$ '}}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </ngx-tab>
+    <ngx-tab tabTitle="MANUTENÇÃO DE FATURA" tabSubTitle="Seleção de faturas" [active]="tabindex==1">
+        <div style="padding-left: 0px;" class="row" [hidden]="data2.length==0">
+            <app-faturamento-parcelaas #parcelas></app-faturamento-parcelaas>
+        </div>
+        <div>
+            <table style="font-size: medium;">
+                <tfoot>
+                    <tr>
+                        <td colspan="7" style="text-align: right;">
+                            Total geral:
+                        </td>
+                        <td style="text-align: right; padding-right: 4px; text-align: right;">
+                            <b> {{getTotalListagem() | currency:'R$ '}}</b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="7" style="text-align: right;">
+                            Total da seleção:
+                        </td>
+                        <td style="text-align: right; padding-right: 4px; text-align: right;">
+                            <b> {{getTotalSelecao() | currency:'R$ '}}</b>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="row" *ngIf="getSels() && getSels().length>0 && modoResumo==0">
+                <div class="col-md-12" style="margin-bottom: 24px;">
+                    <button class="btn btn-primary" style="width: 206px; float: right;"
+                        (click)="ConfirmarFaturamento()">CONFIRMAR FATURAMENTO</button>
+                </div>
+            </div>
+
+            <div class="row" *ngIf="modoResumo==1 && data2.length>0">
+                <div class="col-md-12" style="margin-bottom: 24px;">
+                    <button class="btn btn-primary" style="width: 206px; float: right;"
+                        (click)="SalvarParcelamento()">SALVAR PARCELAMENTO</button>
+
+                    <button *ngIf="getSels() && getSels().length>0 && modoResumo==1" class="btn btn-primary"
+                        style="width: 206px; float: right; margin-right: 4px;" (click)="ExcluirDoHistorico()">RESTAURAR
+                        DOCUMENTOS</button>
+                </div>
+
+
+            </div>
+
+
+            <hr>
+
+        </div>
+        <table class="table table-striped">
+            <colgroup>
+                <col style="width:75px; text-align: center;" />
+            </colgroup>
+            <thead>
+                <tr>
+                    <th style="width:75px !important; text-align: center;">Sel.</th>
+                    <th>Documento</th>
+                    <th>Data Emissão</th>
+                    <th>Chave</th>
+                    <th>Cnpj/Cpf</th>
+                    <th>Destinatário</th>
+                    <th>Data Entrega</th>
+                    <th style="text-align: right; padding-right: 4px;">Vr. Serviço</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- records$ | async -->
+                <tr *ngFor="let item of data2   " class="hoverlist">
+
+                    <th style="width:75px !important; text-align: center;">
+                        <input type="checkbox" [(ngModel)]="item._selected" [ngModelOptions]="{standalone:true}"
+                            (change)="Recalc()">
+                    </th>
+
+                    <td>
+                        {{item.numero}}
+                    </td>
+                    <td>
+                        {{item.dataEmissao | date:'dd/MM/yyyy'}}
+                    </td>
+                    <td>
+                        {{item.chave}}
+                    </td>
+
+                    <td>
+                        {{item.cnpjCpf}}
+                    </td>
+                    <td>
+                        {{item.destinatario}}
+                    </td>
+                    <td>
+                        {{item.dataEntrega | date:'dd/MM/yyyy'}}
+                    </td>
+                    <td style="text-align: right; padding-right: 4px;">
+                        {{item.valorServico | currency:'R$ '}}
+                    </td>
+                </tr>
+            </tbody>
+
+
+        </table>
+
+
+
+        <br>
+        <br>
+    </ngx-tab>
+    <ngx-tab tabTitle="LISTA DE FATURAS" tabSubTitle="Registros de faturamento já lançados" [active]="tabindex==2">
+        <table class="table table-striped">
+            <colgroup>
+
+            </colgroup>
+            <thead>
+                <tr>
+
+                    <th>Modal</th>
+                    <th>Serviço</th>
+                    <th>Cnpj</th>
+                    <th>Cpf</th>
+                    <th>Cliente</th>
+                    <th style="text-align: right; padding-right: 4px;">Docs</th>
+                    <th style="text-align: right; padding-right: 4px;">Vr. Serviço</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- records$ | async -->
+                <tr *ngFor="let item of historico   " class="hoverlist">
+
+                    <td>
+                        {{item.modal}}
+                    </td>
+                    <td>
+                        {{item.servico}}
+                    </td>
+                    <td>
+                        {{item.cnpj}}
+                    </td>
+                    <td>
+                        {{item.cpf}}
+                    </td>
+                    <td>
+                        {{item.cliente}}
+                    </td>
+                    <td style="text-align: right; padding-right: 4px;">
+                        {{item.docs}}
+                    </td>
+                    <td style="text-align: right; padding-right: 4px;">
+                        {{item.valorServico | currency:'R$ '}}
+                    </td>
+                    <td style="padding-left: 10px;">
+                        <button class="btn btn-primary" (click)="VerDocumentos(item)">SELECIONAR</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+        <br>
+    </ngx-tab>
+    <ngx-tab tabTitle="VISUALIZAÇÃO PDF" tabSubTitle="Aqui o relatório ou impresso" [active]="tabindex==3">
+        <div *ngIf="pdfUrl" class="pdf-container">            
+            <embed [src]="pdfUrl" type="application/pdf" width="100%" height="600px" />
+        </div>
+    </ngx-tab>
+</ngx-tabset>

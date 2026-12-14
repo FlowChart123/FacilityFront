@@ -1,0 +1,323 @@
+<div class="row">
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">
+      {{title}}
+    </div>
+    <div class="card-body">
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados básicos de cadastro">
+          <div class="row">
+            <form [formGroup]="form" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm">
+              <h6 class="subheading">INFORMAÇÕES PRINCIPAIS</h6>
+
+              <div class="row">
+                <div class="col-md-4" style="float: left;">
+                  <label>Status</label>
+                  <select id="custom-inp-top" type="select" class="form-select" formControlName="dtStatusId">
+                    <option *ngFor="let i of _dtStatus" value="{{ i.id }}">
+                      {{ i.descricao }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-4" style="float: left;">
+                  <label>Tipo de Contrato</label>
+                  <select id="custom-inp-top" type="select" class="form-select" formControlName="dtTipoContratoId">
+                    <option *ngFor="let i of _dtTipoContrato" value="{{ i.id }}">
+                      {{ i.descricao }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-2" style="float: left;">
+                  <label>Tipo de DT</label>
+                  <select id="custom-inp-top" type="select" class="form-select" formControlName="dtTipoId">
+                    <option *ngFor="let i of _dtTipo" value="{{ i.id }}">
+                      {{ i.descricao }}
+                    </option>
+                  </select>
+                </div>
+
+
+
+                <div class="col-md-1" style="float: left">
+                  <mat-form-field>
+                    <input matInput formControlName="numero" placeholder="Número" disabled="true" readonly
+                      style="background-color: whitesmoke;" />
+                  </mat-form-field>
+
+                </div>
+                <div class="col-md-1" style="float: left">
+                  <mat-form-field>
+                    <input matInput formControlName="dataEmissao" placeholder="Emissão" type="date" disabled="true" />
+                  </mat-form-field>
+                </div>
+
+
+
+
+
+                <div class="col-md-2" style="float: left">
+                  <mat-form-field>
+                    <input matInput formControlName="placaTracao" placeholder="Placa Tração"
+                      (change)="SearchPlacaTracao()" />
+
+                    <mat-icon (click)="OpenVeiculoModal('tracao')"
+                      style="position: absolute; margin-left: -10px; margin-top:4px; cursor: pointer; " role="img"
+                      matsuffix="" class="mat-icon notranslate material-icons mat-icon-no-color ng-tns-c242-13"
+                      aria-hidden="true" data-mat-icon-type="font">zoom_in</mat-icon>
+                  </mat-form-field>
+                </div>
+
+                 <div class="col-md-2" style="float: left">
+                  <mat-form-field>
+                    <input matInput formControlName="placaReboqueSemi" placeholder="Placa Semi-Reboque"
+                      (change)="SearchPlacaReboqueSemi()" />
+                    <mat-icon (click)="OpenVeiculoModal('reboquesemi')"
+                      style="position: absolute; margin-left: -10px; margin-top:4px; cursor: pointer; " role="img"
+                      matsuffix="" class="mat-icon notranslate material-icons mat-icon-no-color ng-tns-c242-13"
+                      aria-hidden="true" data-mat-icon-type="font">zoom_in</mat-icon>
+                  </mat-form-field>
+                </div>
+                
+                <div class="col-md-2 " style="float: left">
+                  <mat-form-field>
+                    <input matInput formControlName="placaReboque" placeholder="Placa Reboque"
+                      (change)="SearchPlacaReboque()" />
+                    <mat-icon (click)="OpenVeiculoModal('reboque')"
+                      style="position: absolute; margin-left: -10px; margin-top:4px; cursor: pointer; " role="img"
+                      matsuffix="" class="mat-icon notranslate material-icons mat-icon-no-color ng-tns-c242-13"
+                      aria-hidden="true" data-mat-icon-type="font">zoom_in</mat-icon>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-2 " style="float: left">
+                  <mat-form-field>
+                    <input matInput formControlName="placaDolly" placeholder="Placa Dolly"
+                      (change)="SearchPlacaDolly()" />
+                    <mat-icon (click)="OpenVeiculoModal('dolly')"
+                      style="position: absolute; margin-left: -10px; margin-top:4px; cursor: pointer; " role="img"
+                      matsuffix="" class="mat-icon notranslate material-icons mat-icon-no-color ng-tns-c242-13"
+                      aria-hidden="true" data-mat-icon-type="font">zoom_in</mat-icon>
+                  </mat-form-field>
+                </div>
+
+               
+
+
+                <div class="col-md-2" style="float: left">
+                  <mat-form-field>
+                    <input matInput formControlName="dataInicioViagem" placeholder="Início Viagem" type="date" />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-2" style="float: left">
+                  <mat-form-field>
+                    <input matInput formControlName="dataFinalViagem" placeholder="Final Viagem" type="date" />
+                  </mat-form-field>
+                </div>
+
+
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Motorista" style="cursor: pointer;" readonly [value]="_motoristaNome"
+                      (click)="OpenSearchMotorista()">
+
+
+                  </mat-form-field>
+                  <mat-hint *ngIf="form.get('motoristaId')?.errors?.['required'] &&  submitted==true">Campo
+                    obrigatório
+                  </mat-hint>
+                </div>
+
+
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Transportador" style="cursor: pointer;" readonly
+                      [value]="_transportadorNome" (click)="OpenSearchTransportador()">
+
+
+                  </mat-form-field>
+                  <mat-hint *ngIf="form.get('transportadorId')?.errors?.['required'] &&  submitted==true">Campo
+                    obrigatório
+                  </mat-hint>
+                </div>
+
+
+
+
+
+
+
+
+                <div class="col-md-3" style="float: left">
+                  <mat-form-field>
+                    <input matInput formControlName="averbacao" placeholder="Averbação" />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-1" style="float: left">
+                  <mat-form-field>
+                    <input matInput formControlName="averbacaoData" placeholder="Dt. Averbação" type="date" />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-4" style="float: left;">
+                  <label>Seguradora</label>
+                  <select id="custom-inp-top" type="select" class="form-select" formControlName="seguradoraId">
+                    <option *ngFor="let i of _seguradoras" value="{{ i.id }}">
+                      {{ i.pessoa.nome }}
+                    </option>
+                  </select>
+                </div>
+
+                <!-- <div class="col-md-4" style="float: left;">
+                  <label>Tipo de Romaneio</label>
+                  <select id="custom-inp-top" type="select" class="form-select" formControlName="romaneioTipoId">
+                    <option *ngFor="let i of _romaneioTipos" value="{{ i.id }}">
+                      {{ i.descricao }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-4" style="float: left">
+                  <mat-form-field>
+                    <input matInput formControlName="observacao" placeholder="Observação" />
+                  </mat-form-field>
+                </div> -->
+
+
+              </div>
+
+              <div class="row" style="margin-top: 10px;">
+
+
+                <button style="width: 150px; margin-left: auto;" class="btn btn-primary" (click)="Back()">
+                  Voltar à Lista
+                </button>
+
+                <input type="submit" style="width: 150px; margin-left: 4px;" class="btn btn-primary" value="Salvar">
+
+
+              </div>
+            </form>
+          </div>
+        </ngx-tab>
+        <ngx-tab tabTitle="ROMANEIOS" tabSubTitle="Dadosde romaneios e documentos" [hidden]="model.id=='00000000-0000-0000-0000-000000000000'">
+          <div class="row" style="padding: 10px;">
+            <button style="width: 150px; margin-bottom:10px" class="btn btn-primary" (click)="AddRomaneio()">
+              Inserir Romaneio
+            </button>
+
+
+            <table class="table table-striped">
+              <colgroup>
+                <col style="width:100px; text-align: right; padding-right: 10px;" />
+                <col style="width:175px; text-align: left;" />
+                <col style="width:600px; text-align: left;" />
+                <col />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col" style="text-align: right; padding-right: 10px;">Número</th>
+                  <th scope="col">Tipo de Romaneio</th>
+                  <th scope="col">Observação
+                  </th>
+                  <th scope="col">Filial Destino
+                  </th>
+                  <th scope="col">Lacres
+                  </th>
+                  <th scope="col ">Opções</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- records$ | async -->
+                <tr *ngFor="let romaneio of model.buckets " class="hoverlist">
+                  <td style="text-align: right; padding-right: 10px;">
+                    {{romaneio.numero}}
+                  </td>
+
+                  <td>
+                    <select id="custom-inp-top" type="select" class="form-select"
+                      (change)="OnChangeTipo(romaneio,$event)">
+                      <option *ngFor="let i of _romaneioTipos" value="{{ i.id }}" [selected]="getSel(romaneio,i.id)">
+                        {{ i.descricao }}
+                      </option>
+                    </select>
+
+                  </td>
+
+                  <td>
+                    <input type="text" class="form-control" [(ngModel)]="romaneio.observacao"
+                      (change)="OnChangeRomaneio()">
+                  </td>
+                  <td>
+                    <select id="custom-inp-top" type="select" class="form-select"
+                      (change)="OnChangeFilialDestino(romaneio,$event)">
+                      <option *ngFor="let i of _filiaisDestino" value="{{ i.id }}" [selected]="getSelFD(romaneio,i.id)">
+                        {{ i.nomeFilial }}
+                      </option>
+                    </select>
+                  </td>
+
+                  <td>
+                    <input type="text" class="form-control" [(ngModel)]="romaneio.lacres"
+                      (change)="OnChangeRomaneio()">
+                  </td>
+
+                  <td>
+                    <a class="btn" (click)="_delete(romaneio)"> <i class="fa fa-fw fa-trash" aria-hidden="true"
+                        style="float: left; cursor: pointer;"></i></a>
+                    <button style="width: 150px; margin-left: auto;" class="btn btn-primary"
+                      (click)="OpenModalDocumentos(romaneio)">
+                      Documentos
+                    </button>
+                    <span style="padding-left: 10px; padding-right: 8px;">
+                      Qtd: {{romaneio.qtdDocumentos}}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <app-dt-documentos-list (OnUpdateList)="UpdateList()" #ListDocumentos></app-dt-documentos-list>
+
+        </ngx-tab>
+
+        <ngx-tab tabTitle="MDfe" tabSubTitle="Documentos MDfe" [hidden]="model.id=='00000000-0000-0000-0000-000000000000'">
+          <div class="row" style="padding: 10px;">
+            <app-mdfe-list #ListMDfe></app-mdfe-list>
+          </div>
+        </ngx-tab>
+        <ngx-tab tabTitle="Conta Corrente" tabSubTitle="Conta corrente associada ao DT" [hidden]="model.id=='00000000-0000-0000-0000-000000000000'">
+          <div class="row" style="padding: 10px;">
+              <app-dt-conta-list #ListContas></app-dt-conta-list>
+          </div>
+        </ngx-tab>
+      </ngx-tabset>
+
+      
+      
+    </div>
+  </div>
+</div>
+
+
+
+<app-motorista-search-modal-plus (OnSelecionChange)="ModalSelected($event,'motorista')" [modoPessoaOpen]="'motorista'"
+  #motoristaSearch></app-motorista-search-modal-plus>
+
+
+<app-transportador-tnt-search-modal-plus (OnSelecionChange)="ModalSelected($event,'transportador')"
+  [modoPessoaOpen]="'transportador'" #transportadorSearch></app-transportador-tnt-search-modal-plus>
+
+
+<app-veiculo-tnt-search-modal-plus (OnSelecionChange)="ModalSelected($event,'veiculo-tnt')"
+  #veiculoTntSearch></app-veiculo-tnt-search-modal-plus>
+
+
+
+<!-- <app-dt-documentos-modal (OnUpdateList)="UpdateList()" #modalDocumentos></app-dt-documentos-modal> -->
+
+<app-confirm-delete-modal #deleteModal (OnConfirmDelete)="ConfirmDelete()"></app-confirm-delete-modal>

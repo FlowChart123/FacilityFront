@@ -1,0 +1,152 @@
+<div class="row ">
+
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">
+      {{title}}
+
+    </div>
+    <div class="card-body">
+      <p style="font-weight: bold; font-size: 26px;" *ngIf="form && model.tipoPessoa==1">
+         {{getField('nome')}}
+      </p>
+      <p style="font-weight: bold; font-size: 26px;" *ngIf="form && model.tipoPessoa==2">
+        {{getField('nome')}}
+      </p>
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2" (onSelect)="changeTab($event)">
+        <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados básicos de cadastro">
+          <div class="row">
+            <!-- mask="(999) 000-0000"  -->
+            <form [formGroup]="form" (ngSubmit)="OnSubmit()" *ngIf="form!=null" #primaryFormElement="ngForm">
+              <h6 class="subheading">INFORMAÇÕES PRINCIPAIS</h6>
+              <div class="row">
+                <!-- //*ngIf="editMode==false || ModoCadastro!='pessoa'" -->
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+
+                    <!-- <input matInput placeholder="Documento" formControlName="doc" required [readonly]="editMode==true"> -->
+
+                    <input matInput placeholder="Documento" formControlName="doc" (change)="SetDocMode()">
+
+                    <mat-hint *ngIf="form.get('doc')?.errors?.['required'] &&  submitted==true">Informe o documento -
+                      apenas
+                      números</mat-hint>
+                    <mat-hint *ngIf="form.get('doc')?.errors?.['cpf'] ">CPF inválido!</mat-hint>
+                    <mat-hint *ngIf="form.get('doc')?.errors?.['cnpj'] ">CNPJ inválido!</mat-hint>
+                  </mat-form-field>
+
+                </div>
+
+
+                <!-- *ngIf="modelFisica!=null" -->
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Nome" formControlName="nome">
+                    <mat-hint *ngIf="form.get('nome')?.errors?.['required'] &&  submitted==true">Informe o nome da
+                      pessoa</mat-hint>
+                  </mat-form-field>
+                </div>
+
+
+                <div class="col-md-4" style="float: left;">
+                  <app-seletor-dropdown [Title]="'Papel tomador prestação serviços'" #dropdownPapelTomadorServico
+                    (OnChange)="ChangeDropdown('TomadorServicoId',$event)"></app-seletor-dropdown>
+                </div>
+
+                <div class="col-md-3" style="float: left;" *ngIf="ModoCadastro!='pessoa'">
+                  <app-seletor-dropdown [Title]="'Filial'" #dropdownFiliais
+                    (OnChange)="ChangeDropdown('filiais',$event)"></app-seletor-dropdown>
+                </div>
+
+              </div>
+              <div class="row" *ngIf="model && model.tipoPessoa==2">
+                <app-pessoa-juridica-complementos [editMode]="editMode" [form]="form" [submitted]="submitted"
+                  [model]="model" #formJuridica></app-pessoa-juridica-complementos>
+              </div>
+
+
+              <div class="row" *ngIf="model && model.pessoaEnderecos!=null">
+                <div class="card-header">
+                  ENDEREÇO(S)
+                </div>
+
+                <div>
+                  <div>
+                    <app-pessoa-enderecos #listEnderecos [ListaEntrada]="model.pessoaEnderecos"></app-pessoa-enderecos>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row" *ngIf="model  && model.pessoaContatos!=null">
+                <div class="card-header">
+                  CONTATO(S)
+                </div>
+
+                <div>
+                  <div>
+                    <app-pessoa-contatos #pessoaContatos [Contatos]="model.pessoaContatos"
+                      [ParentId]="model.id"></app-pessoa-contatos>
+                  </div>
+                </div>
+
+              </div>
+              <br><br>
+
+
+              <!-- -----botoes -->
+            </form>
+          </div>
+        </ngx-tab>
+
+        <ngx-tab tabTitle="COMPLEMENTOS" tabSubTitle="Informações complementares" *ngIf="model && model.tipoPessoa==1">
+          <div>
+            <app-pessoa-fisica-complementos [form]="form" [submitted]="submitted" [model]="model"
+              #pessoaFisicaComplementosForm></app-pessoa-fisica-complementos>
+          </div>
+        </ngx-tab>
+
+        <ngx-tab *ngIf="ModoCadastro=='transportador' && modelTransportador!=null" tabTitle="TRANSPORTADOR"
+          tabSubTitle="Dados do transportador">
+
+          <app-transportador-form-dados #formTransportador
+            (OnSave)="TransportadorSaved($event)"></app-transportador-form-dados>
+        </ngx-tab>
+
+        <ngx-tab *ngIf="ModoCadastro=='transportador' && modelTransportador!=null" tabTitle="CONTA CORRENTE"
+          tabSubTitle="Conta Corrente">
+          <app-transportador-conta-corrente #transportadorContaCorrente ></app-transportador-conta-corrente>
+        </ngx-tab>
+
+
+        <ngx-tab *ngIf="ModoCadastro=='cliente'" tabTitle="CLIENTE" tabSubTitle="Dados do cliente">
+          <app-cliente-form-dados #formCliente (OnFormDataLoad)="OnFormDataLoad($event)"></app-cliente-form-dados>
+        </ngx-tab>
+
+        <ngx-tab *ngIf="ModoCadastro=='cliente' && clienteCodigoId!=null" tabTitle="OCORRÊNCIAS (DE-PARA)"
+          tabSubTitle="Planilha de ocorrências de-para">
+
+          <app-cliente-sheet-ocorrencias #ocorrencias></app-cliente-sheet-ocorrencias>
+
+        </ngx-tab>
+
+        <ngx-tab *ngIf="model && editMode==true" tabTitle="ARQUIVOS" tabSubTitle="Arquivos gerais">          
+          
+
+        </ngx-tab>
+
+      </ngx-tabset>
+    </div>
+  </div>
+</div>
+
+<div class="d-block text-end ">
+  <button *ngIf="ModoCadastro=='pessoa' || IsPopPup==false " class="btn-shadow-primary btn btn-primary btn-lg"
+    type="button" (click)="BackToList()">Voltar à
+    Lista</button>
+
+      <input *ngIf="IsPopPup==true && inserting==false" type="button" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;" value="Selecionar"
+    (click)="SelectRecord()">
+
+  <input type="submit" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;" value="Salvar"
+    (click)="Save()">
+</div>

@@ -1,0 +1,84 @@
+<!-- <mat-form-field class="col-md-11" (click)="open()" style=" cursor: pointer;">
+  <input matInput placeholder="Pessoa" [value]="Nome" readonly style=" cursor: pointer;">
+  <div class="mat-select-arrow ng-tns-c338-2" style="right: 0px;
+    position: absolute;
+    top: 12px;"></div>
+</mat-form-field> -->
+
+
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">{{Title}}</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+    </button>
+  </div>
+
+  <div class="modal-body">
+
+    <div class="card mb-3">
+      <form>        
+        <table class="table table-striped" *ngIf="data && data.length>0">
+          <colgroup>
+            <col style="width:auto" />
+            <col style="width:auto" />
+            <col style="width:120px" />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th [hidden]="!_stateEdit" style="width:75px !important"></th>
+              <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'cep'">CEP</th>
+              <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'logradouro'">Logradouro</th>
+              <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'bairro'">Bairro</th>
+              <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'nomeMunicipio'">Município</th>
+              <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'uf'">UF</th>
+              <th scope="col "></th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- records$ | async -->
+            <tr *ngFor="let item of data   " class="hoverlist">
+              <td style="text-align: left;">
+                {{item.cep}}
+              </td>
+              <td style="text-align: left;">
+                {{item.logradouro}}
+              </td>
+                <td style="text-align: left;">
+                {{item.nomeBairro}}
+              </td>
+
+                <td style="text-align: left;">
+                {{item.nomeMunicipio}}
+              </td>
+              <td style="text-align: center;">
+                {{item.uf}}
+              </td>
+              
+
+              <td>
+                <button class="btn btn-primary" type="button" (click)="Confirm(item)">Selecionar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="!data || data.length==0">
+          <br>
+          <span>Nenhum registro encontrado</span><br><br>            
+        </div>
+        
+      </form>
+    </div>
+
+
+
+
+
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+    <button type="button" class="btn btn-primary" (click)="confirm()" role="submitter">Salvar</button>
+  </div>
+</ng-template>

@@ -1,0 +1,220 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Detalhes da Parada</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+    </button>
+  </div>
+  <div class="modal-body">
+    <table>
+      <tbody>
+        <tr>
+          <td style="width: 160px;">Destinatario: {{data.documentos[0].documento.documento.destinatario.nome}} </td>
+        </tr>
+        <tr>
+          <td style="width: 160px;">
+            Romaneio: {{ data.romaneio.numero}} <br>
+            Tipo de Veículo: {{ data.romaneio.romaneioCarga.veiculoTipo.nome + ' - ' +
+            data.romaneio.romaneioCarga.veiculoTipo.capacidadeKg + ' Kg'}}
+          </td>
+          <td> </td>
+        </tr>
+        <tr>
+          <td *ngIf="GetDocumentoEtrega()">
+            Entregas: {{ GetDocumentoEtrega()}}
+          </td>
+          <td>
+
+          </td>
+          <td>
+
+          </td>
+        </tr>
+
+        <tr>
+          <td colspan="2">
+            <div style="height: 64px;
+            width: 180px;
+            float: left;
+            border: 1px solid gray;
+            border-radius: 4px;
+            padding-left: 8px;
+            margin-bottom: 8px;">
+              <span> Aproveitamento da carga:</span>
+
+              <div style="width: 150px;
+            border-radius: 4px;
+            height: 22px;
+            margin-left: 4px;
+            border:1px solid whitesmoke;            
+            position: absolute; margin-top: 10px; text-align: center;">
+
+                <div
+                  style="position: absolute; background-color: blue; opacity: 0.7; height: 20px;transition: width 1s ease-in-out;"
+                  [style.width]="GetVolatileWeight()">
+                </div>
+                <span style="filter: brightness(0.5);">{{GetVolatileWeight()}}</span>
+
+              </div>
+            </div>
+
+            <div style="height: 64px;
+            width: 180px; float: left;
+            border: 1px solid gray;
+            border-radius: 4px;
+            margin-left: 4px;
+            padding-left: 8px;
+            margin-bottom: 8px;">
+              <span> Aproveitamento do Veículo:</span>
+
+              <div style="width: 150px;
+            border-radius: 4px;
+            height: 22px;
+            border:1px solid whitesmoke;            
+            position: absolute; margin-top: 10px; text-align: center;">
+
+                <div
+                  style="position: absolute; background-color: blue; opacity: 0.7; height: 20px;transition: width 1s ease-in-out;"
+                  [style.width]="GetVolatileWeight()">
+                </div>
+                <span style="filter: brightness(0.5);">{{GetVolatileVehicle()}}</span>
+
+              </div>
+            </div>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+
+   
+
+ <!-- PESSOA COLETA ENTREGA -->
+    <div style="width: 49%; height: 140px; margin-right: 10px;
+    border: 1px solid gray;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 18px; padding-top:0px; float: left;"
+      *ngIf="data.documentos[0].documento.documento.destinatario.pessoaColetaEntregas && data.documentos[0].documento.documento.destinatario.pessoaColetaEntregas.length>0">
+      <caption style="width: 180px;;">Detalhes do Recebimento:</caption>
+      <table class="table-striped" style="width: 100%; ">
+        <thead>
+          <tr>
+            <th style="text-align: left;">Tempo Receb. Médio</th>
+            <th style="text-align: left;">Tempo Receb. Horário</th>
+            <th style="text-align: left;">Janela Receb. Semana</th>
+            <th style="text-align: left;">Nivel de Dificuldade</th>
+            <th style="text-align: left;">Requer Agendamento</th>
+
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align: left;">
+              {{data.documentos[0].documento.documento.destinatario.pessoaColetaEntregas[0].tempoRecebimentoMedio}} 
+            </td>
+            <td style="text-align: left;">{{data.documentos[0].documento.documento.destinatario.pessoaColetaEntregas[0].janelaRecebimentoHorario}} </td>
+            <td style="text-align: left;">
+              {{data.documentos[0].documento.documento.destinatario.pessoaColetaEntregas[0].janelaRecebimentoSemana}}</td>
+            <td style="text-align: left;">{{data.documentos[0].documento.documento.destinatario.pessoaColetaEntregas[0].nivelDificuldade}} </td>
+            <td style="text-align: left;">{{data.documentos[0].documento.documento.destinatario.pessoaColetaEntregas[0].requerAgendamento}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <!-- DETALHES DE AGENDAMENTO -->
+    <!-- && data.documentos[0].documento.documentoTm.documentoTmsDetalhe.length>0 -->
+    <div style="width: 49%; height: 140px;
+    border: 1px solid gray;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 18px; padding-top:0px; float: left;"
+      *ngIf="data.documentos[0].documento.documentoTm.documentoTmsDetalhe ">
+
+      <caption>Agendamentos:</caption>
+      <table class="table-striped" style="width: 100%;">
+        <thead>
+          <tr>
+            <th >Data</th>
+            <th >Horário</th>
+            <th>Detalhe</th>
+            <th>Período</th>
+            <th>Senha</th>
+
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td >
+              {{data.documentos[0].documento.documentoTm.documentoTmsDetalhe.agendamentoData | date:'dd/MM/yyyy'}}
+            </td>
+            <td>{{data.documentos[0].documento.documentoTm.documentoTmsDetalhe.agendamentoHorario}} </td>
+            <td >
+              {{data.documentos[0].documento.documentoTm.documentoTmsDetalhe.agendamentoDetalhe}}</td>
+            <td>{{data.documentos[0].documento.documentoTm.documentoTmsDetalhe.agendamentoPeriodo}}</td>
+            <td>{{data.documentos[0].documento.documentoTm.documentoTmsDetalhe.agendamentoSenha}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <td style="width: 45px;"></td>
+          <th>Remetente</th>
+          <th style="text-align: right;">Documento</th>
+          <th style="text-align: center;">Dt. Entrada</th>
+          <th style="text-align: center;">Dt. Prev. Entrega</th>
+          <th style="text-align: right;">Volumes</th>
+          <th style="text-align: right;">Peso Bruto</th>
+          <th style="text-align: right;">Peso Líquido</th>
+          <th style="text-align: right;">Cubagem</th>
+          <th style="text-align: right;">Valor Nota</th>
+
+        </tr>
+      </thead>
+      <tbody>
+        
+        <br>
+        <tr *ngFor="let i of data.documentos">
+          <td style="width: 45px;">
+            <input type="checkbox" [(ngModel)]="i.selected" (change)="ViewChecks()">
+          </td>
+          <td style="text-align: left;">{{i.documento.documento.remetente.nome}}</td>
+          <td style="text-align: right;">{{i.documento.documento.numero}}</td>
+          <td style="text-align: center;">{{i.documento.dataEntrada | date:'dd/MM/YYYY'}}</td>
+          <td style="text-align: center;">{{i.documento.documentoTm.dataPrevisaoEntrega | date:'dd/MM/YYYY'}}</td>
+
+          <td style="text-align: right;">{{i.documento.documento.documentoTotal.volumes}}</td>
+          <td style="text-align: right;">{{i.documento.documento.documentoTotal.pesoBruto}}</td>
+          <td style="text-align: right;">{{i.documento.documento.documentoTotal.pesoLiquido}}</td>
+          <td style="text-align: right;">{{i.documento.documento.documentoTotal.metragemCubica}}</td>
+          <td style="text-align: right;">{{i.documento.documento.documentoTotal.valorNota | currency:'R$ '}}</td>
+          
+        </tr>
+      </tbody>
+      <tfoot style="border-top:1px solid black">
+        <td></td>
+        <td style="text-align: right;">Totais:</td>
+        <td></td>
+        <td></td>
+        <td style="text-align: right;">{{GetTotal('volumes',0)}}</td>
+        <td style="text-align: right;">{{GetTotal('pesoBruto',2)}}</td>
+        <td style="text-align: right;">{{GetTotal('pesoLiquido',2)}}</td>
+        <td style="text-align: right;">{{GetTotal('metragemCubica',2)}}</td>
+        <td style="text-align: right;">{{GetTotal('valorNota',2) | currency:'R$ '}}</td>
+        <td style="text-align: right;"></td>
+      </tfoot>
+    </table>
+    <br>
+    <button class="btn btn-primary" style="width: 230px;" [disabled]="!HasChecks()" (click)="DeleteDocs()">Excluir notas selecionadas</button>
+    
+    
+  </div>
+  <div class="modal-footer">    
+    <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>
+  </div>
+</ng-template>

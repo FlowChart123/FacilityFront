@@ -1,0 +1,11 @@
+
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode==false"></app-left-toolbox-form>
+
+<app-contas-a-pagar-list [hidden]="editMode==true" (OnEdit)="Edit($event)" #dataList></app-contas-a-pagar-list>
+
+<app-contas-a-pagar-form  #dataForm (OnCallBack)="FormCallBack($event)" [model]="model" *ngIf="editMode==true"></app-contas-a-pagar-form>    
+
+
+
+
+

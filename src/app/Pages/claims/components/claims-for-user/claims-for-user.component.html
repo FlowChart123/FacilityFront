@@ -1,0 +1,16 @@
+<h6 class="subheading">CLAIMS DE USUÁRIO</h6>
+<!-- <div class="row" style="margin-bottom: 10px;" >
+    <button type="button" style="margin-right: 4px; width: 120px;" class="btn btn-primary" (click)="SetAll()">Marcar
+        todos</button>
+    <button type="button" style="width: 120px;" class="btn btn-primary" (click)="UnsetAll()">Desmarcar todos</button>
+</div> -->
+
+<div class="row">
+    <ul style="list-style: circle; margin-left: 33px;">
+        <li *ngFor="let l of data">
+            <input style="margin-right: 4px;" type="checkbox" [(ngModel)]="l.selected" (change)="setValue(l)">
+            <span > {{l.claimValue}}</span>
+            
+        </li>
+    </ul>
+</div>

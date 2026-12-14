@@ -1,0 +1,23 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { EmpresaComponent } from './empresa.component';
+
+
+
+
+
+const routes: Routes = [
+  {
+    path: '',
+    component: EmpresaComponent,
+    data: {
+      title: 'Laila Component'
+    }
+  }
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class EmpresaRoutingModule { }

@@ -1,0 +1,138 @@
+.receipt-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: #f0fdf4; /* Um fundo levemente esverdeado */
+  min-height: 100vh;
+}
+
+.receipt-card {
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  position: relative;
+}
+
+/* Ícone de check animado */
+.success-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.check-circle {
+  width: 80px;
+  height: 80px;
+  background-color: #00d382;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-shadow: 0 10px 20px rgba(0, 211, 130, 0.3);
+}
+
+.receipt-header h1 {
+  font-size: 24px;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.receipt-header p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.receipt-value {
+  margin: 30px 0;
+  color: #00d382;
+}
+
+.receipt-value .currency {
+  font-size: 20px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.receipt-value .amount {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.divider-dashed {
+  border: none;
+  border-top: 2px dashed #e5e7eb;
+  margin: 25px 0;
+}
+
+.receipt-details {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.detail-row span {
+  color: #6b7280;
+}
+
+.detail-row strong {
+  color: #111827;
+  text-align: right;
+}
+
+.transaction-id {
+  font-family: monospace;
+  background: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.receipt-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-share {
+  background: #111827;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn-back {
+  background: transparent;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-share:hover { transform: translateY(-2px); }
+
+.receipt-footer {
+  margin-top: 30px;
+  font-size: 11px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}

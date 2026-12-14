@@ -1,0 +1,194 @@
+@import url(https://fonts.googleapis.com/css?family=Lato:400,700,300);
+/* 
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+ul,ol {
+	list-style: none;
+}
+
+button {
+	border: none;
+	cursor: pointer;
+	outline: none;
+} */
+
+.board {
+	position: relative;
+}
+
+.board h1 {
+	text-align: center;
+	font-family: 'Lato', sans-serif;
+	text-transform: uppercase;
+	font-weight: 400;
+	letter-spacing: 1px;
+	font-size: 40px;
+}
+
+.create-column {
+	padding: 10px;
+	color: #FFF;
+	font-family: 'Lato', sans-serif;
+	background: #22313F;
+	letter-spacing: 1.5px;
+	position: absolute;
+	bottom: 0;
+	transform: translateY(100%);
+}
+
+.column-container {
+	/* max-width: 1200px; */
+	margin: 0 auto;
+	background: #dee3e5;
+	display: table;
+	min-height: 400px;
+	position: relative;
+}
+
+.column {
+	display: table-cell;
+	width: calc(1200px / 3);
+	position: relative;
+	padding: 0 8px; 
+}
+
+.column + .column {
+	border-left: 1px solid white;
+}
+
+.card-board {
+	background: white;
+    color: black;
+    border-left: 8px solid #2574A9;
+    padding: 10px 14px;
+    position: relative;
+    margin: 2% 2%;
+    cursor: pointer;
+    border-radius: 5px;
+    /* text-transform: uppercase; */
+    letter-spacing: 1px;
+    /* font-size: 13px; */
+	font-size: 9px;
+    font-family: 'Lato', sans-serif;
+}
+
+
+.card-board-selected {
+	background: lightyellow !important;
+    color: black;
+    border-left: 8px solid #2574A9;
+    padding: 10px 14px;
+    position: relative;
+    margin: 2% 2%;
+    cursor: pointer;
+    border-radius: 5px;
+    /* text-transform: uppercase; */
+    letter-spacing: 1px;
+    /* font-size: 13px; */
+    font-family: 'Lato', sans-serif;
+}
+
+.columnt-card-list {
+	width: 100%;
+	min-height: 60px;
+
+	list-style: none;
+	padding: 0px;
+}
+
+.card-placeholder {
+	padding: 10px 14px;
+	margin: 2% 2%;
+	background: #E4F1FE; 		
+}
+
+.column > button[class="add-card"] {
+	width: 90%;
+	bottom: 0;
+	left: 0;
+	position: absolute;
+}
+
+.card-board > button[class^="btn"] {
+	background: none;
+	color:#FFF;
+	font-weight: 300;
+	position: absolute;
+	transform: translateY(-50%);
+	/* top:50%; */
+	/* right: 2%; */
+	right: 0px;
+    border: none;
+}
+
+.card-board .btn-delete:hover {
+	color: #22313F;
+	transition: all 0.5s;
+}
+
+.column > button {
+	transform: translateY(100%);
+}
+
+.column > button[class^="btn"] {
+	/* width: 10%; */
+	width:-11px;
+	color: #FFF;
+	position: absolute;
+	bottom:0;
+	right: 0;
+}
+
+.column-title {
+	margin: 20px 0 20px 0;
+	text-align: center;
+	/* text-transform: uppercase; */
+	text-transform: capitalize;
+	letter-spacing: 1px;
+	font-size: 11px;
+	color: #22313F;
+	font-family: 'Lato', sans-serif;
+
+	height: 30px;
+}
+
+.add-card {
+	background: #2574A9;
+	padding: 10px 15px;
+	font-size: 15px;
+	letter-spacing: 1px;
+	color: #FFF;
+	font-family: 'Lato', sans-serif;
+}
+
+.btn-delete {
+	background: #22313F;
+	font-weight: 300;
+	font-size: 15px;
+	padding: 10px; 
+	font-family: 'Lato', sans-serif;
+}
+
+
+
+.kanban-content 
+{	
+    padding-left: -2px;
+}
+.kanban-content ul{
+	list-style: none;
+	padding: 0px;
+}
+
+
+
+
+
+.ul-card{
+	    line-height: 2;
+    font-size: 13px;
+}

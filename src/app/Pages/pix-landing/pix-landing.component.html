@@ -1,0 +1,45 @@
+<div style="padding: 80px;">
+<div class="card">
+    <div class="card-header">
+        <h3>OPS! VOCÊ TEM PAGAMENTOS ATRASADOS</h3>
+    </div>
+
+    <div class="card-body">
+        <div class="row">
+            <h5>Selecione o título para efetuar o pagamento</h5>
+        </div>
+
+        <table class="table table-striped">
+            <thead>
+                <th>Descrição</th>
+                <th>Vencimento</th>
+                <th style="text-align: right; padding-right: 4px;">Valor</th>
+                <th style="text-align: center;">Dias em atraso</th>
+                <th></th>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of data">
+                    <td>
+                        {{item.descricao}}
+                    </td>
+                    <td>
+                        {{item.vencimento | date:'dd/MM/yyyy'}}
+                    </td>
+                    <td style="text-align: right; padding-right: 4px;">
+                        {{item.valorParcela | currency:' R$'}}
+                    </td>
+                    <td style="text-align: center;">
+                        {{getAbs(item.faltamDias)}}
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" (click)="Pagar(item)">PAGAR</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer">
+            <button class="btn btn-primary" (click)="Sair()">SAIR</button>
+    </div>
+</div></div>
+<app-pix-modal #pixmodal (OnClose)="FechouModal()"></app-pix-modal>

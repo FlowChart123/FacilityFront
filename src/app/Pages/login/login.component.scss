@@ -1,0 +1,80 @@
+/**
+ * Ajustes só do ecrã de login (escala e fonte globais: src/styles.scss).
+ */
+:host {
+  display: block;
+}
+
+.login-welcome-title {
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #212529;
+}
+
+.login-welcome-title span {
+  font-weight: 500;
+  color: #495057;
+}
+
+.login-form-dense {
+  font-size: inherit;
+}
+
+/* Checkbox: legível (padrão global de campos = .form-field-label) */
+:host .form-check-label {
+  opacity: 1;
+  color: #343a40;
+  font-weight: 500;
+  font-size: 0.92rem;
+  margin-bottom: 0.25rem;
+}
+
+:host .form-control {
+  font-size: 0.95rem;
+  padding: 0.35rem 0.65rem;
+  line-height: 1.45;
+  min-height: calc(1.45em + 0.7rem + 2px);
+}
+
+:host .form-control::placeholder {
+  opacity: 0.65;
+}
+
+/* Botões grandes do Bootstrap → ~90% */
+:host .btn-lg {
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  border-radius: 0.35rem;
+}
+
+:host .btn-link.btn-lg {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+:host h6.mt-3 {
+  font-size: 0.88rem;
+  margin-top: 0.75rem !important;
+}
+
+:host .divider {
+  opacity: 1;
+}
+
+/* Checkbox alinhado ao texto um pouco menor */
+:host .form-check-input {
+  width: 0.95em;
+  height: 0.95em;
+  margin-top: 0.2em;
+}
+
+/* Logos ~90% da largura anterior (~213px → ~192px) */
+:host .app-login-box > div img {
+  max-width: 192px;
+  width: 90%;
+  height: auto;
+}

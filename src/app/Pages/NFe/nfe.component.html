@@ -1,0 +1,7 @@
+
+<!-- <app-page-title [heading]="heading" [subheading]="subheading" [icon]="icon" (OnAdd)="Adding()"></app-page-title> -->
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editmode==false"></app-left-toolbox-form>
+
+<app-nfe-list [hidden]="editmode==true" (OnEdit)="Edit($event)" #dataList></app-nfe-list>
+
+<app-nfe-form  #dataForm (OnCallBack)="FormCallBack($event)" [hidden]="editmode==false"></app-nfe-form>    

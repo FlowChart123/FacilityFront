@@ -1,0 +1,122 @@
+<div class="row ">
+
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">
+      {{title}}
+
+    </div>
+    <div class="card-body">
+
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados básicos de cadastro">
+          <div class="row">
+
+
+            <!-- mask="(999) 000-0000"  -->
+            <form [formGroup]="form" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm">
+
+
+              <h6 class="subheading">INFORMAÇÕES PRINCIPAIS</h6>
+
+              <div class="row">
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Usuário" formControlName="userName" required>
+                    <mat-hint *ngIf="form.get('userName')?.errors?.['required'] &&  submitted==true">Campo obrigatório
+                    </mat-hint>
+                  </mat-form-field>
+                </div>
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="E-mail" formControlName="email" required>
+                    <mat-hint *ngIf="form.get('email')?.errors?.['required'] &&  submitted==true">Campo obrigatório
+                    </mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Cpf" formControlName="cpf" required>
+                    <mat-hint *ngIf="form.get('cpf')?.errors?.['required'] &&  submitted==true">Campo obrigatório
+                    </mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-4" style="float: left;">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Senha de Acesso" formControlName="password" id="slepassword"
+                      type="password">
+                    <small *ngIf="model.id">Deixe este campo em branco para não alterá-lo</small>
+                    <mat-hint *ngIf="form.get('password')?.errors?.['required'] &&  submitted==true">Campo obrigatório
+                    </mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <!-- <div class="col-md-4" style="float: left;">                  
+                  <app-seletor-dropdown [Title]="'Tenant'" #dropdownTenants (OnChange)="ChangeDropdown('Tenants',$event)"></app-seletor-dropdown>        
+                </div> -->
+              </div>
+
+
+              <div *ngIf="model.id!=null">
+                <h6 class="subheading">REGRAS (ROLES)</h6>
+                <div class="row">
+                  <ul style="list-style: none;">
+                    <li *ngFor="let r of allroles">
+
+                      <label> <input type="checkbox" (change)="ChangeRole(r)" [(ngModel)]="r.value"
+                          [ngModelOptions]="{standalone:true}"> {{r.name}} </label>
+                    </li>
+                  </ul>
+                </div>
+
+
+
+                <h6 class="subheading">EMPRESAS/FILIAIS ACESSO</h6>
+                <div class="row">
+                  <ul style="list-style: none;">
+                    <li *ngFor="let e of empresas">
+                      <label>{{e.empresa}}</label>
+                      <ul>
+                        <li *ngFor="let f of e.filiais">
+                          <label *ngIf="GetCanChangeFilial(f)==true"> 
+                            <input type="checkbox"
+                              (change)="ChangeFilialAcesso(f)" [(ngModel)]="f.value"
+                              [ngModelOptions]="{standalone:true}" style="margin-left: 4px; margin-right: 4px;">{{f.filial}} </label>
+                          <label *ngIf="GetCanChangeFilial(f)==false" style="opacity: 0.7;">
+                            <input type="checkbox" onclick="return false;" [(ngModel)]="f.value"
+                              [ngModelOptions]="{standalone:true}" readonly>{{f.filial}}
+                          </label>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+                <div *ngIf="model && model.id">
+                  <app-claims-for-user [userId]="model.id"></app-claims-for-user>
+                </div>
+
+
+              </div>
+
+              <!-- *ngIf="mode=='zero'" -->
+              <div class="d-block text-end ">
+                <button class="btn-shadow-primary btn btn-primary btn-lg" (click)="Back()">Voltar à Lista</button>
+
+                <input type="submit" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;"
+                  value="Salvar">
+              </div>
+
+            </form>
+          </div>
+        </ngx-tab>
+
+        <!-- <ngx-tab tabTitle="COMPLEMENTOS" tabSubTitle="Informações complementares" >
+          
+        </ngx-tab> -->
+      </ngx-tabset>
+
+
+    </div>
+  </div>
+</div>

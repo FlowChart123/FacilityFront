@@ -1,0 +1,36 @@
+<div class="row" *ngFor="let i of data">
+    <!-- <div class="col-md-3" style="float: left;">
+      <app-seletor-dropdown [Title]="'Cliente Código'" #dropdownClienteCodigoDePara
+        (OnChange)="ChangeDropdown('codigoDePara',$event)"></app-seletor-dropdown>
+    </div>
+
+    <div class="col-md-3" style="float: left;">
+      <app-seletor-dropdown [Title]="'Ocorrência'" #dropdownOcorrenciaId
+        (OnChange)="ChangeDropdown('ocorrenciaId',$event)"></app-seletor-dropdown>
+    </div> -->
+
+    <div class="col-md-1" style="float: left;">
+      <mat-form-field class="col-md-11">
+        <input matInput placeholder="Cliente Código" readonly value="{{i.clienteCodigoId}}" style="text-align: right; padding-right: 4px;">
+      </mat-form-field>
+    </div>
+
+    <div class="col-md-2" style="float: left;">
+      <mat-form-field class="col-md-11">
+        <input matInput placeholder="Ocorrência" readonly value="{{GetOcorrenciaName(i)}}" style="text-align: left; " >
+      </mat-form-field>
+    </div>
+
+
+    <div class="col-md-3" style="float: left;">
+      <mat-form-field class="col-md-11">
+        <input matInput placeholder="Código" [(ngModel)]="i.codigo">
+      </mat-form-field>
+    </div>
+
+    <div class="col-md-3" style="float: left;">
+      <mat-form-field class="col-md-11">
+        <input matInput placeholder="Descrição" [(ngModel)]="i.descricao">
+      </mat-form-field>
+    </div>
+  </div>

@@ -1,0 +1,51 @@
+<div style="padding: 20px;" *ngIf="GettipoLogin()!='2'">
+
+
+  
+  <button mat-button  [matMenuTriggerFor]="megaMenu">
+    Quick Access
+  </button>
+
+  <!-- <button mat-raised-button color="primary" [matMenuTriggerFor]="megaMenu">
+    Acesso Rápido
+  </button> -->
+
+  <mat-menu #megaMenu="matMenu">
+    
+    <div cdkDropList 
+         [cdkDropListData]="menuItems" 
+         (cdkDropListDropped)="drop($event)"
+         class="mega-menu-list">
+
+      <button *ngFor="let item of menuItems" 
+              mat-menu-item 
+              cdkDrag 
+              class="drag-item">
+        
+        <mat-icon cdkDragHandle>drag_indicator</mat-icon>
+        
+        <!-- <mat-icon>{{ item.icon }}</mat-icon> -->
+         <i style="font-size: 24px;
+    margin-right: 8px;" [class]="item.icon"></i>
+        
+        <a  (contextmenu)="showContextMenu($event, item)"   href="{{item.rota}}"> <span style="color: black;"> 
+          {{ item.name }}
+        </span></a>
+
+        <div *cdkDragPreview class="drag-preview">
+            <mat-icon>{{ item.icon }}</mat-icon>
+               {{ item.name }}
+        </div>
+
+        <div *cdkDragPlaceholder class="drag-placeholder"></div>
+      </button>
+
+    </div>
+  </mat-menu>
+</div>
+
+
+<div *ngIf="isMenuVisible" class="context-menu" [style.left.px]="menuX" [style.top.px]="menuY">
+  <div class="menu-item" (click)="menuAction('remove')">Remover do Quick-Access</div>  
+</div>
+<div *ngIf="isMenuVisible" class="backdrop" (click)="isMenuVisible = false"></div>

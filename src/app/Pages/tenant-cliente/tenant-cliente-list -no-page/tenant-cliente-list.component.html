@@ -1,0 +1,53 @@
+<div class="card mb-3">
+    <div class="card-header-tab card-header">
+      <div class="card-header-title font-size-lg  fw-normal">
+        <i class="header-icon lnr-laptop-phone me-3 text-muted opacity-6"> </i>
+        CADASTRO DE TENANT-CLIENTE
+      </div>
+      <div class="btn-actions-pane-right">
+        <div role="group" class="btn-group-sm btn-group form-toolbox" >
+          <button class="btn-shadow btn btn-dark" (click)="refresh()">Atualizar</button>
+        </div>
+      </div>
+    </div>
+    <form>
+      <table class="table table-striped">
+        <colgroup>          
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" >Tenant</th>
+            <th scope="col" >Cliente</th>
+            <th scope="col" >CNPJ</th>
+            <th scope="col" >Email</th>
+            <th scope="col "></th>  
+          </tr>
+        </thead>
+        <tbody>
+          <!-- records$ | async -->
+          <tr *ngFor="let item of data   " class="hoverlist">
+
+            <td>           
+              {{item.nomeTenant}}
+            </td>  
+            <td>           
+              {{item.nomeCliente}}
+            </td>  
+            <td>           
+              {{item.cnpj}}
+            </td>  
+            <td>           
+              {{item.email}}
+            </td>  
+            
+
+           <td>            
+           </td>
+
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </div>
+
+  <app-confirm-delete-modal #deleteModal (OnConfirmDelete)="ConfirmDelete()"></app-confirm-delete-modal>

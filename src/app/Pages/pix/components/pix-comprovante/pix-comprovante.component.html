@@ -1,0 +1,63 @@
+<div class="receipt-container">
+  <div class="receipt-card" #receiptContent>
+    <div class="success-icon">
+      <div class="check-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    <div class="receipt-header">
+      <h1>Pagamento Realizado</h1>
+      <p>Seu Pix foi enviado com sucesso via <strong>Woovi</strong></p>
+    </div>
+
+    <div class="receipt-value">
+      <span class="currency">R$</span>
+      <span class="amount">{{ data.value | number:'1.2-2' }}</span>
+    </div>
+
+    <hr class="divider-dashed">
+
+    <div class="receipt-details">
+      <div class="detail-row">
+        <span>Data e Hora</span>
+        <strong>{{ data.paymentDate | date:'dd/MM/yyyy - HH:mm:ss' }}</strong>
+      </div>
+      
+      <div class="detail-row">
+        <span>Cliente</span>
+        <strong>{{ data.cliente }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Destinatário</span>
+        <strong>{{ data.receiverName }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Instituição</span>
+        <strong>Woovi Pagamentos</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>ID da Transação</span>
+        <code class="transaction-id">{{ data.transactionId }}</code>
+      </div>
+    </div>
+
+    <div class="receipt-actions">
+      <button class="btn-share" (click)="shareReceipt()">
+        Compartilhar Comprovante
+      </button>
+      <!-- <button class="btn-back" (click)="goBack()">
+        Voltar para a tela anterior
+      </button> -->
+    </div>
+
+    <div class="receipt-footer">
+      Este é um comprovante oficial de transação Pix.
+    </div>
+  </div>
+</div>

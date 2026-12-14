@@ -1,0 +1,23 @@
+<div>
+
+
+    <div class="card">
+        <div class="card-header">
+            <h6 style="font-weight: bold;">CONSULTA DE NOTA FISCAL</h6>
+        </div>
+        <div class="card-body">
+
+            <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2"  (onSelect)="ChangeTab($event)">
+                <ngx-tab tabTitle="CONSULTA DIRETA" tabSubTitle="quando você já possui um identificador da nota">
+
+                  <app-consulta-nota-direta></app-consulta-nota-direta>
+                </ngx-tab>
+                 <ngx-tab tabTitle="CONSULTA AVANÇADA" tabSubTitle="por período ou filtros">
+                    <app-consulta-nota-avancado></app-consulta-nota-avancado>
+                 </ngx-tab>
+            </ngx-tabset>
+
+        </div>
+    </div>
+</div>
+

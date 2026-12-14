@@ -1,0 +1,72 @@
+<div class="row">
+    <div class="modal-body">
+        <!-- <h4 class="modal-title">{{Title}}</h4> -->
+
+        <div class="row">
+            <!-- <input style="width: 400px; float: left; margin-right: 4px;" max="44" class="form-control" type="text"
+                    [(ngModel)]="chave" [ngModelOptions]="{standalone:true}" placeholder="Digite ou cole a chave da nota/documento"> -->
+            <button style="float: left; width: 150px;" class="btn btn-primary" (click)="add()">Adicionar
+                Percurso</button>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-md-12" *ngIf="data && data.length>0">
+                <table class="table table-striped">
+                    <thead>
+                        <tr style="text-transform: capitalize">
+                            <th style="text-transform: capitalize">
+                                Estado
+                            </th>
+                            <th style="text-transform: capitalize">
+                                Ordem
+                            </th>
+
+                            <th style="text-transform: capitalize"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of data">
+                            <td>
+                                <select  type="select" class="form-select" [(ngModel)]="item.estadoId" (change)="ChangeEstado(item,$event)"
+                                    [disabled]="!estados || estados.length==0" (change)="OnEstadoChange()">
+                                    <option *ngFor="let i of estados" value="{{ i.id }}" [selected]="i==item.estadoId">
+                                        {{ i.nome }}
+                                    </option>
+                                </select>
+                            </td>
+                            <td>
+                                <select style="width: 90px;" id="custom-inp-top" type="select" class="form-select"
+                                    [(ndModel)]="item.ordem" (change)="ChangePosition(item,$event)">
+                                    <option *ngFor="let i of item.listPosition" value="{{ i }}"
+                                        [selected]="i==item.ordem">
+                                        {{ i }}
+                                    </option>
+                                </select>
+                            </td>
+
+                            <td>
+                                <a class="btn" (click)="RemoveItem(item)">
+                                    <i class="fa fa-fw fa-trash-o" aria-hidden="true" style="
+                                              float: left; position: relative; left: 15px;
+                                              cursor: pointer;
+                                              color: red;
+                                            "></i></a>
+
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+            <div class="col-md-12" *ngIf="!data || data.length==0">
+                <span> <b>Lista de percurso está vazia </b></span>
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+<app-mdfe-modal #mdfeModal (OnUpdated)="OnUpdated()"></app-mdfe-modal>

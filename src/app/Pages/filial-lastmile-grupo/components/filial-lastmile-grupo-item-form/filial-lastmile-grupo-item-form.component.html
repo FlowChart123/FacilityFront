@@ -1,0 +1,47 @@
+<div class="row ">
+
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">
+      {{title}}
+
+    </div>
+    <div class="card-body">
+
+      <div class="row">
+        <!-- mask="(999) 000-0000"  -->
+        <form [formGroup]="form" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm">      
+
+          <div class="row">
+
+         
+            <div class="col-md-6" style="float: left;">
+              <mat-form-field class="col-md-11">
+                <input matInput placeholder="Pessoa" style="cursor: pointer;" readonly
+                  [value]="GetProperty('lastmile')" (click)="OpenSearchLastMile()">
+                <mat-icon matSuffix>zoom-in</mat-icon>
+              </mat-form-field>
+              <mat-hint *ngIf="form.get('filialLastMileId')?.errors?.['required'] &&  submitted==true">Campo obrigatório
+              </mat-hint>
+            </div>
+         
+
+
+          </div>
+
+          <div class="d-block text-end ">
+            <button class="btn-shadow-primary btn btn-primary btn-lg" (click)="Back()">Voltar à Lista</button>
+
+            <input type="submit" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;"
+              value="Salvar">
+          </div>
+
+        </form>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+
+<app-filial-lastmile-search-modal #lastmileSearch (OnSelecionChange)="SelectLastmile($event)"></app-filial-lastmile-search-modal>

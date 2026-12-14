@@ -1,0 +1,280 @@
+<div class="card mb-3">
+  <div class="card-header-tab card-header">
+    <div class="card-header-title font-size-lg  fw-normal">
+      <i class="header-icon lnr-laptop-phone me-3 text-muted opacity-6"> </i>
+      CADASTRO DE CTES
+    </div>
+    <div class="btn-actions-pane-right">
+      <div role="group" class="btn-group-sm btn-group form-toolbox">
+        <button
+          class="btn btn-shadow btn-sm btn-primary"
+          (click)="_toggleSelection()"
+          *ngIf="_stateEdit == true"
+        >
+          Selecionar
+        </button>
+        <button
+          class="btn-shadow btn btn-dark"
+          (click)="_toggleSelection()"
+          *ngIf="_stateEdit == false"
+        >
+          Selecionar
+        </button>
+
+        <button class="btn-shadow btn btn-dark" (click)="refresh()">
+          Atualizar
+        </button>
+
+        <button
+          type="button"
+          class="btn-shadow btn btn-dark"
+          [disabled]="!_stateEdit || selecteds().length == 0"
+          (click)="_remove(null)"
+        >
+          Remover
+        </button>
+      </div>
+    </div>
+  </div>
+  <form>
+    <div class="p-2">
+      <div class="row">
+        <div class="col-md-4">
+          <label for="staticEmail">Pesquisa:</label>
+          <input
+            type="text"
+            style="margin-left: 0px !important"
+            id="sleSearch"
+            class="form-control"
+            name="searchTerm"
+            [(ngModel)]="searchTerm"
+            placeholder="Digite para pesquisar..."
+            (change)="pesquisarNumero($event)"
+          />
+        </div>
+        <div class="col-md-4">
+          <label for="staticEmailS">Status:</label>
+          <select
+            id="custom-inp-top"
+            type="select"
+            class="form-select"
+            (change)="procurarPorStatus($event)"
+          >
+            <option value="1">Inserido</option>
+            <option value="2">Aguardando Finalizacao</option>
+            <option value="20">Liberado para envio Sefaz</option>
+            <option value="25">CTe com erro</option>
+            <option value="30">CTe enviado</option>
+          </select>
+        </div>
+
+        <div
+          class="input-group-append"
+          [hidden]="!searchTerm || searchTerm.length == 0"
+        >
+          <span
+            class="input-group-text btn btn-primary"
+            id="basic-addon2"
+            (click)="searchTerm = ''"
+            style="cursor: pointer; height: 100%"
+          >
+            <i aria-hidden="true" title="close" class="fa fa-fw fa-close"></i>
+          </span>
+
+          <span
+            class="ms-3"
+            *ngIf="loading$ | async"
+            style="position: absolute; right: 100px; margin-top: -30px"
+            >Carregando...</span
+          >
+        </div>
+      </div>
+    </div>
+    <div class="row" style="overflow: scroll">
+      <div class="col-md-12">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th [hidden]="!_stateEdit" style="width: 75px !important"></th>
+              <th
+                scope="col"
+                dtHeader
+                (sort)="_sort($event)"
+                [grid]="'primary'"
+                [field]="'chave'"
+                style="text-transform: capitalize"
+              >
+                Chave
+              </th>
+              <th
+                scope="col"
+                dtHeader
+                (sort)="_sort($event)"
+                [grid]="'primary'"
+                [field]="'numero'"
+                style="text-transform: capitalize; text-align: right"
+              >
+                Número
+              </th>
+              <th
+                scope="col"
+                dtHeader
+                (sort)="_sort($event)"
+                [grid]="'primary'"
+                [field]="'serie'"
+                style="text-transform: capitalize; text-align: right"
+              >
+                Série
+              </th>
+
+              <th
+                scope="col"
+                dtHeader
+                (sort)="_sort($event)"
+                [grid]="'primary'"
+                [field]="'Remetente'"
+                style="text-transform: capitalize"
+              >
+                Remetente
+              </th>
+
+              <th
+                scope="col"
+                dtHeader
+                (sort)="_sort($event)"
+                [grid]="'primary'"
+                [field]="'Destinatário'"
+                style="text-transform: capitalize"
+              >
+                Destinatario
+              </th>
+
+              <th
+                scope="col"
+                dtHeader
+                (sort)="_sort($event)"
+                [grid]="'primary'"
+                [field]="'StatusCTe'"
+                style="text-transform: capitalize"
+              >
+                Status
+              </th>
+              <th
+                scope="col"
+                dtHeader
+                (sort)="_sort($event)"
+                [grid]="'primary'"
+                [field]="'dataEmissao'"
+                style="text-transform: capitalize; text-align: center"
+              >
+                Emissao
+              </th>
+              <th scope="col ">Opções</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- records$ | async -->
+            <tr *ngFor="let item of data" class="hoverlist">
+              <!-- CONTROLS -->
+              <th
+                [hidden]="!_stateEdit"
+                style="width: 75px !important; text-align: center"
+              >
+                <input
+                  type="checkbox"
+                  [(ngModel)]="item._selected"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </th>
+
+              <td>
+                <ngb-highlight
+                  [result]="item.Chave"
+                  [term]="searchTerm"
+                ></ngb-highlight>
+              </td>
+
+              <td style="text-align: right">
+                <ngb-highlight
+                  [result]="item.Numero"
+                  [term]="searchTerm"
+                ></ngb-highlight>
+              </td>
+
+              <td style="text-align: center">
+                <ngb-highlight
+                  [result]="item.Serie"
+                  [term]="searchTerm"
+                ></ngb-highlight>
+              </td>
+
+              <td>
+                <ngb-highlight
+                  [result]="item.Remetente"
+                  [term]="searchTerm"
+                ></ngb-highlight>
+              </td>
+
+              <td>
+                <ngb-highlight
+                  [result]="item.Destinatario"
+                  [term]="searchTerm"
+                ></ngb-highlight>
+              </td>
+
+              <td>
+                <ngb-highlight
+                  [result]="item.StatusCTe"
+                  [term]="searchTerm"
+                ></ngb-highlight>
+              </td>
+
+              <td style="text-align: center">
+                <ngb-highlight
+                  [result]="item.DataEmissao | date : 'dd/MM/yyyy'"
+                  [term]="searchTerm"
+                ></ngb-highlight>
+              </td>
+
+              <td>
+                <a class="btn" (click)="_edit(item)">
+                  <i
+                    class="fa fa-fw fa-pencil"
+                    aria-hidden="true"
+                    style="float: left; cursor: pointer"
+                  ></i
+                ></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-footer pb-0">
+      <div class="d-flex w-100 justify-content-between">
+        <ngb-pagination
+          [maxSize]="5"
+          [collectionSize]="total$ | async"
+          [(page)]="page"
+          [pageSize]="pageSize"
+        ></ngb-pagination>
+        <select
+          class="custom-select form-select"
+          style="width: auto"
+          name="pageSize"
+          [(ngModel)]="pageSize"
+        >
+          <option [ngValue]="5">5 itens por página</option>
+          <option [ngValue]="10">10 itens por página</option>
+          <option [ngValue]="15">15 itens por página</option>
+        </select>
+      </div>
+    </div>
+  </form>
+</div>
+
+<app-confirm-delete-modal
+  #deleteModal
+  (OnConfirmDelete)="ConfirmDelete()"
+></app-confirm-delete-modal>

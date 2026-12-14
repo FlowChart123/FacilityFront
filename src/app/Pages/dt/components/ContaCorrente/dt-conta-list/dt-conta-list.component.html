@@ -1,0 +1,88 @@
+<div class="row" *ngIf="dtId!=''">
+    <div class="modal-body">
+        <!-- <h4 class="modal-title">{{Title}}</h4> -->
+
+        <div class="row">
+            <!-- <input style="width: 400px; float: left; margin-right: 4px;" max="44" class="form-control" type="text"
+                    [(ngModel)]="chave" [ngModelOptions]="{standalone:true}" placeholder="Digite ou cole a chave da nota/documento"> -->
+            <button *ngIf="CanAdd()" style="float: left; width: 150px;" class="btn btn-primary" (click)="add()">Adicionar Conta</button>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-md-12" *ngIf="data && data.length>0">
+                <table class="table table-striped">
+                    <thead>
+                        <tr style="text-transform: capitalize">
+                            <th style="width: 32px;">
+                            </th>
+                            <th>
+
+                                Último Lançamento
+                            </th>
+
+                            <th style=" text-align: right; padding-right: 4px;">
+                                Saldo
+                            </th>
+                            <th>
+                                Status
+                            </th>
+                            <!-- <th></th> -->
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of data">
+                            <td style="width: 32px;">
+                                <i *ngIf="selectedContaId==item.id" class="fa fa-fw fa-chevron-circle-right" aria-hidden="true" style="
+                                              margin-left: auto; margin-right: auto;                                              
+                                              color: slategray;
+                                            "></i>
+                            </td>
+                            <td>{{ item.ultimoLancamento | date: 'dd/MM/yyyy' }}</td>
+                            <td style=" text-align: right; padding-right: 4px;">
+                                {{ item.saldo | currency:'R$ ' }}</td>
+                            <td>
+                                {{item.dtStatus.descricao}}
+                            </td>
+                            <!-- <td>
+                                <button style="width: 150px; margin-left: auto;" class="btn btn-primary"
+                                    (click)="SelectConta(item)">
+                                    Contas Correntes
+                                </button>
+                            </td> -->
+                            <td>
+                                <a class="btn" (click)="RemoveItem(item)">
+                                    <i class="fa fa-fw fa-trash-o" aria-hidden="true" style="
+                                              float: left; position: relative; left: 15px;
+                                              cursor: pointer;
+                                              color: red;
+                                            "></i></a>
+
+                                <a class="btn" (click)="edit(item)">
+                                    <i class="fa fa-fw fa-pencil" aria-hidden="true" style="
+                                              float: left;
+                                              cursor: pointer;
+                                              color: black;
+                                            "></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+
+            </div>
+            <div class="col-md-12" *ngIf="!data || data.length==0">
+                <span> <b>Lista de contas está vazia </b></span>
+            </div>
+        </div>
+        <div [hidden]="selectedContaId==null">
+            <app-dt-conta-corrente-list  #items ></app-dt-conta-corrente-list>
+        </div>
+    </div>
+
+
+</div>
+
+<app-dt-conta-modal #contaModal (OnUpdated)="ContaUpdated()"></app-dt-conta-modal>

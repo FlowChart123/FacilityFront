@@ -1,0 +1,17 @@
+
+<app-left-toolbox-form (OnAdding)="Adding()" *ngIf="editMode==false"></app-left-toolbox-form>
+
+<app-conta-contabil-list [hidden]="editMode==true" (OnEdit)="Edit($event)" #dataList></app-conta-contabil-list>
+
+<app-conta-contabil-form  #dataForm (OnCallBack)="FormCallBack($event)" [model]="model" *ngIf="editMode==true"></app-conta-contabil-form>    
+
+
+
+
+
+
+
+
+
+
+

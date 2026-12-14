@@ -1,0 +1,22 @@
+<mat-form-field style="width:100%">
+    <mat-label *ngIf="Title!=''">{{Title}}</mat-label>
+    <mat-select *ngIf="multiple==false" #myDropdown  [formControl]="myControl"  [disabled]="disabled"  (selectionChange)="OptionChange($event)" >
+        <!-- <mat-option value=undefined>Selecione</mat-option> -->
+        <mat-option *ngFor="let item of options" [value]="item">          
+            {{item.caption}}
+            <i *ngIf="showIcon==true" style="font-weight:bold;" [class]="getIcon(item.id)"></i>
+        </mat-option>
+    </mat-select>
+
+    <mat-select *ngIf="multiple==true" #myDropdown  multiple [formControl]="myControl"  [disabled]="disabled"  (selectionChange)="OptionChange($event)" >
+        <!-- <mat-option value=undefined>Selecione</mat-option> -->
+        <mat-option *ngFor="let item of options" [value]="item">            
+            {{item.caption}}
+            <i *ngIf="showIcon==true" style="font-weight:bold;" [class]="getIcon(item.id)"></i>
+            
+        </mat-option>
+    </mat-select>
+
+
+    <mat-hint *ngIf="myControl.errors?.['error'] ">{{invalid_msg}}</mat-hint>
+</mat-form-field>

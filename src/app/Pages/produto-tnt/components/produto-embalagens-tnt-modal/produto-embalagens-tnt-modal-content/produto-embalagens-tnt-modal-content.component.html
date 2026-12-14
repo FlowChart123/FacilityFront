@@ -1,0 +1,30 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="row">
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Código de Barras" formControlName="codigoDeBarra" required
+                    (change)="VerificarCodigoBarras()">
+                <mat-hint *ngIf="form.get('codigoBarras')?.errors?.['required'] &&  submitted==true">Informe o
+                    código do
+                    produto </mat-hint>
+            </mat-form-field>
+        </div>
+
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Fator" formControlName="fator" required>
+
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-3 col-offset-1" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Unidade de Medida" formControlName="unidadeMedida">
+            </mat-form-field>
+        </div>
+
+
+
+    </div>
+</form>

@@ -1,0 +1,27 @@
+@import "assets/base";
+
+/* Densidade global ~90% (raiz em % — valores em rem escalam juntos). Tipografia Inter em todo o site. */
+html {
+  font-size: 90%;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grids Bootstrap (.table): Inter, cor do contexto, números tabulares, sem negrito forçado no thead */
+.table {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: inherit;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table thead th,
+.table tbody td,
+.table tfoot th,
+.table tfoot td {
+  font-weight: 400;
+}

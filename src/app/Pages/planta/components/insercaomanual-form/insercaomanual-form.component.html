@@ -1,0 +1,47 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <form [formGroup]="form" id="formPadrao" (ngSubmit)="SaveEnd()" *ngIf="form!=null" #primaryFormElement="ngForm">
+
+    <div class="modal-header">
+      <h4 class="modal-title">INSERIR ENDEREÇOS/POSIÇÕES MANUALMENTE</h4>
+      <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+      </button>
+    </div>
+    <div class="modal-body">
+      <!-- <p>{{Title}}</p> -->
+
+      <div class="row ">
+        <div class="card-hover-shadow-2x mb-3 card">
+          <div class="card-body">
+            <div class="row">
+
+              <h6 class="subheading">DIGITE OU COLE AS ENTRADAS NO CAMPO ABAIXO - SEPARADS POR ";" PONTO E VÍRGULA</h6>
+              <div class="row">
+                <div >
+                  <mat-form-field class="col-md-11">
+                    <textarea matInput placeholder="Digite ou cole aqui as entradas" formControlName="entradas" required >
+
+                    </textarea>
+                    <mat-hint *ngIf="form.get('entradas')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório</mat-hint>
+                  </mat-form-field>
+                </div>
+
+              </div>
+            
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="c('Close click')">Cancelar</button>
+      <input type="submit" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5PX;" value="Salvar">
+
+
+    </div>
+
+  </form>
+</ng-template>

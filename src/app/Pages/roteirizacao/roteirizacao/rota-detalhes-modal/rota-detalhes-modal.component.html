@@ -1,0 +1,130 @@
+<ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <h4 class="modal-title">Detalhes das Notas</h4>
+      <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+      </button>
+    </div>
+    <div class="modal-body">
+      
+      Destinatário: <b>{{data.destinatario}}</b> <br>
+      Veículo: <b>{{data.veiculo}}</b>
+      <br><br>
+      <!-- PESSOA COLETA ENTREGA -->
+      <div style="width: 49%; height: 140px; margin-right: 10px;
+      border: 1px solid gray;
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 18px; padding-top:0px; float: left;">        
+        <caption style="width: 180px;;">Detalhes do Recebimento:</caption>
+        <table class="table-striped" style="width: 100%; ">
+          <thead>
+            <tr>
+              <th style="text-align: left;">Tempo Receb. Médio</th>
+              <th style="text-align: left;">Tempo Receb. Horário</th>
+              <th style="text-align: left;">Janela Receb. Semana</th>
+              <th style="text-align: left;">Nivel de Dificuldade</th>
+              <th style="text-align: left;">Requer Agendamento</th>
+  
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align: left;">
+                {{coletaEntrega.tempoRecebimentoMedio}} 
+              </td>
+              <td style="text-align: left;">{{coletaEntrega.janelaRecebimentoHorario}} </td>
+              <td style="text-align: left;">
+                {{coletaEntrega.janelaRecebimentoSemana}}</td>
+              <td style="text-align: left;">{{coletaEntrega.nivelDificuldade}} </td>
+              <td style="text-align: left;">{{coletaEntrega.requerAgendamento}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <!-- DETALHES DE AGENDAMENTO -->
+      <div style="width: 49%; height: 140px;
+      border: 1px solid gray;
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 18px; padding-top:0px; float: left;"
+        >
+        <caption>Agendamentos:</caption>
+        <table class="table-striped" style="width: 100%;">
+          <thead>
+            <tr>
+              <th >Data</th>
+              <th >Horário</th>
+              <th>Detalhe</th>
+              <th>Período</th>
+              <th>Senha</th>
+  
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td >
+                {{documentoTmsDetalhes.agendamentoData | date:'dd/MM/yyyy'}}
+              </td>
+              <td>{{documentoTmsDetalhesagendamentoHorario}} </td>
+              <td >
+                {{documentoTmsDetalhes.agendamentoDetalhe}}</td>
+              <td>{{documentoTmsDetalhes.agendamentoPeriodo}}</td>
+              <td>{{documentoTmsDetalhes.agendamentoSenha}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <!-- DOCUMENTOS -->
+        <table class="table table-striped">          
+          <thead>
+            <tr>
+              <th>Remetente</th>
+              <th style="text-align: right;">Documento</th>
+              <th style="text-align: right;">Data Entrada</th>
+              <th style="text-align: right;">Notas</th>
+              <th style="text-align: right;">Entregas</th>
+              <th style="text-align: right;">Volumes</th>
+              <th style="text-align: right;">Peso</th>
+              <th style="text-align: right;">Cubagem</th>
+              <th style="text-align: right;">Valor</th>
+              <th style="text-align: right;">Frete</th>     
+              <th></th>                                                   
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let i of data.detalhes">
+              <td>{{i.documento.remetente.nome}}</td>
+              <td style="text-align: right;">{{i.documento.idOld}}</td>
+              <td style="text-align: right;">{{i.documento.dataCadastro | date:'dd/MM/yyyy'}}</td>
+              <td style="text-align: right;">{{i.notas}}</td>
+              <td style="text-align: right;">{{i.entregas}}</td>
+              <td style="text-align: right;">{{i.volumeTotal}}</td>
+              <td style="text-align: right;">{{i.pesoTotal}}</td>
+              <td style="text-align: right;">{{i.cubagemTotal}}</td>
+              <td style="text-align: right;">{{i.valorTotal}}</td>
+              <td style="text-align: right;">{{!i.freteTotal ? 'R$ 0,00': i.freteTotal | currency: 'R$ '}}</td>              
+              <td style="text-align: right;">
+                <div *ngIf="editMode==true">
+                    <i (click)="RemoverNota(i)" class="iconRemover header-icon pe-7s-trash me-3 text-muted" style="font-size: 18px; color: black !important; font-weight: bold; cursor: pointer;"></i>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      <div>
+        Peso total: <b> {{data.pesoTotal}} Kgs </b><br>
+        Distância total: 
+        <b *ngIf="data.distanciaTotal" >{{data.distanciaTotal}} Kms </b>
+        <b *ngIf="!data.distanciaTotal" >Clique em calcular frete </b>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="c('Close click')">Fechar</button>      
+    </div>
+  </ng-template>
+
+  

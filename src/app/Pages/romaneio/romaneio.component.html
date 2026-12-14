@@ -1,0 +1,17 @@
+<app-left-toolbox-form
+  (OnAdding)="Adding()"
+  *ngIf="editMode == false"
+></app-left-toolbox-form>
+
+<app-romaneio-list
+  [hidden]="editMode == true"
+  (OnEdit)="Edit($event)"
+  #dataList
+></app-romaneio-list>
+
+<app-romaneio-form
+  #dataForm
+  (OnCallBack)="FormCallBack($event)"
+  [model]="model"
+  *ngIf="editMode == true"
+></app-romaneio-form>

@@ -1,0 +1,67 @@
+.btn-m{
+    margin-right: 4px;
+}
+
+input {
+    border-left: none;
+    border-right: none;
+    border-top: none;
+}
+
+input:focus {
+    border-left: none;
+    border-right: none;
+    border-top: none;
+}
+
+
+input:focus, 
+textarea:focus, 
+select:focus {
+    outline: none;
+}
+
+
+
+
+
+
+
+
+
+/* Container relativo para posicionar a barra */
+.input-container {
+  position: relative;
+  width: auto;
+  margin: 2px;
+}
+
+/* Estilo básico do input (sem borda inferior padrão) */
+input {
+  width: 100%;
+  /* padding: 10px 0;
+  border: none; */
+  border-bottom: 1px solid #ccc; /* Linha cinza estática */
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+}
+
+/* A "Barra" que vai animar */
+.barra {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #6200ee; /* Cor do Material Design */
+  transition: transform 0.3s ease;
+  
+  /* Começa com tamanho zero (escondida no centro) */
+  transform: scaleX(0);
+}
+
+/* Quando o input ganha foco, a barra expande */
+input:focus ~ .barra {
+  transform: scaleX(1);
+}

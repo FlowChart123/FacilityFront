@@ -1,0 +1,18 @@
+<div class="row ">
+
+  <div class="card-hover-shadow-2x mb-3 card">
+   
+    <div class="card-body">
+
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="PRINCIPAL" tabSubTitle="Dados básicos de cadastro">       
+          <div class="row">            
+            <app-pessoa-form #dataForm (OnCallBack)="FormCallBack($event)" [ModoCadastro]="'motorista'" ></app-pessoa-form>            
+          </div>
+        </ngx-tab>
+      </ngx-tabset>
+
+
+    </div>
+  </div>
+</div>

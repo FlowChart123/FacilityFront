@@ -1,0 +1,194 @@
+<form [formGroup]="form" *ngIf="model!=null" #formcliente="ngForm" (Submit)="SubmitedForm($event)">
+    <!-- *ngIf="model.pessoaFisica!=null" -->
+    <h6 class="subheading">DADOS ESPECÍFICOS DO CLIENTE</h6>
+
+    <div class="row">
+
+        <div class="col-md-3" style="float: left;">
+            <app-seletor-dropdown [Title]="'Filial Faturamento'" #dropdownFilialFaturamento
+                (OnChange)="ChangeDropdown('FilialFaturamento',$event)"></app-seletor-dropdown>
+            <mat-hint *ngIf="form.get('faturamentoFilialId')?.errors?.['required'] &&  submitted==true">
+                Este campo é obrigatório
+            </mat-hint>
+        </div>
+        <div class="col-md-3" style="float: left;">
+            <app-seletor-dropdown [Title]="'Código Cliente'" #dropdownClienteCodigo
+                (OnChange)="ChangeDropdown('CodigoCliente',$event)"></app-seletor-dropdown>
+
+            <mat-hint *ngIf="form.get('ClienteCodigoId')?.errors?.['required'] &&  submitted==true">
+                Este campo é obrigatório
+            </mat-hint>
+        </div>
+        <div class="col-md-6" style="float: left;">
+            <app-seletor-dropdown [Title]="'CFOP / CTE'" #dropdownCfopCte
+                (OnChange)="ChangeDropdown('cfopcte',$event)"></app-seletor-dropdown>
+            <mat-hint *ngIf="form.get('cfopCteId')?.errors?.['required'] &&  submitted==true">
+                Este campo é obrigatório
+            </mat-hint>
+        </div>
+
+
+        <div class="col-md-3" style="float: left;">
+            <app-seletor-dropdown [Title]="'Canal'" #dropdownCanal
+                (OnChange)="ChangeDropdown('canal',$event)"></app-seletor-dropdown>
+
+            <mat-hint *ngIf="form.get('canalId')?.errors?.['required'] &&  submitted==true">
+                Este campo é obrigatório
+            </mat-hint>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <app-seletor-dropdown [Title]="'Condição Faturamento'" #dropdownCondicaoFaturamento
+                (OnChange)="ChangeDropdown('CondicaoFaturamento',$event)"></app-seletor-dropdown>
+            <mat-hint *ngIf="form.get('condicaoFaturamentoId')?.errors?.['required'] &&  submitted==true">
+                Este campo é obrigatório
+            </mat-hint>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Prazo Pagamento" formControlName="prazoPagamento" required>
+                <mat-hint *ngIf="form.get('prazoPagamento')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+
+
+
+
+
+
+
+
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Início contagem pagto" formControlName="inicioContagemPrazo" required>
+                <mat-hint *ngIf="form.get('inicioContagemPrazo')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Dia pagto semana" formControlName="diaPagamentoSemana" required>
+                <mat-hint *ngIf="form.get('diaPagamentoSemana')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input matInput placeholder="Dia pagto mês" formControlName="diaPagamentoMes" required>
+                <mat-hint *ngIf="form.get('diaPagamentoMes')?.errors?.['required'] &&  submitted==true">
+                    Este campo é obrigatório
+                </mat-hint>
+            </mat-form-field>
+        </div>
+
+    </div>
+
+    <br>
+    <h6 class="subheading">WMS</h6>
+    <div class="row">
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input type="date" matInput placeholder="Data de Ativaçao" formControlName="dataAtivacao">
+            </mat-form-field>
+        </div>
+        <div class="col-md-3" style="float: left;">
+            <mat-form-field class="col-md-11">
+                <input type="date" matInput placeholder="Data de Cancelamento" formControlName="dataCancelamento">
+            </mat-form-field>
+        </div>
+
+    </div>
+
+    <br>
+    <h6 class="subheading">INTEGRAÇÕES</h6>
+
+    <div class="row" *ngIf="getIntegracoes()!=null">
+        <div class="col-md-3" style="float: left;" *ngFor="let ci of getIntegracoes()">
+            <!-- #dropdownIntegracao -->
+            <div class="input-group mb-3">
+                <app-seletor-dropdown [Title]="'Integração'" #dropIntegracoes></app-seletor-dropdown>
+
+                <div class="input-group-append">
+                    <i aria-hidden="true" style="cursor: pointer; margin-top: 18px;
+                    margin-left: 4px;" title="close" class="fa fa-fw fa-close" (click)="RemoveIntegration(ci)"></i>                
+                </div>
+
+                <div class="input-group-append">
+                    <i aria-hidden="true" style="cursor: pointer; margin-top: 18px;
+                    margin-left: 4px;" title="close" class="fa fa-fw fa-plus" (click)="TryNewIntegration()"></i>                
+                </div>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="getIntegracoes()==null || getIntegracoes().length==0">
+            <button class="btn btn-primary" (click)="TryNewIntegration()">ADICIONAR INTEGRAÇÃO</button>
+    </div>
+
+
+    <br>
+    <h6 class="subheading">APP</h6>
+    <div class="row">
+        <div class="col-md-2" style="float: left; text-align: right; margin-bottom: 10px;">
+            <label style="margin-right: 4px;" >Assinatura Digital</label>
+            <input type="checkbox" style="position: absolute;margin-top: 4px;"  placeholder="appRouteAssinaturaDigital" formControlName="appRouteAssinaturaDigital">        
+        </div>
+
+        <div class="col-md-2" style="float: left; text-align: right; margin-bottom: 10px">
+            <label style="margin-right: 4px;" >Canhoto Assinado</label>
+            <input type="checkbox" style="position: absolute;margin-top: 4px;"  placeholder="appRouteCanhotoAssinado" formControlName="appRouteCanhotoAssinado">        
+        </div>
+
+        <div class="col-md-2" style="float: left; text-align: right; margin-bottom: 10px">
+            <label style="margin-right: 4px;" >Cpf</label>
+            <input type="checkbox" style="position: absolute;margin-top: 4px;"  placeholder="appRouteCpf" formControlName="appRouteCpf">        
+        </div>
+
+        <div class="col-md-2" style="float: left; text-align: right; margin-bottom: 10px">
+            <label style="margin-right: 4px;" >Função</label>
+            <input type="checkbox" style="position: absolute;margin-top: 4px;"  placeholder="appRouteFuncao" formControlName="appRouteFuncao">        
+        </div>
+
+        <div class="col-md-2" style="float: left; text-align: right; margin-bottom: 10px">
+            <label style="margin-right: 4px;" >Nome Recebedor</label>
+            <input type="checkbox" style="position: absolute;margin-top: 4px;"  placeholder="appRouteNomeRecebedor" formControlName="appRouteNomeRecebedor">        
+        </div>
+
+        <div class="col-md-2" style="float: left; text-align: right; margin-bottom: 10px">
+            <label style="margin-right: 4px;" >Parentesco</label>
+            <input type="checkbox" style="position: absolute;margin-top: 4px;"  placeholder="appRouteParentesco" formControlName="appRouteParentesco">        
+        </div>
+
+        <div class="col-md-2" style="float: left; text-align: right; margin-bottom: 10px">
+            <label style="margin-right: 4px;" >Raio Ocorrência</label>
+            <input type="checkbox" style="position: absolute;margin-top: 4px;"  placeholder="appRouteRaioOcorrencia" formControlName="appRouteRaioOcorrencia">        
+        </div>
+
+        <div class="col-md-2" style="float: left;text-align: right; margin-bottom: 10px">
+            <label style="margin-right: 4px;" >Rg</label>
+            <input type="checkbox" style="position: absolute;margin-top: 4px;"  placeholder="appRouteRg" formControlName="appRouteRg">        
+        </div>
+
+        <div class="col-md-2" style="float: left;text-align: right; margin-bottom: 10px">
+            <label style="margin-right: 4px;" >Senha</label>
+            <input type="checkbox" style="position: absolute;margin-top: 4px;"  placeholder="appRouteSenha" formControlName="appRouteSenha">        
+        </div>
+
+    </div>
+   
+    <!-- <div class="row">
+        <div class="d-block text-end ">
+            <button type="button" class="me-2 btn btn-link btn-sm" (click)="Cancel()">Limpar</button>
+        </div>
+    </div> -->
+
+
+</form>

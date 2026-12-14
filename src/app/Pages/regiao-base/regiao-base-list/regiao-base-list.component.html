@@ -1,0 +1,105 @@
+<div class="card mb-3">
+  <div class="card-header-tab card-header">
+    <div class="card-header-title font-size-lg fw-normal">
+      <i class="header-icon lnr-map me-3 text-muted opacity-6"></i>
+      REGIÕES BASE
+    </div>
+    <div class="btn-actions-pane-right">
+      <div role="group" class="btn-group-sm btn-group form-toolbox">
+        <button class="btn btn-shadow btn-sm btn-primary" (click)="_toggleSelection()" *ngIf="_stateEdit==true">Selecionar</button>
+        <button class="btn-shadow btn btn-dark" (click)="_toggleSelection()" *ngIf="_stateEdit==false">Selecionar</button>
+        <button class="btn-shadow btn btn-dark" (click)="refresh()">Atualizar</button>
+        <button type="button" class="btn-shadow btn btn-dark" [disabled]="!_stateEdit || selecteds().length==0" (click)="_remove(null)">Remover</button>
+      </div>
+    </div>
+  </div>
+  <form>
+    <div class="p-2">
+      <div class="row">
+        <label for="sleSearch" style="margin-left: 22px;" class="col-auto col-form-label">Pesquisa:</label>
+        <div class="col-auto" style="padding-left: 0px; width: 350px;">
+          <div class="input-group mb-3">
+            <input type="text" id="sleSearch" class="form-control ms-2" name="searchTerm" [(ngModel)]="searchTerm" placeholder="Digite para pesquisar...">
+            <div class="input-group-append" [hidden]="!searchTerm || searchTerm.length==0">
+              <span class="input-group-text btn btn-primary" (click)="searchTerm=''" style="cursor: pointer; height: 100%;">
+                <i class="fa fa-fw fa-close" aria-hidden="true" title="close"></i>
+              </span>
+            </div>
+          </div>
+          <span class="ms-3" *ngIf="loading$ | async" style="position: absolute; right: 100px; margin-top: -30px;">Carregando...</span>
+        </div>
+      </div>
+    </div>
+    <table class="table table-striped">
+      <colgroup>
+        <col style="width:75px; text-align: center;" [hidden]="!_stateEdit" />
+        <col style="width:70px; text-align: center;" />
+        <col style="width:auto" />
+        <col />
+        <col style="width:100px" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th [hidden]="!_stateEdit" style="width:75px !important"></th>
+          <th scope="col" style="width:70px !important; text-align: center;" title="Exibir itens no mapa">No mapa</th>
+          <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'nome'">Nome</th>
+          <th scope="col" dtHeader (sort)="_sort($event)" [grid]="'primary'" [field]="'descricao'">Descrição</th>
+          <th scope="col">Opções</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of data" class="hoverlist">
+          <th [hidden]="!_stateEdit" style="width:75px !important; text-align: center;">
+            <input type="checkbox" [(ngModel)]="item._selected" [ngModelOptions]="{standalone:true}">
+          </th>
+          <td style="text-align: center;">
+            <input type="checkbox" [(ngModel)]="item._mapSelected" (ngModelChange)="onMapSelectionChange()" [ngModelOptions]="{standalone:true}" title="Exibir itens desta região no mapa">
+          </td>
+          <td>
+            <ngb-highlight [result]="item.nome" [term]="searchTerm"></ngb-highlight>
+          </td>
+          <td>
+            <ngb-highlight [result]="item.descricao" [term]="searchTerm"></ngb-highlight>
+          </td>
+          <td>
+            <a class="btn" (click)="_edit(item)"><i class="fa fa-fw fa-pencil" aria-hidden="true" style="float: left; cursor: pointer;"></i></a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="card-footer pb-0">
+      <div class="d-flex w-100 justify-content-between">
+        <ngb-pagination [maxSize]="5" [collectionSize]="total$ | async" [(page)]="page" [pageSize]="pageSize"></ngb-pagination>
+        <select class="custom-select form-select" style="width: auto" name="pageSize" [(ngModel)]="pageSize">
+          <option [ngValue]="5">5 itens por página</option>
+          <option [ngValue]="10">10 itens por página</option>
+          <option [ngValue]="15">15 itens por página</option>
+        </select>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="card mb-3" *ngIf="mapRegioesInitialized || selectedForMapCount() > 0">
+  <div class="card-header-tab card-header">
+    <div class="card-header-title font-size-lg fw-normal">
+      <i class="header-icon lnr-map me-3 text-muted opacity-6"></i>
+      Mapa – itens das regiões selecionadas
+    </div>
+    <div class="btn-actions-pane-right d-flex align-items-center">
+      <label class="form-check-label small mb-0 me-3" *ngIf="mapRegioesInitialized">
+        <input type="checkbox" class="form-check-input me-1" [(ngModel)]="showMarkersOnMapRegioes" (ngModelChange)="updateMarkersVisibilityRegioes()" [ngModelOptions]="{standalone: true}">
+        Mostrar marcadores (nome)
+      </label>
+      <button type="button" class="btn btn-shadow btn-sm btn-primary" (click)="loadMapWithSelectedRegioes()" [disabled]="mapRegioesLoading || selectedForMapCount() === 0">
+        {{ mapRegioesInitialized ? 'Atualizar mapa' : 'Carregar mapa' }}
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <p class="text-muted small mb-2" *ngIf="selectedForMapCount() === 0">Marque "No mapa" nas regiões desejadas e clique em Carregar mapa.</p>
+    <div id="mapRegiaoBaseListRegioes" style="height: 450px; width: 100%; min-height: 400px;" *ngIf="selectedForMapCount() > 0"></div>
+  </div>
+</div>
+
+<app-confirm-delete-modal #deleteModal (OnConfirmDelete)="ConfirmDelete()"></app-confirm-delete-modal>

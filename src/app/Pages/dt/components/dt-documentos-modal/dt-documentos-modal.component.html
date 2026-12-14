@@ -1,0 +1,165 @@
+<ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{Title}}</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')">
+        </button>
+    </div>
+
+    <div class="modal-body">
+
+        <div class="modal-body">
+            <div class="row">
+                <input style="width: 400px; float: left; margin-right: 4px;" max="44" class="form-control" type="text"
+                    [(ngModel)]="chave" [ngModelOptions]="{standalone:true}" placeholder="Digite ou cole a chave da nota/documento">
+                <button style="float: left; width: 150px;" class="btn btn-primary" (click)="addNfe()">Adicionar Documento</button>
+            </div>
+            <br>
+
+            <div class="row">
+                <div class="col-md-12" *ngIf="data && data.length>0">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr style="text-transform: capitalize">
+                                <th style="text-transform: capitalize">
+                                    Tipo De Documento
+                                </th>
+                                <th style="
+                                          text-transform: capitalize;
+                                          text-align: center;
+                                        ">
+                                    Emissão
+                                </th>
+                                <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                    Número
+                                </th>
+                                <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                    Série
+                                </th>
+                                <th style="text-transform: capitalize">
+                                    Chave
+                                </th>
+                                <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                    M3
+                                </th>
+                                <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                    Volumes
+                                </th>
+                                <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                    Peso Líquido
+                                </th>
+                                <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                    Peso Bruto
+                                </th>
+                                <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                    Peso Cubado
+                                </th>
+                                <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                    Valor Da Nota
+                                </th>
+                                <th style="text-transform: capitalize"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let nfe of data">
+                                <td>{{ nfe.tipoDocumento }}</td>
+                                <td style="text-align: center">
+                                    {{ nfe.emissao  }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ nfe.numero }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ nfe.serie }}
+                                </td>
+                                <td>{{ nfe.chave }}</td>
+                                <td style="text-align: right">
+                                    {{ nfe.metragemCubica | number : "1.3-3" }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ nfe.volumes }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ nfe.pesoLiquido | number : "1.3-3" }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ nfe.pesoBruto | number : "1.3-3" }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ nfe.pesoCubado | number : "1.3-3" }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ nfe.valorDaNota | number : "1.2-2" }}
+                                </td>
+                                <td>
+                                    <a class="btn" (click)="RemoveDocumento(nfe)">
+                                        <i class="fa fa-fw fa-trash-o" aria-hidden="true" style="
+                                              float: left;
+                                              cursor: pointer;
+                                              color: red;
+                                            "></i></a>
+                                </td>
+                            </tr>                                                      
+                        </tbody>
+                        <tfoot>
+                              <tr style="font-weight: bold">
+                                <td colspan="4"></td>
+                                <td style="text-align: right"><b>TOTAIS</b></td>
+                                <td style="text-align: right">
+                                    {{
+                                    totais._metragemCubica | number : "1.3-3"
+                                    }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ totais._volumes }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ totais._pesoLiquido | number : "1.3-3" }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ totais._pesoBruto | number : "1.3-3" }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ totais._pesoCubado | number : "1.3-3" }}
+                                </td>
+                                <td style="text-align: right">
+                                    {{ totais._valorDaNota | number : "1.2-2" }}
+                                </td>
+                                <td style="text-align: right"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="col-md-12" *ngIf="!data || data.length==0">
+                    <span> <b>Lista de documentos está vazia </b></span>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+</ng-template>

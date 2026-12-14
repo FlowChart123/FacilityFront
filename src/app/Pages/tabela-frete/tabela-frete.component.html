@@ -1,0 +1,17 @@
+<app-left-toolbox-form
+  (OnAdding)="Adding()"
+  *ngIf="editMode == false"
+></app-left-toolbox-form>
+
+<app-tabela-frete-list
+  [hidden]="editMode == true"
+  (OnEdit)="Edit($event)"
+  #dataList
+></app-tabela-frete-list>
+
+<app-tabela-frete-form
+  #dataForm
+  (OnCallBack)="FormCallBack($event)"
+  [model]="model"
+  *ngIf="editMode == true"
+></app-tabela-frete-form>

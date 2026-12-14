@@ -1,0 +1,99 @@
+<div class="col-md-12">
+  <ngb-accordion #acc="ngbAccordion" activeIds="ngb-panel-0">
+    <ngb-panel>
+      <ng-template ngbPanelTitle>
+        <span class="card-header" style="text-align: left; font-weight: 600">
+          {{ titulo }}: {{ pessoa?.nome || pessoa?.Nome }}</span
+        >
+      </ng-template>
+      <ng-template ngbPanelContent>
+        <table style="width: 100%; padding: 5px">
+          <tr>
+            <td><b>CNPJ:</b></td>
+            <td><b>IE:</b></td>
+          </tr>
+          <tr>
+            <td>
+              {{
+                pessoa?.pessoaJuridica?.cnpj ||
+                  pessoa?.pessoaJuridica?.Cnpj ||
+                  pessoa?.pessoaFisica?.cpf ||
+                  pessoa?.pessoaFisica?.Cpf ||
+                  pessoa?.cnpj ||
+                  pessoa?.Cnpj ||
+                  pessoa?.cpf ||
+                  pessoa?.Cpf
+              }}
+            </td>
+
+            <td>
+              {{
+                pessoa?.pessoaJuridica?.inscricaoEstadual ||
+                  pessoa?.pessoaJuridica?.InscricaoEstadual ||
+                  pessoa?.pessoaFisica?.rg ||
+                  pessoa?.pessoaFisica?.Rg ||
+                  pessoa?.inscricaoEstadual ||
+                  pessoa?.InscricaoEstadual ||
+                  pessoa?.rg ||
+                  pessoa?.Rg
+              }}
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>Razão Social:</b></td>
+            <td><b>Fantasia:</b></td>
+          </tr>
+
+          <tr>
+            <td style="white-space: wrap">
+              {{
+                pessoa?.pessoaJuridica?.fantasia ||
+                  pessoa?.pessoaJuridica?.Fantasia
+              }}
+            </td>
+            <td style="white-space: wrap">
+              {{ pessoa?.nome || pessoa?.Nome }}
+            </td>
+          </tr>
+        </table>
+        <br />
+        <table style="width: 100%; padding: 5px">
+          <tr>
+            <td><b>Endereço:</b></td>
+          </tr>
+
+          <tr>
+            <td>
+              <p style="white-space: wrap">{{ endereco }}</p>
+            </td>
+          </tr>
+        </table>
+
+        <br />
+        <hr />
+        <table>
+          <tr>
+            <td><b>Contato</b></td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <td colspan="2">{{ contato }}</td>
+          </tr>
+        </table>
+
+        <br />
+        <hr />
+        <table style="width: 100%; padding: 5px">
+          <tr>
+            <td><b>Id:</b></td>
+            <td>{{ pessoa?.id || pessoa?.Id }}</td>
+          </tr>
+        </table>
+
+        <hr />
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+</div>

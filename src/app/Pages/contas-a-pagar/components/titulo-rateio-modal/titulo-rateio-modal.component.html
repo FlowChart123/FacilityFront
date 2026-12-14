@@ -1,0 +1,156 @@
+<ng-template #content let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Rateio de Título</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+  </div>
+
+  <div class="modal-body" style="padding-top: 0.25rem;">
+    <div class="row mb-0">
+      <div class="col-12">
+        <div [class.alert-info]="isRateioCompleto()" [class.alert-warning]="!isRateioCompleto()" class="alert py-1 mb-0" role="alert">
+          <div class="row">
+            <div class="col-md-4">
+              <strong>Valor Total do Título:</strong> <span class="badge bg-primary">{{valorTotal | number:'1.2-2'}}</span>
+            </div>
+            <div class="col-md-4 text-center">
+              <strong>Total Rateado:</strong> <span class="badge" [class.bg-success]="isRateioCompleto()" [class.bg-warning]="!isRateioCompleto()">{{getTotal() | number:'1.2-2'}}</span>
+            </div>
+            <div class="col-md-4 text-end">
+              <strong>Percentual:</strong> <span class="badge" [class.bg-success]="isRateioCompleto()" [class.bg-warning]="!isRateioCompleto()">{{getPercentualRateado() | number:'1.2-2'}}%</span>
+            </div>
+            <div class="col-md-12 mt-1" *ngIf="!isRateioCompleto()">
+              <strong class="text-danger">Falta Ratear:</strong> <span class="badge bg-danger">{{getValorFaltante() | number:'1.2-2'}} ({{getPercentualFaltante() | number:'1.2-2'}}%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <form [formGroup]="form" (ngSubmit)="addItem()">
+          <div class="row">
+            <div class="col-md-3">
+              <label class="form-label">Filial *</label>
+              <select class="form-select" formControlName="filialId" [class.is-invalid]="submitted && f['filialId'].errors">
+                <option [value]="null">Selecione...</option>
+                <option *ngFor="let filial of filiais" [value]="filial.id">
+                  {{filial.filialNome || ''}}
+                </option>
+              </select>
+              <div *ngIf="submitted && f['filialId'].errors?.['required']" class="invalid-feedback">
+                Filial é obrigatória
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Conta Contábil *</label>
+              <select class="form-select" formControlName="contaContabilId" [class.is-invalid]="submitted && f['contaContabilId'].errors">
+                <option [value]="null">Selecione...</option>
+                <option *ngFor="let conta of contasContabeis" [value]="conta.id">
+                  {{conta.codigo || ''}} - {{conta.descricao || ''}}
+                </option>
+              </select>
+              <div *ngIf="submitted && f['contaContabilId'].errors?.['required']" class="invalid-feedback">
+                Conta contábil é obrigatória
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Centro de Custo *</label>
+              <select class="form-select" formControlName="centroCustoId" [class.is-invalid]="submitted && f['centroCustoId'].errors">
+                <option [value]="null">Selecione...</option>
+                <option *ngFor="let centro of centrosCusto" [value]="centro.id">
+                  {{centro.codigo || ''}} - {{centro.descricao || ''}}
+                </option>
+              </select>
+              <div *ngIf="submitted && f['centroCustoId'].errors?.['required']" class="invalid-feedback">
+                Centro de custo é obrigatório
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Valor *</label>
+              <div class="input-group">
+                <input type="number" step="0.01" min="0.01" class="form-control" formControlName="valor" 
+                       [class.is-invalid]="submitted && (f['valor'].errors || isValorExcedente())" placeholder="0,00">
+                <button type="submit" class="btn btn-primary" [disabled]="!podeAdicionarItem()"
+                        [title]="!podeEditarRateio() ? 'Não é possível adicionar/editar rateio quando há parcelas com saldo diferente do valor' : (isRateioCompleto() ? 'Rateio completo (100%). Não é possível adicionar mais lançamentos.' : (!form.valid ? 'Preencha todos os campos obrigatórios' : ''))">
+                  {{editMode ? 'Atualizar' : 'Adicionar'}}
+                </button>
+                <button *ngIf="editMode" type="button" class="btn btn-secondary" (click)="cancelEdit()">
+                  Cancelar
+                </button>
+              </div>
+              <div *ngIf="submitted && f['valor'].errors?.['required']" class="invalid-feedback d-block">
+                Valor é obrigatório
+              </div>
+              <div *ngIf="submitted && f['valor'].errors?.['min']" class="invalid-feedback d-block">
+                Valor deve ser maior que zero
+              </div>
+              <div *ngIf="(submitted || f['valor'].dirty) && isValorExcedente()" class="invalid-feedback d-block">
+                Valor máximo permitido: {{getValorMaximoPermitido() | number:'1.2-2'}}
+              </div>
+              <small class="form-text text-muted" *ngIf="getValorMaximoPermitido() > 0">
+                Saldo disponível: {{getValorMaximoPermitido() | number:'1.2-2'}}
+              </small>
+              <small class="form-text text-success" *ngIf="getValorMaximoPermitido() <= 0 && isRateioCompleto()">
+                Rateio completo!
+              </small>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <h6>Lançamentos Cadastrados</h6>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover">
+            <thead>
+              <tr>
+                <th>Conta Contábil</th>
+                <th>Centro de Custo</th>
+                <th>Filial</th>
+                <th>Valor</th>
+                <th style="width: 150px;" class="text-end">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of items">
+                <td>{{getContaContabilNome(item.contaContabilId)}}</td>
+                <td>{{getCentroCustoNome(item.centroCustoId)}}</td>
+                <td>{{getFilialNome(item.filialId)}}</td>
+                <td>{{item.valor | number:'1.2-2'}}</td>
+                <td class="text-end">
+                  <button class="btn btn-sm btn-primary me-1" (click)="editItem(item)" [disabled]="!podeEditarRateio()"
+                          [title]="!podeEditarRateio() ? 'Não é possível editar rateio quando há parcelas com saldo diferente do valor' : 'Editar lançamento'">
+                    Editar
+                  </button>
+                  <button class="btn btn-sm btn-danger" (click)="deleteItem(item)" [disabled]="!podeEditarRateio()"
+                          [title]="!podeEditarRateio() ? 'Não é possível excluir rateio quando há parcelas com saldo diferente do valor' : 'Excluir lançamento'">
+                    Excluir
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="items.length === 0">
+                <td colspan="5" class="text-center">Nenhum lançamento cadastrado</td>
+              </tr>
+            </tbody>
+            <tfoot *ngIf="items.length > 0">
+              <tr>
+                <th colspan="3">Total Rateado</th>
+                <th>{{getTotal() | number:'1.2-2'}}</th>
+                <th></th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="close()">
+      Fechar
+    </button>
+  </div>
+</ng-template>
+

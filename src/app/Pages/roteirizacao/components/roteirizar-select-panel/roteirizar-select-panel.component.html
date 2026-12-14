@@ -1,0 +1,489 @@
+<div id="exibicaoTarget" style="width:100%; min-height: 1200px;" >
+
+    <table class="tbroteirizarfiltros" style="min-width: 800px;">
+        <tr>
+            <td style="position: relative; position: relative;
+            border-right: 8px lightgray;
+            border-style: groove; vertical-align: top;" class="aside" id="LeftSelector">
+                <button (click)="TogglePanel()" class="button-aside">
+                    <i *ngIf="!panelopen" class="ion ion-md-arrow-dropleft iconSelector"></i>
+                    <i *ngIf="panelopen" class="ion ion-md-arrow-dropright iconSelector"></i>
+                </button>
+                <div class="LeftSelectorWrap">
+                    <div class="col-12" style="padding: 0px; margin-left:-2px; float:left">
+                        <div class="block-selection">
+                            <label>Status:</label>
+                            <select *ngIf="selection > 0" title="Status" [(ngModel)]="status"
+                                [ngModelOptions]="{standalone:true}" (change)="SelecionChange('status')"
+                                class="form-control ng-pristine ng-valid ng-touched">
+
+                                <option *ngFor="let s of listStatus" value="{{s.id}}">{{s.descricao}}</option>
+                                <!-- <option value="1">Documentos Recebidos</option>
+                <option value="10">Liberado p/ Roteirização</option> -->
+                            </select>
+                        </div>
+
+
+                        <div *ngIf="selection > 1" class="block-selection">
+                            <label>Planta:</label>
+
+                            <div class="table-dropdown">
+                                <button class="dropdown-btn" aria-haspopup="menu" (click)="ShowDropdown()">
+                                    <span>{{plantaName}}</span>
+                                    <!-- <span class="arrow"></span> -->
+                                    <i class="arrow ion ion-md-arrow-dropdown"></i>
+                                </button>
+                                <div class="dropdown-content dropdown-planta" role="menu">
+                                    <table class="table table-selector table-responsive table-vcenter no-padding-right">
+                                        <colgroup>
+                                            <col style="width:180px">
+                                            <col style="width:80px; text-align: right;">
+                                            <col style="width:80px; text-align: right;">
+                                            <col style="width:80px; text-align: right;">
+                                            <col style="width:80px; text-align: right;">
+                                            <col style="width:80px; text-align: right;">
+                                            <col style="width:80px; text-align: right;">
+                                            <col style="width:80px; text-align: right;">
+                                        </colgroup>
+                                        <thead>
+                                            <tr>
+                                                <th>Planta</th>
+                                                <th style="text-align: right;">Notas</th>
+                                                <th style="text-align: right;">Entregas</th>
+                                                <th style="text-align: right;">Volumes</th>
+                                                <th style="text-align: right;">Peso Bruto</th>
+                                                <th style="text-align: right;">Cubagem</th>
+                                                <th style="text-align: right;">Valor Nota</th>
+                                                <th style="text-align: right;">Frete</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let f of plantas">
+                                                <td style="cursor: pointer;" (click)="SelectPlanta(f)">
+                                                    {{f.value}}
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    {{f.notas}}
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    {{f.entregas}}
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    {{f.volumes}}
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    {{NumberFmt(f.pesoBruto)}}
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    {{NumberFmt(f.metragemCubica)}}
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    {{NumberFmt(f.valorNota)}}
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    {{NumberFmt(f.frete)}}
+                                                </td>
+
+
+
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div *ngIf="selection > 2" class="block-selection" style="width: 98%;">
+                            <label>Filiais de Origem:</label>
+                            <table class="table table-responsive table-striped table-vcenter no-padding-right">
+                                <colgroup>
+                                    <col style="width:20px">
+                                    <col style="width:180px">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <td><input type="checkbox" [(ngModel)]="checkAllOrigem"
+                                                [ngModelOptions]="{standalone:true}"
+                                                (change)="SelectAllItems('filial_origem')">
+                                        </td>
+                                        <th>Filial Origem</th>
+                                        <th style="text-align: right;">Notas</th>
+                                        <th style="text-align: right;">Entregas</th>
+                                        <th style="text-align: right;">Volumes</th>
+                                        <th style="text-align: right;">Peso Bruto</th>
+                                        <th style="text-align: right;">Cubagem</th>
+                                        <th style="text-align: right;">Valor Nota</th>
+                                        <th style="text-align: right;">Frete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let f of filiais_origem">
+                                        <td>
+                                            <input type="checkbox" [(ngModel)]="f.selected"
+                                                [ngModelOptions]="{standalone:true}"
+                                                (change)="SelecionChange('filial_origem')">
+                                        </td>
+                                        <td>
+                                            {{f.value}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.notas}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.entregas}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.volumes}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.pesoBruto)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.metragemCubica)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.valorNota)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.frete)}}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div *ngIf="selection > 3" class="block-selection" style="width: 98%;">
+                            <label>Filiais de Destino:</label>
+                            <table class="table table-responsive table-striped table-vcenter no-padding-right">
+                                <colgroup>
+                                    <col style="width:20px">
+                                    <col style="width:180px">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <td><input type="checkbox" [(ngModel)]="checkAllDestino"
+                                                [ngModelOptions]="{standalone:true}"
+                                                (change)="SelectAllItems('filial_destino')"></td>
+                                        <th>Filial Destino</th>
+                                        <th style="text-align: right;">Notas</th>
+                                        <th style="text-align: right;">Entregas</th>
+                                        <th style="text-align: right;">Volumes</th>
+                                        <th style="text-align: right;">Peso Bruto</th>
+                                        <th style="text-align: right;">Cubagem</th>
+                                        <th style="text-align: right;">Valor Nota</th>
+                                        <th style="text-align: right;">Frete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let f of filiais_destino">
+                                        <td>
+                                            <input type="checkbox" [(ngModel)]="f.selected"
+                                                [ngModelOptions]="{standalone:true}"
+                                                (change)="SelecionChange('filial_destino')">
+                                        </td>
+                                        <td>
+                                            {{f.value}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.notas}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.entregas}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.volumes}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.pesoBruto)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.metragemCubica)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.valorNota)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.frete)}}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div *ngIf="selection > 4" class="block-selection" style="width: 98%;">
+                            <label>Canal:</label>
+                            <table class="table table-responsive table-striped table-vcenter no-padding-right">
+                                <colgroup>
+                                    <col style="width:20px">
+                                    <col style="width:180px">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <td><input type="checkbox" [(ngModel)]="checkAllCanais"
+                                                [ngModelOptions]="{standalone:true}" (change)="SelectAllItems('canal')">
+                                        </td>
+                                        <th>Canal</th>
+                                        <th style="text-align: right;">Notas</th>
+                                        <th style="text-align: right;">Entregas</th>
+                                        <th style="text-align: right;">Volumes</th>
+                                        <th style="text-align: right;">Peso Bruto</th>
+                                        <th style="text-align: right;">Cubagem</th>
+                                        <th style="text-align: right;">Valor Nota</th>
+                                        <th style="text-align: right;">Frete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let f of canais">
+                                        <td>
+                                            <input type="checkbox" [(ngModel)]="f.selected"
+                                                [ngModelOptions]="{standalone:true}" (change)="SelecionChange('canal')">
+                                        </td>
+                                        <td>
+                                            {{f.value}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.notas}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.entregas}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.volumes}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.pesoBruto)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.metragemCubica)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.valorNota)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.frete)}}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div *ngIf="selection > 5" class="block-selection" style="width: 98%;">
+                            <label>Segmentos:</label>
+                            <table class="table table-responsive table-striped table-vcenter no-padding-right">
+                                <colgroup>
+                                    <col style="width:20px">
+                                    <col style="width:180px">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <td><input type="checkbox" [(ngModel)]="checkAllSegmentos"
+                                                [ngModelOptions]="{standalone:true}"
+                                                (change)="SelectAllItems('segmento')"></td>
+                                        <th>Segmento</th>
+                                        <th style="text-align: right;">Notas</th>
+                                        <th style="text-align: right;">Entregas</th>
+                                        <th style="text-align: right;">Volumes</th>
+                                        <th style="text-align: right;">Peso Bruto</th>
+                                        <th style="text-align: right;">Cubagem</th>
+                                        <th style="text-align: right;">Valor Nota</th>
+                                        <th style="text-align: right;">Frete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let f of segmentos">
+                                        <td>
+                                            <input type="checkbox" [(ngModel)]="f.selected"
+                                                [ngModelOptions]="{standalone:true}"
+                                                (change)="SelecionChange('segmento')">
+                                        </td>
+                                        <td>
+                                            {{f.value}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.notas}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.entregas}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.volumes}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.pesoBruto)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.metragemCubica)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.valorNota)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.frete)}}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div *ngIf="selection > 6" class="block-selection">
+                            <label>Agrupar por:</label>
+                            <select title="Agrupar por..." [(ngModel)]="agrupamento"
+                                [ngModelOptions]="{standalone:true}" (change)="SelecionChange('agrupamento')"
+                                class="form-control ng-pristine ng-valid ng-touched">
+                                <!-- <option value="1">CLIENTE</option> -->
+                                <option value="2">REMETENTE</option>
+                                <option value="3">DESTINATÁRIO</option>
+                            </select>
+                        </div>
+
+                        <div *ngIf="selection > 7 && agrupamento_list && agrupamento_list.length>0" class="block-selection" style="width: 98%;" >
+                            <table class="table table-responsive table-striped table-vcenter no-padding-right">
+                                <colgroup>
+                                    <col style="width:20px">
+                                    <col style="width:180px; max-width: 180px; min-width: 180px;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                    <col style="width:80px; text-align: right;">
+                                </colgroup>
+
+                                <thead>
+                                    <tr>
+                                        <td><input type="checkbox" [(ngModel)]="checkAllGrupos"
+                                                [ngModelOptions]="{standalone:true}"
+                                                (change)="SelectAllItems('agrupamento_list')"></td>
+                                        <th>Razão Social</th>
+                                        <th style="text-align: right;">Notas</th>
+                                        <th style="text-align: right;">Entregas</th>
+                                        <th style="text-align: right;">Volumes</th>
+                                        <th style="text-align: right;">Peso Bruto</th>
+                                        <th style="text-align: right;">Cubagem</th>
+                                        <th style="text-align: right;">Valor Nota</th>
+                                        <th style="text-align: right;">Frete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let f of agrupamento_list">
+                                        <td>
+                                            <input type="checkbox" [(ngModel)]="f.selected"
+                                                [ngModelOptions]="{standalone:true}"
+                                                (change)="SelecionChange('agrupamento_list',true)">
+                                        </td>
+                                        <td style="word-wrap: break-word;">
+                                            {{f.value}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.notas}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.entregas}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{f.volumes}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.pesoBruto)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.metragemCubica)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.valorNota)}}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            {{NumberFmt(f.frete)}}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                    </div>
+                </div>
+            </td>
+
+            <td style="vertical-align: top; width: auto">
+                <div class="col-12" style="float: left;  ">
+                    <div *ngIf="selection > 8" class="block-selection col-3">
+                        <label>Exibir por:</label>
+                        <select class="form-control ng-pristine ng-valid ng-touched" title="Exibir por..."
+                            [(ngModel)]="exibicao" [ngModelOptions]="{standalone:true}"
+                            (change)="SelecionChange('exibicao')">
+                            <option value="BaseCep5">Base Cep 5</option>
+                            <option value="BaseCep4">Base Cep 4</option>
+                            <option value="BaseCep3">Base Cep 3</option>
+                            <option value="BaseCep2">Base Cep 2</option>
+                            <option value="Destinatario">Destinatário</option>
+                            <option value="FilialDestino">Filial Destino</option>
+                            <option value="LastMile">Last Mile</option>
+                            <option value="UFMunicipio">UF/Município</option>
+                            <option value="documentos">Documentos</option>
+                        </select>
+                    </div>
+
+                    <div *ngIf="detalhes.length>0 && exibicao=='LastMile'" style="width: 98%;">
+                        <app-lastmile-grid #lastMileGrid [data]="detalhes" [Seletor]="this"
+                            [agrupamento]="agrupamento"></app-lastmile-grid>
+                    </div>
+                    <div *ngIf="detalhes.length>0 && (exibicao=='BaseCep5' || exibicao=='BaseCep4') || exibicao=='BaseCep3' || exibicao=='BaseCep2'" style="width: 98%;">
+                        <app-basecep-grid #baseCepGrid [data]="detalhes" [Seletor]="this"
+                            [agrupamento]="agrupamento"></app-basecep-grid>
+                    </div>
+                    <div *ngIf="detalhes.length>0 && exibicao=='FilialDestino'" style="width: 98%;">
+                        <app-filial-destino-grid #filialDestinoGrid [data]="detalhes" [Seletor]="this"
+                            [agrupamento]="agrupamento"></app-filial-destino-grid>
+                    </div>
+                    <div *ngIf="detalhes.length>0 && exibicao=='Destinatario'" style="width: 98%;">
+                        <app-destinatario-grid #destinatarioGrid [data]="detalhes" [Seletor]="this"
+                            [agrupamento]="agrupamento"></app-destinatario-grid>
+                    </div>
+                    <div *ngIf="detalhes.length>0 && exibicao=='UFMunicipio'" style="width: 98%;">
+                        <app-uf-municipio-grid #ufMunicipioGrid [data]="detalhes" [Seletor]="this"
+                            [agrupamento]="agrupamento"></app-uf-municipio-grid>
+                    </div>      
+                    <div *ngIf="detalhes.length>0 && exibicao=='documentos'" style="width: 98%;">
+                        <app-grid-document-details #documentoGeralGrid #doclist (OnSelect)="SelecionouDoc()"  [data]="detalhes"></app-grid-document-details>
+                    </div>             
+                </div>
+
+            </td>
+        </tr>
+
+    </table>
+
+</div>

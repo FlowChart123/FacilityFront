@@ -1,0 +1,316 @@
+<div class="row">
+  <div class="card-hover-shadow-2x mb-3 card">
+    <div class="card-header">Romaneio</div>
+    <div class="card-body">
+      <ngx-tabset customNavClass="nav-test-class" customTabsClass="container2">
+        <ngx-tab tabTitle="" tabSubTitle="">
+          <div class="row">
+            <form [formGroup]="form" *ngIf="form != null" #primaryFormElement="ngForm">
+
+
+              <div class="row" *ngIf="numeroRomaneio.length">
+                <div class="col-md-6">
+                  <b>{{numeroRomaneio}}</b>
+                </div>
+              </div>
+              <br />
+
+              <div class="row">
+                <div class="col-md-4">
+                  <label>Tipo de Romaneio</label>
+                  <select id="custom-inp-top" type="select" class="form-select" formControlName="romaneioTipoId"
+                    value="romaneioTipoId">
+                    <option value="10">Entrega</option>
+                    <option value="20">Coleta</option>
+                    <option value="30">Wms Recebimento</option>
+                    <option value="40">Wms Separacao</option>
+                    <option value="50">Cross docking</option>
+                    <option value="60">Despacho</option>
+                    <option value="70">Sub contratacao</option>
+                    <option value="80">Transferencia entre filiais</option>
+                  </select>
+                </div>
+
+                <div class="col-md-4" style="float: left">
+                  <mat-form-field class="col-md-11">
+                    <input matInput placeholder="Emissão" formControlName="dataEmissao" required type="date"
+                      disabled="true" />
+                    <mat-hint *ngIf="form.get('dataEmissao')?.errors?.['required'] &&  submitted==true">Campo
+                      obrigatório
+                    </mat-hint>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-4">
+                  <label>Status</label>
+                  <select id="custom-inp-top" type="select" class="form-select" formControlName="romaneioStatusId"
+                    value="romaneioStatusId">
+
+                    <option value="1">Romaneio Gerado</option>
+                    <option value="10">Carga gerada</option>
+                    <option value="11">Liberado para transportador</option>
+                    <option value="12">Carga foi visualizada</option>
+                    <option value="13">Transportador aceitou a carga</option>
+                    <option value="20">Carga ofertada</option>
+                    <option value="30">Liberado para Recebimento</option>
+                    <option value="35">Em Recebimento</option>
+
+                  </select>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-12" style="float: left">
+                  <mat-form-field>
+                    <input type="text" matInput placeholder="Informe uma Observação" formControlName="observacao" />
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <br>
+              <div class="row" style="margin-bottom: 5px">
+
+              </div>
+
+              <div class="row" style="margin-bottom: 5px;min-height: 30px;">
+                <div class="col-md-4" style="float: left;  border-radius: 5px;">
+                  <div style="display: flex;  justify-content: space-between;">
+                    <div style="width: 85%;">
+                      <mat-form-field>
+                        <input matInput placeholder="Informe uma Chave/Número" maxlength="44"
+                          formControlName="chavePesquisa">
+                      </mat-form-field>
+                    </div>
+
+                    <div style="display: flex; align-items: center; justify-content: center;">
+                      <button class="btn-shadow-primary btn btn-primary btn-group-sm" (click)="addNfe()">
+                        Pesquisar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+
+
+              </div>
+
+              <!--Documentos-->
+              <div class="row">
+                <div class="main-card mb-3 card">
+                  <div class="card-body">
+                    <h5 class="card-title">Documentos</h5>
+                    <div class="row">
+                      <div class="col-md-12">
+                        <table class="table table-striped">
+                          <thead>
+                            <tr style="text-transform: capitalize">
+                              <th style="text-transform: capitalize">
+                                Tipo De Documento
+                              </th>
+                              <th style="
+                                          text-transform: capitalize;
+                                          text-align: center;
+                                        ">
+                                Emissão
+                              </th>
+                              <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                Número
+                              </th>
+                              <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                Série
+                              </th>
+                              <th style="text-transform: capitalize">
+                                Chave
+                              </th>
+                              <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                M3
+                              </th>
+                              <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                Volumes
+                              </th>
+                              <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                Peso Líquido
+                              </th>
+                              <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                Peso Bruto
+                              </th>
+                              <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                Peso Cubado
+                              </th>
+                              <th style="
+                                          text-transform: capitalize;
+                                          text-align: right;
+                                        ">
+                                Valor Da Nota
+                              </th>
+                              <th style="text-transform: capitalize"></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let nfe of listNfe">
+                              <td>{{ nfe.tipoDoc }}</td>
+                              <td style="text-align: center">
+                                {{ nfe.dataEmissao | date : "dd/MM/yyyy" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.numero }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.serie }}
+                              </td>
+                              <td>{{ nfe.chave }}</td>
+                              <td style="text-align: right">
+                                {{ nfe.metragemCubica | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.volumes }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.pesoLiquido | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.pesoBruto | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.pesoCubado | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ nfe.valorDaNota | number : "1.2-2" }}
+                              </td>
+                              <td>
+                                <a class="btn" (click)="deleteNfe(nfe)">
+                                  <i class="fa fa-fw fa-trash-o" aria-hidden="true" style="
+                                              float: left;
+                                              cursor: pointer;
+                                              color: red;
+                                            "></i></a>
+                              </td>
+                            </tr>
+
+                            <tr style="font-weight: bold">
+                              <td></td>
+                              <td></td>
+                              <td></td>
+                              <td></td>
+                              <td style="text-align: right"><b>TOTAIS</b></td>
+                              <td style="text-align: right">
+                                {{
+                                tot_nfesMetragemCubica | number : "1.3-3"
+                                }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ tot_volumes }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ tot_pesoLiquido | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ tot_pesoBruto | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ tot_pesoCubado | number : "1.3-3" }}
+                              </td>
+                              <td style="text-align: right">
+                                {{ tot_valorDaNota | number : "1.2-2" }}
+                              </td>
+                              <td style="text-align: right"></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!--Documentos-->
+
+              <div class="d-block text-end">
+                <button class="btn-shadow-primary btn btn-primary btn-lg" (click)="Back()">
+                  Voltar à Lista
+                </button>
+
+                <input type="submit" class="btn-shadow-primary btn btn-primary btn-lg" style="margin-left: 5px"
+                  value="Salvar" (click)="SaveEnd()" />
+              </div>
+            </form>
+          </div>
+        </ngx-tab>
+      </ngx-tabset>
+    </div>
+  </div>
+</div>
+<ng-template #modalPesquisaDocumentos let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Pesquisar Documentos</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="d('Cross click')"></button>
+  </div>
+  <div class="modal-body" style="overflow: scroll">
+    <table class="table table-striped">
+      <colgroup>
+        <col style="width:1%;" />
+        <col style="width:1%" />
+        <col style="width:10%;" />
+        <col style="width:10%;" />
+        <col style="width:25%" />
+        <col style="width:25%" />
+        <col style="width:28%" />
+        <col />
+      </colgroup>
+      <thead style="font-size: 12px">
+        <tr style="padding: 5px;">
+          <th></th>
+          <th style="text-transform: capitalize">Tipo</th>
+          <th style="text-transform: capitalize; text-align: right">Número</th>
+          <th style="text-transform: capitalize;text-align: center;">Data Entrada</th>
+          <th style="text-transform: capitalize">Cliente</th>
+          <th style="text-transform: capitalize">Remetente</th>
+          <th style="text-transform: capitalize">Destinatario</th>
+        </tr>
+      </thead>
+      <tbody style="font-size: 12px">
+        <tr *ngFor="let item of itensGridDocumentos" style="line-height: 16px; vertical-align: middle; padding: 50px;">
+          <td>
+            <button type="button" class="btn btn-primary" (click)="selectDocumento(item); d('Cross click')"
+              style="font-size: 10px; padding: 2px">
+              Selecionar
+            </button>
+          </td>
+          <td>{{ "NF-e" }}</td>
+          <td style="text-transform: capitalize; text-align: right">
+            {{ item.numero }} - {{ item.serie }}
+          </td>
+          <td style="text-align: center;">{{ item.remetente.dataCadastro | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ item.remetente.nome }}</td>
+          <td>{{ item.remetente.nome }}</td>
+          <td>{{ item.destinatario.nome }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger" (click)="c('Close click')">
+      Fechar
+    </button>
+  </div>
+</ng-template>
